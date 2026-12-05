@@ -36,9 +36,9 @@ window.CHAIN_COMMODITIES = [
     chain: "美国、巴西、阿根廷、乌克兰产区 → 出口/本国使用 → 饲料厂、淀粉厂、乙醇厂", accent: "#8a6d12" },
   { id: "wheat", name: "小麦", en: "Wheat", category: "谷物油籽", path: "wheat-map/", ns: "WHEAT", prices: "wheat-map/data/prices.js", news: ["wheat-map/data/news.js", "wheat-map/data/news_auto.js"],
     chain: "俄罗斯、欧盟、加拿大、澳大利亚、美国产区 → 出口/本国使用 → 面粉厂、饲料厂", accent: "#7a5a1e" },
-  { id: "cotton", name: "棉花", en: "Cotton", category: "软商品", soon: true, path: "cotton-map/", ns: "COTTON",
+  { id: "cotton", name: "棉花", en: "Cotton", category: "软商品", path: "cotton-map/", ns: "COTTON", prices: "cotton-map/data/prices.js", news: ["cotton-map/data/news.js", "cotton-map/data/news_auto.js"],
     chain: "美国、巴西、印度、中国新疆、澳大利亚产区 → 出口/本国使用 → 纺纱厂", accent: "#5a5f6e" },
-  { id: "sugar", name: "白糖", en: "Sugar", category: "软商品", soon: true, path: "sugar-map/", ns: "SUGAR",
+  { id: "sugar", name: "白糖", en: "Sugar", category: "软商品", path: "sugar-map/", ns: "SUGAR", prices: "sugar-map/data/prices.js", news: ["sugar-map/data/news.js", "sugar-map/data/news_auto.js"],
     chain: "巴西、印度、泰国甘蔗 + 欧洲甜菜 → 糖厂 → 出口原糖/白糖 → 精炼厂、消费地", accent: "#6b4a5a" },
 ];
 // 首页分类的顺序和一句话说明

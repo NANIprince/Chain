@@ -11,6 +11,9 @@
     END_SPLIT    非饲用部分（国内总消费 − 饲用）怎么分到终端节点：{消费地节点 或 "*": {终端节点: [三期比例]}}，比例之和为 1
     FEED_NODE    饲用记到哪个终端节点，默认 "FEED"
     OTP_NOTE, ROW_NOTE  「其他产区」「其他地区」的说明
+    SCALE        表格单位 → 百万吨的系数（默认 1；棉花按 480 磅包填写时为 0.217724，白糖按千吨填写时为 0.001）
+    NO_END       True = 链条到消费地为止，不画终端用途（如棉花到纺纱厂、白糖到消费地）
+    UNIT_NOTE    flows.js 开头写的单位，默认 "万吨"
 流向口径（模型估算）：
   产区 → 出口 = 该国出口量；产区 → 本国使用 = 产量 − 出口（含库存变化）
   出口 → 各进口地 = 各地进口量，剩余记入「其他地区」
@@ -24,7 +27,13 @@ W = lambda v: None if v is None else round(v * 100, 1)   # 百万吨 → 万吨
 
 
 def main(g):
-    C = load_cfg(g, {"FEED_NODE": "FEED", "OTHER_LOCAL": {}, "END_SPLIT": {}, "OTP_NOTE": "推算 = 世界产量 − 上列各国", "ROW_NOTE": "推算 = 世界国内总消费 − 上列各地"})
+    C = load_cfg(g, {"FEED_NODE": "FEED", "OTHER_LOCAL": {}, "END_SPLIT": {}, "OTP_NOTE": "推算 = 世界产量 − 上列各国", "ROW_NOTE": "推算 = 世界国内总消费 − 上列各地",
+                     "SCALE": 1.0, "NO_END": False, "UNIT_NOTE": "万吨"})
+    sc = lambda vals: [None if v is None else v * C.SCALE for v in vals]
+    C["WORLD"] = {k: sc(v) for k, v in C.WORLD.items()}
+    C["PRODUCERS"] = {p: (v[0], sc(v[1]), sc(v[2])) for p, v in C.PRODUCERS.items()}
+    C["CONSUMERS"] = {c: tuple(sc(x) for x in v) for c, v in C.CONSUMERS.items()}
+    C["OTHER_LOCAL"] = {c: sc(v) for c, v in C.OTHER_LOCAL.items()}
     data = os.path.join(C.ROOT, "data")
     n = len(C.PERIODS)
     K = range(n)
@@ -38,7 +47,7 @@ def main(g):
     dom = {c: v[2] for c, v in C.CONSUMERS.items()}
     inv = {c: v[3] for c, v in C.CONSUMERS.items()}
     imp["ROW"] = [WORLD["出口"][k] - sum(v[k] for v in imp.values()) for k in K]   # 让出口 = 进口：剩余记入其他地区
-    feed["ROW"] = [WORLD["饲用"][k] - sum(v[k] for v in feed.values()) for k in K]
+    feed["ROW"] = [WORLD.get("饲用", [0.0] * n)[k] - sum(v[k] for v in feed.values()) for k in K]
     dom["ROW"] = [WORLD["国内总消费"][k] - sum(v[k] for v in dom.values()) for k in K]
 
     flows = []
@@ -60,7 +69,7 @@ def main(g):
             homes["ROW"][k] -= vals[k]
     for c, vals in homes.items():
         row("HOM", c, vals)
-    for c in dom:
+    for c in ([] if C.NO_END else dom):
         row(c, C.FEED_NODE, feed[c])
         split = C.END_SPLIT.get(c) or C.END_SPLIT.get("*") or {"FOOD": [1.0] * n}
         for node, sh in split.items():
@@ -69,7 +78,7 @@ def main(g):
     today = datetime.date.today().isoformat()
     ns = C.NS
     with open(os.path.join(data, "flows.js"), "w", encoding="utf-8") as f:
-        f.write(f"// 流向表：一行 = 一条实物流（单位：万吨）。列：从, 到, " + ", ".join(C.PERIODS) + "\n")
+        f.write(f"// 流向表：一行 = 一条实物流（单位：{C.UNIT_NOTE}）。列：从, 到, " + ", ".join(C.PERIODS) + "\n")
         f.write(f"// 由 scripts/build_balance.py 根据 {C.SOURCE} 推算生成（{today}），想改数字请改脚本顶部的表格后重跑。\n")
         f.write("// 口径：产区产量/出口、各地进口/饲用/国内总消费为 WASDE 数据；产区 → 进口地的分配、非饲用部分的用途拆分为模型估算。\n")
         f.write("// 有 UN Comtrade 贸易数据（data/trade.js）的年度，页面默认用贸易数据画 产区 → 消费地。\n")
@@ -79,12 +88,12 @@ def main(g):
         f.write("];\n")
     m = []
     for p in prod:
-        m.append([p, "产量"] + [W(v) for v in prod[p]] + ["WASDE" if p != "OTP" else C.OTP_NOTE])
+        m.append([p, "产量"] + [W(v) for v in prod[p]] + [(C.PROD_NOTE or "WASDE") if p != "OTP" else C.OTP_NOTE])
     for c in dom:
-        m.append([c, "需求"] + [W(v) for v in dom[c]] + ["WASDE 国内总消费（饲用 + 食用/种用/工业）" if c != "ROW" else C.ROW_NOTE])
+        m.append([c, "需求"] + [W(v) for v in dom[c]] + [(C.DOM_NOTE or "WASDE 国内总消费（饲用 + 食用/种用/工业）") if c != "ROW" else C.ROW_NOTE])
     for c in inv:
         if any(v is not None for v in inv[c]):
-            m.append([c, "库存"] + [W(v) for v in inv[c]] + ["WASDE 期末库存"])
+            m.append([c, "库存"] + [W(v) for v in inv[c]] + [C.STOCK_NOTE or "WASDE 期末库存"])
     with open(os.path.join(data, "metrics.js"), "w", encoding="utf-8") as f:
         f.write("// 指标表：一行 = 某节点某指标在各期的数值（单位：万吨）\n")
         f.write("// 列：节点id, 指标, " + ", ".join(C.PERIODS) + ", 来源/备注\n")

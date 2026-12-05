@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ns="COTTON" data-key="cotton" style="--top:#2e3340">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>棉花供需图谱</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <a class="home" href="../">← 全部品种</a>
+      <h1 id="title">棉花供需图谱</h1>
+      <p class="sub" id="note"></p>
+    </div>
+    <div class="controls">
+      <div class="seg" id="periods" role="group" aria-label="期间"></div>
+      <div class="seg" id="views" role="group" aria-label="视图">
+        <button data-view="graph" class="on">产业链图谱</button>
+        <button data-view="table">供需平衡表</button>
+        <button data-view="weekly">周度面板</button>
+        <button data-view="price">行情与新闻</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="warn" class="warn" hidden></div>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="alerts" id="alerts"></section>
+
+<main class="main">
+  <div class="stage">
+    <section class="capsum" id="capsum" hidden></section>
+    <div class="legend" id="legend"></div>
+    <div class="flowbar" id="flowbar"></div>
+    <div id="graphView" class="view">
+      <div id="sankey" class="chart"></div>
+    </div>
+    <div id="weeklyView" class="view" hidden><div id="weekly"></div></div>
+    <div id="priceView" class="view" hidden><div id="price"></div></div>
+    <div id="tableView" class="view" hidden>
+      <div class="filters" id="filters"></div>
+      <div class="scroll"><table class="bal" id="bal"></table></div>
+    </div>
+  </div>
+  <aside class="detail" id="detail">
+    <p class="empty">点击图谱中的节点或表格中的一行，查看该节点的供需明细、流入流出和历史走势。</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  数据文件在 <code>data/</code> 文件夹：<code>meta.js</code> 设置 · <code>nodes.js</code> 节点 · <code>flows.js</code> 流向 · <code>metrics.js</code> 产量/库存等 · <code>companies.js</code> 主要企业 · <code>calendar.js</code> 季节性 · <code>capacity.js</code> 在建产能 · <code>exits.js</code> 产能退出 · <code>alerts.js</code> 供给/需求/政策预警 · <code>weekly.js</code> 周度面板 · <code>trade.js</code> 进出口（由 <code>scripts/update_trade.py</code> 生成）· <code>prices.js</code> 价格 · <code>news.js</code> 人工新闻 · <code>news_auto.js</code> 自动汇总新闻。改完保存后刷新页面。页面程序和样式是所有品种共用的，在仓库根目录的 <code>shared/</code> 文件夹。
+</footer>
+
+<script src="../lib/echarts.min.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/nodes.js"></script>
+<script src="data/flows.js"></script>
+<script src="data/metrics.js"></script>
+<script src="data/companies.js"></script>
+<script src="data/calendar.js"></script>
+<script src="data/capacity.js"></script>
+<script src="data/exits.js"></script>
+<script src="data/alerts.js"></script>
+<script src="data/weekly.js"></script>
+<script src="data/trade.js"></script>
+<script src="data/prices.js"></script>
+<script src="data/news.js"></script>
+<script src="data/news_auto.js"></script>
+<script src="../shared/units.js"></script>
+<script src="../shared/price.js"></script>
+<script src="../shared/app.js"></script>
+</body>
+</html>
