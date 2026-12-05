@@ -22,70 +22,106 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "shared", "py"))
 from chainkit import prices   # 共用引擎：shared/py/chainkit/prices.py
 import calendar, datetime, json, re, time
+from chainkit.common import get as _get
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NBS_LIST = "https://www.stats.gov.cn/sj/zxfb/index{page}.html"
 NBS_ITEM = "山西优混"
 
 
-def _cached(sid):
-    """从现有 data/prices.js 读出这条序列已有的数据，避免每次重抓全部历史。"""
-    try:
-        txt = open(os.path.join(HERE, "..", "data", "prices.js"), encoding="utf-8").read()
-        ids = [json.loads(m)[0] for m in re.findall(r"^  (\[\"[A-Z0-9]+\", .*\]),$", txt.split(".prices = [")[0], re.M)]
-        k = ids.index(sid) + 1
-        out = {}
-        for m in re.findall(r"^  (\[\"\d{4}-\d\d-\d\d\".*\]),$", txt.split(".prices = [")[1], re.M):
-            r = json.loads(m)
-            if len(r) > k and r[k] is not None:
-                out[r[0]] = r[k]
-        return out
-    except (OSError, ValueError, IndexError):
-        return {}
+CACHE = os.path.join(HERE, "..", "data", "nbs_coal.json")   # 国家统计局旬度价格缓存（随数据一起提交）
+BUDGET = 600
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
+nbs_get = lambda url: _get(url, UA, tries=2, timeout=20)   # 国家统计局偶尔很慢：少重试、短超时   # 每次运行最多花 10 分钟抓国家统计局；回补没完成的下次接着抓
+
+
+def _title_date(title):
+    m = re.search(r"(\d{4})年(\d{1,2})月(上|中|下)旬", title)
+    if not m:
+        return None
+    y, mo = int(m[1]), int(m[2])
+    return f"{y}-{mo:02d}-{ {'上': 10, '中': 20, '下': calendar.monthrange(y, mo)[1]}[m[3]]:02d}"
+
+
+def _list_page(page):
+    """返回 (这一页所有公告日期, [(链接, 旬度日期)])。不依赖具体标签写法：找每个公告链接，看它后面 400 个字符里的标题。"""
+    html = nbs_get(NBS_LIST.format(page="" if page == 0 else f"_{page}"))
+    dates = re.findall(r"/t(\d{8})_\d+\.html", html)
+    items, seen = [], set()
+    for m in re.finditer(r"""(?:https?://[^\s"'<>]+|\.{0,2}/?[\w/.]*?)/(\d{6})/t(\d{8})_(\d+)\.html""", html):
+        u = m.group(0)
+        tail = re.sub(r"<[^>]+>|\s", "", html[m.end():m.end() + 400])
+        if "流通领域重要生产资料市场价格" not in tail[:120]:
+            continue
+        d = _title_date(tail[:120])
+        if not d or u in seen:
+            continue
+        seen.add(u)
+        if not u.startswith("http"):
+            u = "https://www.stats.gov.cn/sj/zxfb/" + m.group(1) + "/t" + m.group(2) + "_" + m.group(3) + ".html"
+        items.append((u, d))
+    if page == 0 and dates and not items:   # 网页结构变了：打印一段原文，方便修正
+        i = html.find("/t" + dates[0])
+        print("    ⚠ 国家统计局列表页没认出旬度公告，原文片段：", re.sub(r"\s+", " ", html[max(0, i - 300):i + 500]))
+    return dates, items
 
 
 def nbs_coal(since):
-    """国家统计局旬度「山西优混（5500 大卡）」：翻发布列表找新的旬度价格公告，读表格里的价格。"""
-    have = _cached("SXYH")
-    stop = max(have) if have else since
-    out, page, links = dict(have), 0, []
-    while page < 400:   # 列表每页约 15 条，约一个月；回补到 2015 年约 140 页
+    """国家统计局旬度「山西优混（5500 大卡）」。先抓列表前几页的新公告，再在时间预算内接着往前回补，结果缓存在 data/nbs_coal.json。"""
+    t0 = time.time()
+    try:
+        cache = json.load(open(CACHE, encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    px, nxt, done = cache.get("prices", {}), cache.get("next_page", 0), cache.get("backfill_done", False)
+    before = len(px)
+
+    def grab(items):
+        for u, d in items:
+            if d in px or d < since or time.time() - t0 > BUDGET:
+                continue
+            try:
+                text = re.sub(r"<[^>]+>", "|", nbs_get(u))
+            except SystemExit:
+                continue
+            v = re.search(NBS_ITEM + r"[^|]*\|[|\s]*吨[|\s]*([\d.]+)", text)
+            if v:
+                px[d] = float(v[1])
+            time.sleep(0.2)
+
+    # 1) 新公告：从第 0 页往后翻，直到碰到已有的日期
+    page = 0
+    while page < 20 and time.time() - t0 < BUDGET:
         try:
-            html = prices.get(NBS_LIST.format(page="" if page == 0 else f"_{page}"))
+            dates, items = _list_page(page)
         except SystemExit:
             break
-        dates = re.findall(r"/t(\d{8})_", html)
-        items = []
-        for u, inner in re.findall(r'<a[^>]+?href="([^"]+?/t\d{8}_\d+\.html)"([^>]*>.*?)</a>', html, re.S):
-            t = re.sub(r"<[^>]+>|\s", "", inner.split(">", 1)[-1]) or (re.findall(r'title="([^"]+)"', inner) or [""])[0]
-            if "流通领域重要生产资料市场价格" in t:
-                items.append((u, None, t))
-        links += [(u, t) for u, d, t in items]
-        if not dates or min(dates) < stop.replace("-", ""):
+        grab(items)
+        if not items and not dates:
+            break
+        if any(d in px for _, d in items) and px:
             break
         page += 1
-        time.sleep(0.3)
-    for url, title in links:
-        m = re.search(r"(\d{4})年(\d{1,2})月(上|中|下)旬", title)
-        if not m:
-            continue
-        y, mo, x = int(m[1]), int(m[2]), m[3]
-        day = {"上": 10, "中": 20, "下": calendar.monthrange(y, mo)[1]}[x]
-        d = f"{y}-{mo:02d}-{day:02d}"
-        if d in out or d < since:
-            continue
-        if not url.startswith("http"):
-            url = "https://www.stats.gov.cn" + (url if url.startswith("/") else "/sj/zxfb/" + url.lstrip("./"))
-        try:
-            text = re.sub(r"<[^>]+>", "|", prices.get(url))
-        except SystemExit:
-            continue
-        v = re.search(NBS_ITEM + r"[^|]*\|[|\s]*吨[|\s]*([\d.]+)", text)
-        if v:
-            out[d] = float(v[1])
-        time.sleep(0.3)
-    print(f"    国家统计局旬度价格：已有 {len(have)} 期，新增 {len(out) - len(have)} 期")
-    return out
+    # 2) 回补：从上次停下的页接着往前翻，直到早于 since（第 0 页一条都没认出时不回补，避免空转）
+    ok0 = bool(px) or bool(_list_page(0)[1]) if time.time() - t0 < BUDGET else False
+    if not done and ok0:
+        page = max(nxt, page)
+        while time.time() - t0 < BUDGET:
+            try:
+                dates, items = _list_page(page)
+            except SystemExit:
+                break
+            grab(items)
+            if not dates or min(dates) < since.replace("-", ""):
+                done = True
+                break
+            page += 1
+        nxt = page
+    json.dump({"note": "国家统计局《流通领域重要生产资料市场价格变动情况》山西优混（5500 大卡），元/吨，含税；由 scripts/update_prices.py 维护",
+               "next_page": nxt, "backfill_done": done, "prices": dict(sorted(px.items()))},
+              open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print(f"    国家统计局旬度价格：已有 {before} 期，新增 {len(px) - before} 期，回补{'完成' if done else f'到第 {nxt} 页（下次继续）'}，用时 {time.time() - t0:.0f} 秒")
+    return px
 
 
 NAME, NS = "动力煤", "COAL"
