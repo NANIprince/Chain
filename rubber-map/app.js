@@ -443,6 +443,7 @@ let trend = null;
 function renderDetail() {
   const box = $("#detail");
   if (trend) { trend.dispose(); trend = null; }
+  if (view === "price") { RubberPrice.detail(box); return; }
   const s = sel && all[pi][sel];
   if (!s) { box.innerHTML = `<p class="empty">点击图谱中的节点或表格中的一行，查看该节点的供需明细、流入流出和历史走势。</p>`; return; }
   const list = (items, total) => items.length ? `<ul class="fl">${items.sort((a, b) => b.v - a.v).map(x => {
@@ -461,7 +462,7 @@ function renderDetail() {
       <div><span>库存可用天数</span><b>${s.days == null ? "–" : Math.round(s.days) + " 天"}</b></div>
       ${s.util != null ? `<div><span>产能利用率（开工率）</span><b>${fmt(s.util)}%</b></div><div><span>较上期</span><b>${pi > 0 && all[pi - 1][s.id].util != null ? (s.util - all[pi - 1][s.id].util >= 0 ? "+" : "−") + fmt(Math.abs(s.util - all[pi - 1][s.id].util)) + " 个百分点" : "–"}</b></div>` : ""}
     </div>
-    ${calBlock(s.id)}${nodeAlertBlock(s.id)}${weeklyBlock(s.id)}${netBlock(s.id)}${capBlock(s.id)}${exitBlock(s.id)}
+    ${calBlock(s.id)}${nodeAlertBlock(s.id)}${window.RubberPrice ? RubberPrice.nodeBlock(s.id) : ""}${weeklyBlock(s.id)}${netBlock(s.id)}${capBlock(s.id)}${exitBlock(s.id)}
     <h3>各期供应与需求</h3><div id="trend"></div>
     ${companyBlock(s.id)}
     <h3>流入（来自）</h3>${list(s.ins, s.inflow)}
@@ -538,13 +539,16 @@ function renderAll() {
   $("#graphView").hidden = view !== "graph";
   $("#tableView").hidden = view !== "table";
   $("#weeklyView").hidden = view !== "weekly";
-  $("#legend").hidden = view === "weekly";
-  $("#flowbar").hidden = view === "weekly";
+  $("#priceView").hidden = view !== "price";
+  const noPeriod = view === "weekly" || view === "price";
+  $("#legend").hidden = noPeriod;
+  $("#flowbar").hidden = noPeriod;
   renderFlowBar();
-  $("#periods").style.visibility = view === "weekly" ? "hidden" : "";
+  $("#periods").style.visibility = noPeriod ? "hidden" : "";
+  $("#kpis").hidden = view === "price";
   renderKpis();
   if (!$("#alerts").firstChild) renderAlerts();
-  if (view === "graph") { renderGraph(); chart.resize(); } else if (view === "table") renderTable(); else renderWeekly();
+  if (view === "graph") { renderGraph(); chart.resize(); } else if (view === "table") renderTable(); else if (view === "price") RubberPrice.render(); else renderWeekly();
   renderDetail();
 }
 $("#periods").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pi = +b.dataset.i; store.set("period", periods[pi]); renderAll(); } });
@@ -554,7 +558,8 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" && pi > 0) { pi--; renderAll(); }
   if (e.key === "ArrowRight" && pi < periods.length - 1) { pi++; renderAll(); }
 });
-const onResize = () => { chart.resize(); trend && trend.resize(); wCharts.forEach(c => c.resize()); };
+window.addEventListener("rubber:view", e => { view = e.detail; store.set("view", view); renderAll(); scrollTo({ top: 0, behavior: "smooth" }); });
+const onResize = () => { window.RubberPrice && RubberPrice.resize(); chart.resize(); trend && trend.resize(); wCharts.forEach(c => c.resize()); };
 window.addEventListener("resize", onResize);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
 new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
