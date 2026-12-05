@@ -25,6 +25,10 @@ LANG = {"zh": ("zh-CN", "CN", "CN:zh-Hans"), "en": ("en-US", "US", "US:en")}
 DEFAULTS = {"EUDR_EVENT": re.compile(r"$^"), "FILTER_EXISTING": True, "PER_WEEK": 2, "MIN_SCORE": 3}
 C = None
 TRIES = 3
+# 各品种通用的排除词（行情评论、研报、股票、广告、教程类），新品种可写 NOISE = re.compile(news.BASE_NOISE + r"|本品种排除词", re.I)
+BASE_NOISE = (r"早评|午评|晚评|日评|早盘|午盘|夜盘|收盘|开盘|盘面|盘中|操作建议|策略|日报|周报|月报|快讯|一览|行情$|行情分析|价格行情|今日|最新价格|报价|走势分析|技术分析|"
+              r"股票|股份|概念股|涨停|跌停|招聘|中标|融资|stock to buy|shares|dividend|penny|earnings call|"
+              r"指南|解读|怎么|如何|攻略|commentary|opinion|what is|guide|how to|explained|interview|blog|webinar|podcast")
 
 
 def get(url):
