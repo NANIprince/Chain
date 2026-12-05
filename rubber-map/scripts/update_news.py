@@ -47,7 +47,7 @@ RUBBER = re.compile(r"橡胶|胶价|胶农|轮胎|rubber|tyre|tire", re.I)
 NOISE = re.compile(r"早评|午评|晚评|日评|早盘|午盘|夜盘|收盘|开盘|盘面|盘中|操作建议|策略|日报|周报|月报|快讯|一览|行情$|行情分析|价格行情|今日|最新价格|报价|走势分析|技术分析|"
                    r"股票|股份|概念股|涨停|跌停|招聘|中标|融资|手套|鞋|床垫|地板|跑道|playground|gloves|mattress|stock to buy|shares|"
                    r"指南|解读|怎么|如何|攻略|倒计时|入场券|合规工具|平台|commentary|opinion|timeline|what is|policy brief|briefing|guide|how to|what it means|explained|interview|blog|webinar|podcast|readiness|prepar|tool|platform|"
-                   r"coffee|cocoa|soy|palm oil|timber|furniture|leather|IKEA|咖啡|可可|大豆|棕榈油|家具", re.I)
+                   r"走私|逃税|查封|摩多|smuggl|coffee|cocoa|soy|palm oil|timber|furniture|leather|IKEA|咖啡|可可|大豆|棕榈油|家具", re.I)
 NODES = [  # 关键词 → 图谱节点
     (r"泰国|Thai", "TH"), (r"印尼|印度尼西亚|Indonesia", "ID"), (r"越南|Vietnam", "VN"), (r"马来西亚|Malaysia", "MY"),
     (r"科特迪瓦|Ivory Coast|C[oô]te d", "CI"), (r"海南|云南|国产胶", "CNP"), (r"欧盟|EUDR|欧洲|EU\b|Europe", "EU"),
@@ -147,7 +147,7 @@ def iso_week(d):
 
 def select(cands, existing, manual):
     """打分、去重、每周限量。existing 是之前已收录的自动新闻（保留），manual 是人工整理的新闻（不重复收录）。"""
-    keep = list(existing)
+    keep = [e for e in existing if not NOISE.search(e["title"])]   # 规则调整后，旧条目也按新规则清理
     pool = []
     for c in cands:
         text = c["title"] + " " + c["desc"]
