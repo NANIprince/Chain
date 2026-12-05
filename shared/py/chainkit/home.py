@@ -46,34 +46,76 @@ def ago(daily, days):
     return None
 
 
-ALERT_SIGMA = 2.5      # 最近一次涨跌超过过去三个月涨跌幅标准差的几倍，就在首页标红
+ALERT_SIGMA = 2.5      # 单日：最近一次涨跌超过过去三个月涨跌幅标准差的几倍，就在首页标红
+ALERT_VOL_RATIO = 2.0  # 持续：最近 5 次涨跌的波动率超过过去三个月波动率的几倍，也标红
+ALERT_RECENT = 5       # “最近几次”涨跌算持续放大
 ALERT_WINDOW = 91      # 三个月（天）
 ALERT_MIN_OBS = 20     # 三个月里至少要有这么多次涨跌才算（旬度、月度序列样本太少就不判断）
 ALERT_FRESH = 7        # 最新一次价格距离文件最后一天超过这么多天，就不算“当前”异动
+ALERT_CONFIRM = 1.0    # 国内主力连续合约的单日跳动，要同品种另一条价格同向动了这么多倍自身 σ 才算（排除换月假跳空）
+
+
+def robust_sd(xs):
+    """稳健标准差：1.4826 × 中位数绝对偏差。窗口里有过一两次暴涨暴跌也不会把 σ 拉大。"""
+    xs = sorted(xs)
+    med = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+    dev = sorted(abs(x - med) for x in xs)
+    mad = dev[len(dev) // 2] if len(dev) % 2 else (dev[len(dev) // 2 - 1] + dev[len(dev) // 2]) / 2
+    return 1.4826 * mad
 
 
 def alerts(series, rows, derived):
-    """每条市场价格（不含只算价差用的、折算出来的）：最近一次涨跌幅 vs 过去三个月涨跌幅的标准差。"""
+    """每条市场价格（不含只算价差用的、折算出来的）判断两种异动：
+    单日：最近一次涨跌幅 > 2.5 × 过去三个月涨跌幅的稳健标准差；
+    持续：最近 5 次涨跌的均方根 > 2 × 同一个稳健标准差。
+    国内“主力连续”合约换月那天会有假跳空，所以它的单日异动要同品种另一条价格在同一天（或前后一天）同向明显变动才算。"""
     if not rows:
         return []
     end = datetime.date.fromisoformat(rows[-1][0])
-    out = []
+    stats = []
     for k, s in enumerate(series):
         if s[4] == "价差" or s[0] in derived:
             continue
         pts = [(datetime.date.fromisoformat(r[0]), r[1 + k]) for r in rows if 1 + k < len(r) and isinstance(r[1 + k], (int, float)) and r[1 + k] > 0]
-        if len(pts) < ALERT_MIN_OBS + 2 or (end - pts[-1][0]).days > ALERT_FRESH:
+        if len(pts) < ALERT_MIN_OBS + ALERT_RECENT + 1:
             continue
         rets = [(pts[i][0], pts[i][1] / pts[i - 1][1] - 1) for i in range(1, len(pts))]
-        d_last, r_last = rets[-1]
-        start = d_last - datetime.timedelta(days=ALERT_WINDOW)
-        win = [r for d, r in rets[:-1] if d >= start]
+        recent = rets[-ALERT_RECENT:]
+        start = recent[0][0] - datetime.timedelta(days=ALERT_WINDOW)
+        win = [r for d, r in rets[:-ALERT_RECENT] if d >= start]
         if len(win) < ALERT_MIN_OBS:
             continue
-        mean = sum(win) / len(win)
-        sd = (sum((r - mean) ** 2 for r in win) / (len(win) - 1)) ** 0.5
-        if sd > 0 and abs(r_last) > ALERT_SIGMA * sd:
-            out.append({"name": s[1], "date": d_last.isoformat(), "chg": round(r_last, 5), "sd": round(sd, 5), "z": round(abs(r_last) / sd, 1)})
+        sd = robust_sd(win)
+        if sd <= 0:
+            continue
+        stats.append({"s": s, "rets": dict(rets), "recent": recent, "sd": sd,
+                      "roll": "主力连续" in str(s[5] if len(s) > 5 else ""), "fresh": (end - pts[-1][0]).days <= ALERT_FRESH})
+
+    def confirmed(st, d, sign):
+        for o in stats:
+            if o is st:
+                continue
+            for dd in (d - datetime.timedelta(days=1), d, d + datetime.timedelta(days=1)):
+                r = o["rets"].get(dd)
+                if r is not None and r * sign > 0 and abs(r) >= ALERT_CONFIRM * o["sd"]:
+                    return True
+        return False
+
+    out = []
+    for st in stats:
+        if not st["fresh"]:
+            continue
+        s, sd = st["s"], st["sd"]
+        d_last, r_last = st["recent"][-1]
+        if abs(r_last) > ALERT_SIGMA * sd and (not st["roll"] or confirmed(st, d_last, 1 if r_last > 0 else -1)):
+            out.append({"kind": "jump", "name": s[1], "date": d_last.isoformat(), "chg": round(r_last, 5), "sd": round(sd, 5), "z": round(abs(r_last) / sd, 1)})
+            continue
+        # 持续放大：先剔除没经交叉确认的换月跳空，再算最近几次涨跌的均方根
+        rs = [r for d, r in st["recent"] if not (st["roll"] and abs(r) > ALERT_SIGMA * sd and not confirmed(st, d, 1 if r > 0 else -1))]
+        if len(rs) >= ALERT_RECENT - 1:
+            vol = (sum(r * r for r in rs) / len(rs)) ** 0.5
+            if vol > ALERT_VOL_RATIO * sd:
+                out.append({"kind": "vol", "name": s[1], "date": d_last.isoformat(), "from": st["recent"][0][0].isoformat(), "vol": round(vol, 5), "sd": round(sd, 5), "z": round(vol / sd, 1)})
     return out
 
 
