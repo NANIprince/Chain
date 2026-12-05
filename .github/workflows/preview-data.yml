@@ -55,6 +55,10 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
             git commit -m "分支预览：自动更新数据 $(date -u +%F)"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            # 运行期间分支上有新提交时：数据文件以这次抓到的为准（-X theirs），再按合并后的数据重建首页摘要
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+            python scripts/build_home.py
+            git add home-data.js
+            git diff --cached --quiet || git commit -m "重建首页摘要"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
