@@ -1,0 +1,42 @@
+name: 更新进出口数据
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 每天 UTC 22:00（北京时间早上 6 点）
+  workflow_dispatch:        # 也可以在 Actions 页面手动运行
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-trade
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 从 UN Comtrade 下载数据
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}   # 可选：在仓库 Secrets 里添加后自动使用
+        run: python rubber-map/scripts/update_trade.py
+
+      - name: 有实际变化时提交
+        run: |
+          git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv
+          # 只改了生成日期不算变化，避免每天空提交
+          if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"'; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git commit -m "自动更新进出口数据 $(date -u +%F)"
+            git push
+          else
+            echo "数据没有变化，不提交。"
+          fi
