@@ -4,7 +4,7 @@
     NAME           中文品种名，如 "铜"
     NS             数据文件的全局变量名，如 "CU"
     SERIES         [(id, 来源, 代码, 名称, 单位, 换算, 显示, 来源说明), ...]，列顺序就是 prices.js 每行的顺序
-                   来源：inner = 新浪国内期货；global = 新浪外盘期货；yahoo = 雅虎财经；
+                   来源：inner = 新浪国内期货；global = 新浪外盘期货；yahoo = 雅虎财经；fred = 美联储圣路易斯分行 FRED 序列（月度等，免密钥 CSV）；
                          func = 自定义函数（代码位置放一个函数 f(since) → {日期: 收盘价}）
                    换算：见 shared/units.js（usd、usc_bu、usc_bu56、usc_lb、usd_gal、cny、cny_vat9、cny_vat13……）
                    显示：主线 = 粗线；隐藏 = 默认不画（点图例打开）；显示 = 默认画细线；价差 = 只用来算价差
@@ -24,6 +24,7 @@ from .common import rebuild_home, load_cfg, get as _get, file_age_days, soft_run
 
 SINA_INNER = "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{sym}=/InnerFuturesNewService.getDailyKLine?symbol={sym}&_={ts}"
 SINA_GLOBAL = "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{sym}=/GlobalFuturesService.getGlobalFuturesDailyKLine?symbol={sym}&_={ts}&source=web"
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sym}&cosd={since}"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={a}&period2={b}&interval=1d"
 FX = "https://api.frankfurter.dev/v1/{a}..{b}?base=USD&symbols=CNY"
 
@@ -74,6 +75,19 @@ def yahoo_daily(sym, since):
     return parse_rows(rows, since)
 
 
+def fred_series(sym, since):
+    """FRED CSV：observation_date,值；缺值为 "."。"""
+    out = {}
+    for line in get(FRED.format(sym=sym, since=since)).splitlines()[1:]:
+        d, _, v = line.partition(",")
+        try:
+            if d >= since:
+                out[d] = round(float(v), 4)
+        except ValueError:
+            pass
+    return out
+
+
 def fetch_series(kind, sym, since):
     """返回 ({日期: 收盘价}, 实际来源)。"""
     if kind == "func":
@@ -81,6 +95,12 @@ def fetch_series(kind, sym, since):
             return sym(since), "自定义"
         except (SystemExit, Exception) as e:
             print(f"  自定义来源失败：{e}")
+            return {}, "无"
+    if kind == "fred":
+        try:
+            return fred_series(sym, since), "FRED"
+        except (SystemExit, Exception) as e:
+            print(f"  FRED {sym} 失败：{e}")
             return {}, "无"
     if kind == "yahoo":
         try:
@@ -172,7 +192,7 @@ def run(a):
     ns = C.NS
     lines = [
         f"// {C.NAME}价格（日度）：由 scripts/update_prices.py 自动生成，请勿手改（重跑脚本即可更新）。",
-        f"// 生成日期：{today}；来源：{'、'.join(srcs)}期货日线收盘价（新浪为主力连续）；汇率为欧洲央行参考汇率（假日沿用上一工作日）。",
+        f"// 生成日期：{today}；来源：" + ("FRED 月均价" if srcs == ["FRED"] else f"{'、'.join(srcs)}期货日线收盘价（新浪为主力连续）") + "；汇率为欧洲央行参考汇率（假日沿用上一工作日）。",
         f"// 每行：日期, {cols}, 美元兑人民币。没有数据填 null。",
         "// " + (C.CONV_NOTE or "页面换算方式见 shared/units.js。") + "周度、月度由日度自动取均值。",
         "// 显示：主线 = 粗线；隐藏 = 默认不画（点图例可打开）；显示 = 默认画细线；价差 = 只用来算价差。价差和文字说明在 scripts/update_prices.py 的 SPREAD、TEXT 里改。",

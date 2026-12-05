@@ -28,7 +28,7 @@ const iCNY = 1 + n + fxList.indexOf("CNY"), iJPY = fxList.includes("JPY") ? 1 + 
 
 let catF = "全部";
 const shown = () => news.filter(e => catF === "全部" || e.cat === catF);
-let freq = store.get("priceFreq", "W"), withTax = T.taxToggle && store.get("priceTax", "0") === "1", selNews = null, chart = null, C = {};
+let freq = store.get("priceFreq", T.defaultFreq || "W"), withTax = T.taxToggle && store.get("priceTax", "0") === "1", selNews = null, chart = null, C = {};
 
 function toUsd(r) {
   const fx = { CNY: r[iCNY], JPY: iJPY >= 0 ? r[iJPY] : null };
