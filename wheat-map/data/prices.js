@@ -9,8 +9,7 @@ WHEAT.priceSeries = [
   ["KE", "堪萨斯硬红冬小麦主力", "美分/蒲式耳", "usc_bu", "隐藏", "CME Group 堪萨斯城硬红冬小麦期货，雅虎财经 KE=F 连续合约日线"],
   ["ZC", "CBOT 玉米主力（算价差用）", "美分/蒲式耳", "usc_bu56", "价差", "芝加哥期货交易所，新浪财经外盘主力连续日线；备用雅虎财经 ZC=F"],
 ];
-WHEAT.priceSpread = [{"id": "KC−芝加哥", "name": "堪萨斯硬红 − 芝加哥软红（蛋白溢价）", "legs": [["KE", 1], ["ZW", -1]], "zeroLine": true, "kpiLabel": "KC − 芝加哥价差", "kpiNote": "硬红麦（面包麦）相对软红麦的溢价", "note": "堪萨斯硬红冬小麦（高蛋白、做面包）− 芝加哥软红冬小麦（低蛋白、做饼干和饲用）反映优质麦的紧缺程度；"}, {"id": "麦−玉米", "name": "小麦 − 玉米（饲用替代）", "legs": [["ZW", 1], ["ZC", -1]], "kpiLabel": "小麦 − 玉米价差", "kpiNote": "价差小时饲料厂多用小麦", "note": "芝加哥小麦 − 玉米（都折成美元/吨）收窄时，饲料厂会用小麦替代玉米，小麦饲用需求增加；走阔时相反。"}];
-WHEAT.priceSpreadAxis = "价差 美元/吨（0 线以上 = 前者升水）";
+WHEAT.priceSpread = [{"id": "麦−玉米", "name": "小麦 − 玉米（饲用替代）", "legs": [["ZW", 1], ["ZC", -1]], "kpiLabel": "小麦 − 玉米价差", "kpiNote": "价差小时饲料厂多用小麦", "note": "芝加哥小麦 − 玉米（都折成美元/吨）收窄时，饲料厂会用小麦替代玉米，小麦饲用需求增加；走阔时相反。"}];
 WHEAT.priceText = {"mainLabel": "CBOT 软红冬小麦（全球成交最大的小麦期货）", "kpiLabel": "CBOT 小麦主力", "taxToggle": false};
 WHEAT.priceFx = ["CNY"];
 WHEAT.prices = [
