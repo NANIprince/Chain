@@ -3,7 +3,8 @@
 用产业链图谱看大宗商品的供需，供个人投资研究使用。
 
 ## 在线访问
-**https://naniprince.github.io/Chain/**（GitHub Pages，打开后自动跳到天然橡胶图谱）
+**https://naniprince.github.io/Chain/**
+（GitHub Pages，打开后自动跳到天然橡胶图谱）
 
 - 网站加了 `noindex, nofollow`，搜索引擎不会收录，但知道网址的人都能打开。
 - 改动合并到 `main` 后，网站一般一两分钟内更新。
