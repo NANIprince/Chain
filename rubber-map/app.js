@@ -51,7 +51,25 @@ const capacity = (R.capacity || []).map((r, i) => {
   if (!byId[r[0]]) warnings.push(`capacity.js 第 ${i + 1} 行引用了不存在的节点「${r[0]}」`);
   return { id: r[0], name: r[1], co: r[2], add: r[3], unit: r[4] || "", start: r[5] || "", end: r[6] || "", prog: Math.max(0, Math.min(100, +r[7] || 0)), note: r[8] || "" };
 }).filter(c => byId[c.id]);
+const EXIT_TYPES = ["关厂", "停线", "砍伐改种", "弃割", "拟建取消"];
+const exits = (R.exits || []).map((r, i) => {
+  if (!byId[r[0]]) warnings.push(`exits.js 第 ${i + 1} 行引用了不存在的节点「${r[0]}」`);
+  if (r[7] && !EXIT_TYPES.includes(r[7])) warnings.push(`exits.js 第 ${i + 1} 行的类型「${r[7]}」无法识别（可用：${EXIT_TYPES.join("、")}）`);
+  return { id: r[0], name: r[1], co: r[2], cut: r[3], unit: r[4] || "", ann: r[5] || "", end: r[6] || "", type: r[7] || "关厂", note: r[8] || "" };
+}).filter(c => byId[c.id]);
 const today = new Date().toISOString().slice(0, 10);
+// 净变化：窗口内（近 N 个月投产/退出，以及未来）的新增 − 退出，按单位分别合计；拟建取消不计入
+const capFrom = (() => { const d = new Date(); d.setMonth(d.getMonth() - (R.capacityWindowMonths ?? 24)); return d.toISOString().slice(0, 7); })();
+const inWin = d => !d || String(d).slice(0, 7) >= capFrom;
+const exitDone = e => e.end && String(e.end).slice(0, 10) <= today.slice(0, String(e.end).length);
+function capNet(id) {
+  const m = {};
+  const get = u => m[u] || (m[u] = { add: 0, cut: 0 });
+  capacity.filter(c => c.id === id && inWin(c.end)).forEach(c => get(c.unit).add += +c.add || 0);
+  exits.filter(e => e.id === id && e.type !== "拟建取消" && inWin(e.end)).forEach(e => get(e.unit).cut += +e.cut || 0);
+  return Object.entries(m).map(([unit, v]) => ({ unit, add: v.add, cut: v.cut, net: v.add - v.cut }));
+}
+const netSgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v));
 const thisMonth = new Date().getMonth();
 const SEV = { "高": 3, "中": 2, "低": 1 };
 const demandMin = SEV[R.demandAlertMinLevel] || 2;
@@ -243,7 +261,7 @@ $("#title").textContent = R.title || "天然橡胶供需图谱";
 document.title = R.title || document.title;
 $("#note").textContent = (R.note || "") + ` 单位：${unit}。`;
 $("#periods").innerHTML = periods.map((p, i) => `<button data-i="${i}">${esc(p)}</button>`).join("");
-$("#legend").innerHTML = `<span>短缺</span><span class="ramp"></span><span>过剩</span><span>· 节点颜色 = 缺口率（供应−需求）÷ 需求，±${Math.round((R.gapColorMax || 0.08) * 100)}% 封顶 · 连线宽度 = 流量 · 库存（今年/去年）= 库存总量及其与上期之比 · 开工率同比单位 pp = 百分点 · <b style="color:var(--sev2)">▲</b> = 有生效中或即将开始的预警</span>`;
+$("#legend").innerHTML = `<span>短缺</span><span class="ramp"></span><span>过剩</span><span>· 节点颜色 = 缺口率（供应−需求）÷ 需求，±${Math.round((R.gapColorMax || 0.08) * 100)}% 封顶 · 连线宽度 = 流量 · 库存（今年/去年）= 库存总量及其与上期之比 · 开工率同比单位 pp = 百分点 · <b style="color:var(--sev2)">▲</b> = 有生效中或即将开始的预警 · 产能 <b style="color:var(--surplus)">+新增</b> − <b style="color:var(--short)">退出</b> = 净变化（近 ${R.capacityWindowMonths ?? 24} 个月及未来）</span>`;
 
 // ---------- 关键数字 ----------
 function renderKpis() {
@@ -310,11 +328,11 @@ function renderGraph() {
           return `${esc(s.name)} → ${esc(t.name)}<br><b>${fmt(p.data.value)}</b> ${esc(unit)}<br><span style="color:${C["--ink2"]}">占 ${esc(s.name)} 流出 ${pct(p.data.value / s.outflow).replace("+", "")}</span>`;
         }
         const s = S[p.data.name];
-        return `<b>${esc(s.name)}</b> <span style="color:${C["--ink2"]}">${esc(s.layer)}</span><br>供应 ${fmt(s.supply)} · 需求 ${fmt(s.demand)}<br>缺口 <b style="color:${s.gap < 0 ? C["--short"] : s.gap > 0 ? C["--surplus"] : "inherit"}">${sgn(s.gap)}</b>（${pct(s.ratio)}）` + (s.days != null ? `<br>库存 ${fmt(s.inv)}，可用 ${Math.round(s.days)} 天` : "") + (s.util != null ? `<br>开工率 ${fmt(s.util)}%` + (utilYoy(s.id) != null ? `，同比 <b>${ppTxt(utilYoy(s.id))}</b>（上期 ${fmt(all[pi - 1][s.id].util)}%）` : "") : "") + (invRatio(s.id) != null ? `<br>库存比值 ${esc(periods[pi])}/${esc(periods[pi - 1])}：<b>${ratioTxt(invRatio(s.id))}</b>（${fmt(s.inv)} ÷ ${fmt(all[pi - 1][s.id].inv)}）` : "") + topCos(s.id) + (calendar[s.id] ? `<br><span style="color:${C["--ink2"]}">本月农时：</span>${esc(calendar[s.id].months[thisMonth])}` : "") + nodeAlerts(s.id).map(a => `<br><span style="color:${C["--sev" + a.sv] || "inherit"}">● ${esc(a.sev)}</span> ${esc(a.title)}`).join("");
+        return `<b>${esc(s.name)}</b> <span style="color:${C["--ink2"]}">${esc(s.layer)}</span><br>供应 ${fmt(s.supply)} · 需求 ${fmt(s.demand)}<br>缺口 <b style="color:${s.gap < 0 ? C["--short"] : s.gap > 0 ? C["--surplus"] : "inherit"}">${sgn(s.gap)}</b>（${pct(s.ratio)}）` + (s.days != null ? `<br>库存 ${fmt(s.inv)}，可用 ${Math.round(s.days)} 天` : "") + (s.util != null ? `<br>开工率 ${fmt(s.util)}%` + (utilYoy(s.id) != null ? `，同比 <b>${ppTxt(utilYoy(s.id))}</b>（上期 ${fmt(all[pi - 1][s.id].util)}%）` : "") : "") + (invRatio(s.id) != null ? `<br>库存比值 ${esc(periods[pi])}/${esc(periods[pi - 1])}：<b>${ratioTxt(invRatio(s.id))}</b>（${fmt(s.inv)} ÷ ${fmt(all[pi - 1][s.id].inv)}）` : "") + topCos(s.id) + (calendar[s.id] ? `<br><span style="color:${C["--ink2"]}">本月农时：</span>${esc(calendar[s.id].months[thisMonth])}` : "") + capNet(s.id).map(c => `<br>产能 <b style="color:${C["--surplus"]}">+${fmt(c.add)}</b> − <b style="color:${C["--short"]}">${fmt(c.cut)}</b> = 净 <b>${netSgn(c.net)}</b> ${esc(c.unit)}`).join("") + nodeAlerts(s.id).map(a => `<br><span style="color:${C["--sev" + a.sv] || "inherit"}">● ${esc(a.sev)}</span> ${esc(a.title)}`).join("");
       }
     },
     series: [{
-      type: "sankey", left: 10, right: 150, top: 10, bottom: 10, nodeWidth: 16, nodeGap: 10, draggable: true,
+      type: "sankey", left: 10, right: 215, top: 10, bottom: 10, nodeWidth: 16, nodeGap: 10, draggable: true,
       layoutIterations: 64, nodeAlign: "justify",
       emphasis: { focus: "adjacency" },
       lineStyle: { color: C["--ink2"], opacity: 0.13, curveness: 0.5 },
@@ -324,8 +342,8 @@ function renderGraph() {
         itemStyle: { color: gapColor(s.ratio), borderColor: s.id === sel ? C["--ink"] : "transparent", borderWidth: s.id === sel ? 2 : 0 },
         label: {
           position: "right",
-          formatter: () => (Math.abs(s.gap) > 0.05 ? `{n|${s.name}} {${s.gap < 0 ? "s" : "p"}|${sgn(s.gap)}}` : `{n|${s.name}}`) + (s.inv != null ? `\n{k|库存 ${fmt(s.inv)}${invRatio(s.id) != null ? "（今年/去年 " + ratioTxt(invRatio(s.id)) + "）" : ""}}` : "") + (s.util != null ? `\n{k|开工率 ${fmt(s.util)}%${utilYoy(s.id) != null ? "（同比 " + ppTxt(utilYoy(s.id)) + "）" : ""}}` : "") + (nodeAlerts(s.id).length ? ` {w|▲${nodeAlerts(s.id).length}}` : ""),
-          rich: { k: { color: C["--ink2"], fontSize: 11, padding: [2, 0, 0, 0] }, w: { color: C["--sev" + Math.max(...nodeAlerts(s.id).map(a => a.sv), 1)], fontSize: 11, fontWeight: 600 }, n: { color: C["--ink"], fontSize: 12 }, s: { color: C["--short"], fontSize: 12, fontWeight: 600 }, p: { color: C["--surplus"], fontSize: 12, fontWeight: 600 } }
+          formatter: () => (Math.abs(s.gap) > 0.05 ? `{n|${s.name}} {${s.gap < 0 ? "s" : "p"}|${sgn(s.gap)}}` : `{n|${s.name}}`) + (s.inv != null ? `\n{k|库存 ${fmt(s.inv)}${invRatio(s.id) != null ? "（今年/去年 " + ratioTxt(invRatio(s.id)) + "）" : ""}}` : "") + (s.util != null ? `\n{k|开工率 ${fmt(s.util)}%${utilYoy(s.id) != null ? "（同比 " + ppTxt(utilYoy(s.id)) + "）" : ""}}` : "") + (nodeAlerts(s.id).length ? ` {w|▲${nodeAlerts(s.id).length}}` : "") + capNet(s.id).map(c => `\n{k|产能 }{a|+${fmt(c.add)}}{k| }{x|−${fmt(c.cut)}}{k| 净${netSgn(c.net)} ${c.unit.replace("/年", "")}}`).join(""),
+          rich: { a: { color: C["--surplus"], fontSize: 11, fontWeight: 600, padding: [2, 0, 0, 0] }, x: { color: C["--short"], fontSize: 11, fontWeight: 600, padding: [2, 0, 0, 0] }, k: { color: C["--ink2"], fontSize: 11, padding: [2, 0, 0, 0] }, w: { color: C["--sev" + Math.max(...nodeAlerts(s.id).map(a => a.sv), 1)], fontSize: 11, fontWeight: 600 }, n: { color: C["--ink"], fontSize: 12 }, s: { color: C["--short"], fontSize: 12, fontWeight: 600 }, p: { color: C["--surplus"], fontSize: 12, fontWeight: 600 } }
         }
       })),
       links: S._flows.filter(f => f.v > 0).map(f => ({ source: f.from, target: f.to, value: +f.v.toFixed(2) }))
@@ -443,7 +461,7 @@ function renderDetail() {
       <div><span>库存可用天数</span><b>${s.days == null ? "–" : Math.round(s.days) + " 天"}</b></div>
       ${s.util != null ? `<div><span>产能利用率（开工率）</span><b>${fmt(s.util)}%</b></div><div><span>较上期</span><b>${pi > 0 && all[pi - 1][s.id].util != null ? (s.util - all[pi - 1][s.id].util >= 0 ? "+" : "−") + fmt(Math.abs(s.util - all[pi - 1][s.id].util)) + " 个百分点" : "–"}</b></div>` : ""}
     </div>
-    ${calBlock(s.id)}${nodeAlertBlock(s.id)}${weeklyBlock(s.id)}${capBlock(s.id)}
+    ${calBlock(s.id)}${nodeAlertBlock(s.id)}${weeklyBlock(s.id)}${netBlock(s.id)}${capBlock(s.id)}${exitBlock(s.id)}
     <h3>各期供应与需求</h3><div id="trend"></div>
     ${companyBlock(s.id)}
     <h3>流入（来自）</h3>${list(s.ins, s.inflow)}
@@ -480,7 +498,19 @@ function capBlock(id) {
     <div class="ct"><span><b>${esc(c.name)}</b><em>${esc(c.co)} · 新增 ${fmt(c.add)} ${esc(c.unit)}</em></span><span class="n">${c.prog >= 100 ? "已投产" : c.prog + "%"}</span></div>
     <div class="pb"><i style="width:${c.prog}%" class="${c.prog >= 100 ? "full" : ""}"></i></div>
     <div class="cd"><span>开工 ${esc(c.start || "–")}</span><span>预计投产 ${esc(c.end || "–")}</span></div></li>`).join("")}</ul>
-    ${Object.keys(sum).length ? `<p class="cnote">尚未投产合计：${Object.entries(sum).map(([u, v]) => fmt(v) + " " + esc(u)).join("，")}。示例估算，悬停看来源。</p>` : ""}`;
+    ${Object.keys(sum).length ? `<p class="cnote">尚未投产合计：${Object.entries(sum).map(([u, v]) => fmt(v) + " " + esc(u)).join("，")}。部分数字为估算（来源里标【估】），悬停看来源。</p>` : `<p class="cnote">部分数字为估算（来源里标【估】），悬停看来源。</p>`}`;
+}
+function netBlock(id) {
+  const ns = capNet(id); if (!ns.length) return "";
+  return `<h3>产能净变化</h3><div class="dk">${ns.map(c => `<div><span>新增 − 退出（${esc(c.unit)}）</span><b><span class="pos">+${fmt(c.add)}</span> − <span class="neg">${fmt(c.cut)}</span> = <span class="${c.net < 0 ? "neg" : c.net > 0 ? "pos" : ""}">${netSgn(c.net)}</span></b></div>`).join("")}</div>
+    <p class="cnote">统计 ${esc(capFrom)} 以来已投产/已退出以及未来计划投产/退出的项目；拟建取消不计入。</p>`;
+}
+function exitBlock(id) {
+  const es = exits.filter(e => e.id === id); if (!es.length) return "";
+  return `<h3>产能退出</h3><ul class="cap exit">${es.map(e => `<li title="${esc(e.note)}" class="${e.type === "拟建取消" ? "cancel" : ""}">
+    <div class="ct"><span><b>${esc(e.name)}</b><em>${esc(e.co)} · ${esc(e.type)} · 退出 ${fmt(e.cut)} ${esc(e.unit)}</em></span><span class="n">${e.type === "拟建取消" ? "已取消" : exitDone(e) ? "已退出" : "退出中"}</span></div>
+    <div class="cd"><span>宣布 ${esc(e.ann || "–")}</span><span>${e.type === "拟建取消" ? "取消" : "退出完成"} ${esc(e.end || "–")}</span></div></li>`).join("")}</ul>
+    <p class="cnote">部分数字为估算（来源里标【估】），悬停看来源。</p>`;
 }
 function topCos(id) {
   const big = companies.filter(c => c.id === id && c.vals[pi] >= minShare).sort((a, b) => b.vals[pi] - a.vals[pi]);
