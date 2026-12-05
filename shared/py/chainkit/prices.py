@@ -16,6 +16,8 @@
     TEXT           页面文字：{"mainLabel", "kpiLabel", "taxToggle", "unit"}
     CONV_NOTE      写在 prices.js 开头的换算说明（一行）
     PRICE_FX       汇率列，默认 ["CNY"]
+    DERIVED        由已下载序列算出的折算序列：[{"id", "name", "unit", "conv", "display", "note", "legs": [[序列id, 系数], ...], "const": 常数}, ...]
+                   值 = Σ 系数 × 序列 + 常数，任一腿缺数据时为 null；排在 SERIES 之后
 """
 import argparse, datetime, json, os, re, tempfile, time, urllib.parse
 from .common import rebuild_home, load_cfg, get as _get, file_age_days, soft_run
@@ -25,7 +27,7 @@ SINA_GLOBAL = "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={a}&period2={b}&interval=1d"
 FX = "https://api.frankfurter.dev/v1/{a}..{b}?base=USD&symbols=CNY"
 
-DEFAULTS = {"YAHOO_FALLBACK": {}, "SPREAD": [], "SPREAD_AXIS": None, "TEXT": {}, "FALLBACK_MAIN": None, "CONV_NOTE": "", "PRICE_FX": ["CNY"]}
+DEFAULTS = {"YAHOO_FALLBACK": {}, "SPREAD": [], "SPREAD_AXIS": None, "TEXT": {}, "FALLBACK_MAIN": None, "CONV_NOTE": "", "PRICE_FX": ["CNY"], "DERIVED": []}
 C = None          # 当前品种设置
 TRIES = 4
 
@@ -143,6 +145,12 @@ def run(a):
         main_id = fb
     if len(px[main_id]) < 100:
         raise SystemExit("主线数据太少，prices.js 未修改。")
+    for d in C.DERIVED:   # 折算序列（如纽卡斯尔离岸价 + 运费 → 中国到岸价）
+        days = set.intersection(*[set(px.get(i, {})) for i, _ in d["legs"]]) if d["legs"] else set()
+        px[d["id"]] = {t: round(sum(w * px[i][t] for i, w in d["legs"]) + d.get("const", 0), 2) for t in days}
+        used[d["id"]] = "无"
+        series.append((d["id"], "derived", None, d["name"], d["unit"], d["conv"], d["display"], d["note"]))
+        print(f"  {d['name']}（折算）：{len(px[d['id']])} 天")
     fx = usd_cny(a.since, today)
     print(f"  美元兑人民币：{len(fx)} 天")
     if len(fx) < 100:
