@@ -28,7 +28,7 @@ window.CHAIN_COMMODITIES = [
     chain: "中国、澳大利亚、蒙古、俄罗斯、美国矿区 → 出口/本国使用 → 焦化厂", accent: "#3b3340" },
   { id: "aluminium", name: "铝", en: "Aluminium", category: "金属", path: "aluminium-map/", ns: "AL", prices: "aluminium-map/data/prices.js", news: ["aluminium-map/data/news.js", "aluminium-map/data/news_auto.js"],
     chain: "几内亚、澳大利亚铝土矿 → 氧化铝厂 → 电解铝厂 → 原铝消费地（铝加工厂）", accent: "#4a5560" },
-  { id: "ironore", name: "铁矿石", en: "Iron ore", category: "金属", soon: true, path: "ironore-map/", ns: "FE",
+  { id: "ironore", name: "铁矿石", en: "Iron ore", category: "金属", path: "ironore-map/", ns: "FE", prices: "ironore-map/data/prices.js", news: ["ironore-map/data/news.js", "ironore-map/data/news_auto.js"],
     chain: "澳大利亚、巴西矿山 → 海运出口 → 中国等港口库存 → 钢厂高炉", accent: "#5a2e24" },
   { id: "lithium", name: "锂", en: "Lithium", category: "金属", soon: true, path: "lithium-map/", ns: "LI",
     chain: "澳大利亚锂辉石、智利/阿根廷盐湖、中国锂云母 → 锂盐厂（碳酸锂、氢氧化锂）", accent: "#2f4f5a" },
