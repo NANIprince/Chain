@@ -1,4 +1,4 @@
-// 首页：读取 commodities.js 里每个品种的价格文件，画主力合约的周均价走势（美元/吨），作为进入各品种图谱的入口。
+// 首页：读取 commodities.js 里每个品种的价格文件，画主力合约的周均价走势（美元/吨；原油为美元/桶），作为进入各品种图谱的入口。
 // 不含价差。换算规则和各图谱的「行情与新闻」一致。
 (() => {
 const LIST = window.CHAIN_COMMODITIES || [];
@@ -37,7 +37,7 @@ function prepare(c) {
     .filter(p => p.v != null);
   const weekly = []; let cur = null;
   daily.forEach(p => { const k = isoWeek(p.date); if (!cur || cur.k !== k) { cur = { k, date: p.date, sum: 0, cnt: 0 }; weekly.push(cur); } cur.date = p.date; cur.sum += p.v; cur.cnt++; });
-  return { c, s, daily, weekly: weekly.map(w => ({ date: w.date, v: w.sum / w.cnt })), sample: !!R.pricesIsSample,
+  return { c, s, unit: c.unit || R.priceUnit || "美元/吨", daily, weekly: weekly.map(w => ({ date: w.date, v: w.sum / w.cnt })), sample: !!R.pricesIsSample,
     news: [...(R.news || []), ...(R.newsAuto || [])].filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && !(R.newsHide || []).includes(r[2])).sort((a, b) => a[0] < b[0] ? 1 : -1) };
 }
 // 距今 N 天前最近的一个交易日的价格
@@ -59,7 +59,7 @@ function card(d) {
   const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
   const w = chg(7), y = chg(365);
   const head = `<div class="ch"><div><h2>${esc(c.name)}<span class="en">${esc(c.en || "")}</span></h2><p class="ml">${s ? esc(s.name) : "暂无价格"}${d.sample ? "（示意数据）" : ""}</p></div>`
-    + `<div class="px"><div class="v">${last ? num(last.v) : "–"}<small>美元/吨</small></div><div class="d"><span class="${cls(w)}">近一周 ${pct(w)}</span><span class="${cls(y)}">近一年 ${pct(y)}</span></div><div class="rg" id="rg-${esc(c.id)}"></div></div></div>`;
+    + `<div class="px"><div class="v">${last ? num(last.v) : "–"}<small>${esc(d.unit)}</small></div><div class="d"><span class="${cls(w)}">近一周 ${pct(w)}</span><span class="${cls(y)}">近一年 ${pct(y)}</span></div><div class="rg" id="rg-${esc(c.id)}"></div></div></div>`;
   const nw = d.news[0];
   return `<article class="card" style="--accent:${esc(c.accent || "var(--ink)")}" data-path="${esc(c.path)}" data-id="${esc(c.id)}" tabindex="0" role="link" aria-label="进入${esc(c.name)}图谱">
     ${head}
@@ -73,7 +73,7 @@ function card(d) {
 function render() {
   charts.forEach(x => x.dispose()); charts = [];
   document.querySelectorAll("#range button").forEach(b => b.classList.toggle("on", +b.dataset.y === years));
-  $("#grid").innerHTML = data.map(card).join("") + `<article class="card add"><h2>更多品种</h2><p>原油、铁矿石、铝、棕榈油……复制一个现有图谱文件夹、换上数据，再在 <code>commodities.js</code> 加一行，这里就会多一张卡片。</p></article>`;
+  $("#grid").innerHTML = data.map(card).join("") + `<article class="card add"><h2>更多品种</h2><p>铁矿石、铝、天然气、棕榈油……复制一个现有图谱文件夹、换上数据，再在 <code>commodities.js</code> 加一行，这里就会多一张卡片。</p></article>`;
   const C = { ink: css("--ink"), ink2: css("--ink2"), line: css("--line"), panel: css("--panel"), p1: css("--p1") };
   data.forEach(d => {
     if (!d.weekly.length) return;
@@ -89,7 +89,7 @@ function render() {
       animation: false,
       grid: { left: 44, right: 12, top: 10, bottom: 24 },
       tooltip: { trigger: "axis", confine: true, backgroundColor: C.panel, borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 },
-        formatter: ps => `${esc(ps[0].value[0])} 当周均价<br><b>${num(ps[0].value[1])}</b> 美元/吨` },
+        formatter: ps => `${esc(ps[0].value[0])} 当周均价<br><b>${num(ps[0].value[1])}</b> ${esc(d.unit)}` },
       xAxis: { type: "time", axisLabel: { color: C.ink2, fontSize: 11, hideOverlap: true }, axisTick: { show: false }, axisLine: { lineStyle: { color: C.line } }, splitLine: { show: false } },
       yAxis: { type: "value", scale: true, splitNumber: 3, axisLabel: { color: C.ink2, fontSize: 11 }, splitLine: { lineStyle: { color: C.line } } },
       series: [{ type: "line", showSymbol: false, data: pts, lineStyle: { width: 2.5, color: C.p1 }, itemStyle: { color: C.p1 },

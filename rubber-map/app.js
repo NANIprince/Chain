@@ -522,7 +522,7 @@ function exitBlock(id) {
 // 各项目单位不同（万条/年、亿只/年、万吨/年…）：先按原单位分别合计，再按 meta.js 的 capEquiv 折算成统一口径（capEquivUnit）；
 // 单位已是「万吨/年」的直接计入；没有折算系数的单列「未折算」，不混进合计。
 const EQU = R.capEquivUnit || "万吨/年";
-const eqf = (id, unit) => unit === "万吨/年" ? 1 : ((R.capEquiv || {})[id] && R.capEquiv[id].unit === unit ? +R.capEquiv[id].k : null);
+const eqf = (id, unit) => unit === "万吨/年" || unit === EQU ? 1 : ((R.capEquiv || {})[id] && R.capEquiv[id].unit === unit ? +R.capEquiv[id].k : null);
 const capVal = r => +("add" in r ? r.add : r.cut) || 0;
 // 供应端 / 需求端：meta.js 的 capSupplyLayers 列出算「供应」的环节（产区、初加工等），其余环节（消费地、终端、压榨）算「需求」
 const supplyLayers = R.capSupplyLayers || layers.slice(0, Math.ceil(layers.length / 2));
@@ -550,10 +550,10 @@ function capSumHtml() {
   ];
   const unAll = {}, cancel = exits.filter(e => e.type === "拟建取消");
   const big = (cls, k, v, d) => `<div class="cs-b ${cls}"><span>${k}</span><b>${v}<small>${esc(EQU)}</small></b><em>${d}</em></div>`;
-  const sub = (b, cls) => `<div class="cs-s ${cls}"><span>${esc(b.t)}</span><b>${b.s < 0 && b.eq ? "−" : b.s > 0 && b.eq ? "+" : ""}${fmt(b.eq)}</b><em>${b.rows.length} 个项目${Object.keys(b.raw).length > 1 || (Object.keys(b.raw)[0] && Object.keys(b.raw)[0] !== "万吨/年") ? " · 原单位：" + unitTxt(b.raw) : ""}</em></div>`;
+  const sub = (b, cls) => `<div class="cs-s ${cls}"><span>${esc(b.t)}</span><b>${b.s < 0 && b.eq ? "−" : b.s > 0 && b.eq ? "+" : ""}${fmt(b.eq)}</b><em>${b.rows.length} 个项目${Object.keys(b.raw).some(u => u !== "万吨/年" && u !== EQU) ? " · 原单位：" + unitTxt(b.raw) : ""}</em></div>`;
   const items = (rows, s) => rows.map(r => ({ r, eq: eqf(r.id, r.unit) == null ? null : capVal(r) * eqf(r.id, r.unit) })).sort((a, b) => (b.eq ?? -1) - (a.eq ?? -1)).map(({ r, eq }) => {
     const st = s > 0 ? (r.prog >= 100 ? "已投产" : "在建 " + r.prog + "%") : (exitDone(r) ? "已退出" : "退出中");
-    return `<li data-id="${esc(r.id)}" title="${esc(r.note)}"><span><b>${esc(r.name)}</b><em>${esc(byId[r.id].name)} · ${esc(r.co)} · ${st} · ${esc(r.end) || "–"}</em></span><span class="n ${s > 0 ? "pos" : "neg"}">${s > 0 ? "+" : "−"}${fmt(capVal(r))} <small>${esc(r.unit)}</small>${eq != null && r.unit !== "万吨/年" ? `<em>≈ ${fmt(eq)} ${esc(EQU)}</em>` : ""}</span></li>`;
+    return `<li data-id="${esc(r.id)}" title="${esc(r.note)}"><span><b>${esc(r.name)}</b><em>${esc(byId[r.id].name)} · ${esc(r.co)} · ${st} · ${esc(r.end) || "–"}</em></span><span class="n ${s > 0 ? "pos" : "neg"}">${s > 0 ? "+" : "−"}${fmt(capVal(r))} <small>${esc(r.unit)}</small>${eq != null && r.unit !== "万吨/年" && r.unit !== EQU ? `<em>≈ ${fmt(eq)} ${esc(EQU)}</em>` : ""}</span></li>`;
   }).join("");
   let n = 0;
   const blocks = SIDES.map(S => {
