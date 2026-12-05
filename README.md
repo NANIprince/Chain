@@ -3,7 +3,7 @@
 用产业链图谱看大宗商品的供需，供个人投资研究使用。
 
 ## 在线访问
-**https://naniprince.github.io/Chain/**
+**https://naniprince.github.io/Chain/index**
 （GitHub Pages。首页是品种卡片，每张卡片是该品种主力合约的价格走势，点击进入对应图谱）
 
 - 网站加了 `noindex, nofollow`，搜索引擎不会收录，但知道网址的人都能打开。
