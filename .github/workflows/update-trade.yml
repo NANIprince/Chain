@@ -1,4 +1,4 @@
-name: 更新进出口、价格和新闻数据（橡胶、大豆、铜）
+name: 更新进出口、价格和新闻数据（橡胶、大豆、铜、原油）
 
 on:
   schedule:
@@ -81,10 +81,35 @@ jobs:
             python copper-map/scripts/update_news.py --backfill 2024-12
           fi
 
+      - name: 原油：UN Comtrade 进出口
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+        continue-on-error: true
+        run: python oil-map/scripts/update_trade.py
+
+      - name: 原油：布伦特、WTI、上海原油价格和汇率
+        continue-on-error: true
+        run: python oil-map/scripts/update_prices.py
+
+      - name: 原油：EIA 周度库存和炼厂开工率
+        env:
+          EIA_KEY: ${{ secrets.EIA_KEY }}
+        continue-on-error: true
+        run: python oil-map/scripts/update_weekly.py
+
+      - name: 原油：新闻汇总
+        continue-on-error: true
+        run: |
+          if grep -q '^  \[' oil-map/data/news_auto.js; then
+            python oil-map/scripts/update_news.py
+          else
+            python oil-map/scripts/update_news.py --backfill 2024-12
+          fi
+
       - name: 有实际变化时提交
         run: |
           git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv rubber-map/data/prices.js rubber-map/data/news_auto.js
-          git add soy-map/data/ copper-map/data/
+          git add soy-map/data/ copper-map/data/ oil-map/data/
           # 只改了生成日期不算变化，避免每天空提交
           if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"'; then
             git config user.name "github-actions[bot]"
