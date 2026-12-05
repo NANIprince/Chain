@@ -22,5 +22,8 @@ window.SOY = {
   companyMinShare: 10,
   demandAlertMinLevel: "中",
   note: "年度产量、出口、进口、压榨、消费和库存为美国农业部 2026 年 11 月 WASDE；流向分配和豆油生物燃料占比为模型估算；企业占比、在建产能为公开报道整理，部分估算。缺口 ≈ 当期库存变化。",
-  weeklyIsSample: false
+  weeklyIsSample: false,
+  // 产能汇总口径：压榨厂按年加工大豆量计（万吨大豆/年）
+  capEquivUnit: "万吨大豆/年",
+  capEquivNote: "口径：压榨厂设计年加工大豆量，1 万吨 ≈ 36.74 万蒲式耳。压榨产能增加的是大豆「需求」（加工能力），不是大豆产量；目前只整理了美国项目，南美和中国的项目待补。"
 };

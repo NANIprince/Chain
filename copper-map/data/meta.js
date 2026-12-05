@@ -19,5 +19,8 @@ window.CU = {
   companyMinShare: 10,
   demandAlertMinLevel: "中",
   note: "矿产量为 USGS 2026 年矿产品摘要（2026F 为估算）；精炼产量和消费按 ICSG 2026 年 10 月预测增速推算，中国约占消费 58%；欧盟、日本、韩国、印度消费和再生铜、终端结构比例为估算；流向为模型估算。单位为铜金属量。",
-  weeklyIsSample: false
+  weeklyIsSample: false,
+  // 产能汇总口径：矿山按年产铜金属量计（万吨铜/年）
+  capEquivUnit: "万吨铜/年",
+  capEquivNote: "口径：矿山年产铜金属量（精矿含铜或阴极铜）。退出包括关停和事故减产（按年化减产量计）；冶炼厂产能未计入，以免和矿山重复计算。"
 };
