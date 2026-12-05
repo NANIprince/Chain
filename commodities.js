@@ -22,9 +22,9 @@ window.CHAIN_COMMODITIES = [
   { id: "oil", name: "原油", category: "能源", en: "Crude oil", unit: "美元/桶", path: "oil-map/", ns: "OIL", prices: "oil-map/data/prices.js", news: ["oil-map/data/news.js", "oil-map/data/news_auto.js"],
     chain: "美国、沙特、俄罗斯等产区 → 出口/本国使用 → 中美欧等消费地 → 汽油、柴油、航煤、石化原料", accent: "#1b2733" },
   // ---- 建设中 ----
-  { id: "coal", name: "动力煤", en: "Thermal coal", category: "能源", soon: true, path: "coal-map/", ns: "COAL",
+  { id: "coal", name: "动力煤", en: "Thermal coal", category: "能源", path: "coal-map/", ns: "COAL", prices: "coal-map/data/prices.js", news: ["coal-map/data/news.js", "coal-map/data/news_auto.js"],
     chain: "印尼、澳大利亚、俄罗斯、中国、印度矿区 → 出口/本国使用 → 电厂、工业锅炉", accent: "#33302b" },
-  { id: "cokingcoal", name: "焦煤", en: "Coking coal", category: "能源", soon: true, path: "cokingcoal-map/", ns: "CKC",
+  { id: "cokingcoal", name: "焦煤", en: "Coking coal", category: "能源", path: "cokingcoal-map/", ns: "CKC", prices: "cokingcoal-map/data/prices.js", news: ["cokingcoal-map/data/news.js", "cokingcoal-map/data/news_auto.js"],
     chain: "中国、澳大利亚、蒙古、俄罗斯、美国矿区 → 出口/本国使用 → 焦化厂", accent: "#3b3340" },
   { id: "aluminium", name: "铝", en: "Aluminium", category: "金属", path: "aluminium-map/", ns: "AL", prices: "aluminium-map/data/prices.js", news: ["aluminium-map/data/news.js", "aluminium-map/data/news_auto.js"],
     chain: "几内亚、澳大利亚铝土矿 → 氧化铝厂 → 电解铝厂 → 原铝消费地（铝加工厂）", accent: "#4a5560" },

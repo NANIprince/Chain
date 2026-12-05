@@ -15,6 +15,14 @@
 - [`oil-map/`](oil-map/)：原油供需图谱（万桶/日，液体燃料口径）。粗线为 ICE 布伦特，价差为 3-2-1、柴油、汽油裂解价差；周度面板为 EIA 周度库存和炼厂开工率。说明见 [oil-map/README.md](oil-map/README.md)。
 - [`soy-map/`](soy-map/)：大豆供需图谱，和橡胶同一模板。粗线为 CBOT 大豆，价差为大商所盘面压榨毛利。说明见 [soy-map/README.md](soy-map/README.md)。
 - [`rubber-map/`](rubber-map/)：天然橡胶供需图谱。产业链 Sankey 图谱、供需平衡表、周度面板、预警、在建产能和产能退出（净变化）。使用和改数据的方法见 [rubber-map/README.md](rubber-map/README.md)，数据来源见 [rubber-map/data/来源说明.md](rubber-map/data/来源说明.md)。
+- [`coal-map/`](coal-map/)：动力煤（产区 → 出口/本国使用 → 电厂）。粗线为 ICE 纽卡斯尔动力煤，价差为纽卡斯尔−鹿特丹。平衡表：`scripts/build_balance.py`（IEA、REQ）。
+- [`cokingcoal-map/`](cokingcoal-map/)：焦煤（产区 → 出口/本国使用 → 焦化厂）。粗线为大商所焦煤，价差为焦化盘面利润。
+- [`aluminium-map/`](aluminium-map/)：铝（铝土矿 → 氧化铝厂 → 电解铝厂 → 消费地，原铝当量）。粗线为 LME 三个月期铝，价差为沪伦、沪铝−1.93×氧化铝。
+- [`ironore-map/`](ironore-map/)：铁矿石（产区 → 出口/本国使用 → 钢厂）。粗线为 SGX 62% 铁矿石（备用芝商所同指数合约），价差为大连−新加坡、螺纹钢盘面利润。
+- [`lithium-map/`](lithium-map/)：锂（资源 → 锂盐厂 → 消费地，碳酸锂当量）。粗线为广期所碳酸锂。
+- [`corn-map/`](corn-map/)、[`wheat-map/`](wheat-map/)：玉米、小麦（WASDE 平衡表，产区 → 出口/本国使用 → 消费地 → 饲用/食用/工业）。粗线为 CBOT 玉米、CBOT 小麦。
+- [`cotton-map/`](cotton-map/)：棉花（产区 → 出口/本国使用 → 纺纱地）。粗线为 ICE 2 号棉花，价差为内外棉、纺纱利润。
+- [`sugar-map/`](sugar-map/)：白糖（产区 → 出口/本国使用 → 消费地，原糖值）。粗线为 ICE 11 号原糖，价差为郑糖−ICE。
 
 ## 自动更新
 - **价格、新闻、进出口**（全部品种）：GitHub Actions（[`.github/workflows/update-trade.yml`](.github/workflows/update-trade.yml)）每天北京时间早上 6 点运行 [`scripts/update_all.py`](scripts/update_all.py)，从新浪财经、雅虎财经、欧洲央行、Google 新闻、UN Comtrade 下载，品种之间并行；进出口是年度数据，7 天内更新过就跳过。有实际变化才提交，网站随之更新。新增品种不用改工作流：有 `xxx-map/scripts/` 就会被自动发现。想立刻更新：仓库 **Actions** →「更新进出口数据」→ **Run workflow**。可选在仓库 Secrets 添加 `COMTRADE_KEY`，额度更大。
