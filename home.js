@@ -73,7 +73,7 @@ function card(d) {
 function render() {
   charts.forEach(x => x.dispose()); charts = [];
   document.querySelectorAll("#range button").forEach(b => b.classList.toggle("on", +b.dataset.y === years));
-  $("#grid").innerHTML = data.map(card).join("") + `<article class="card add"><h2>更多品种</h2><p>铜、原油、铁矿石、棕榈油……复制一个现有图谱文件夹、换上数据，再在 <code>commodities.js</code> 加一行，这里就会多一张卡片。</p></article>`;
+  $("#grid").innerHTML = data.map(card).join("") + `<article class="card add"><h2>更多品种</h2><p>原油、铁矿石、铝、棕榈油……复制一个现有图谱文件夹、换上数据，再在 <code>commodities.js</code> 加一行，这里就会多一张卡片。</p></article>`;
   const C = { ink: css("--ink"), ink2: css("--ink2"), line: css("--line"), panel: css("--panel"), p1: css("--p1") };
   data.forEach(d => {
     if (!d.weekly.length) return;

@@ -1,0 +1,23 @@
+// 基本设置。改完保存，刷新浏览器即可生效。（铜版，与橡胶、大豆图谱同一模板）
+window.CU = {
+  title: "铜供需图谱",
+  unit: "万吨",
+  // 期间：日历年。flows.js 和 metrics.js 里每行的数字按这里的顺序排列。
+  periods: ["2024", "2025", "2026F"],
+  defaultPeriod: "2025",
+  // 环节（从左到右的列）。nodes.js 里每个节点必须属于其中一个。
+  layers: ["矿山与再生", "流通方式", "精炼消费地", "终端用途"],
+  // 贸易口径：share = 出口量用平衡表、去向按 Comtrade 出口国报告的比例分配（精矿、粗铜、精炼铜按含铜量折算）
+  tradeMode: "share",
+  tradeExportNode: "EXP",
+  // 矿山「本国使用」流向哪个消费地节点（贸易口径计算用）
+  homeConsumer: { CL: "ROW", PE: "ROW", CD: "ROW", CNP: "CN", USP: "US", RUP: "ROW", IDP: "ROW", ZMP: "ROW", AUP: "ROW", OTP: "ROW", SCR: "ROW" },
+  // 推算残差节点：不参与顶部「缺口/过剩最大节点」
+  kpiExclude: ["ROW", "OTP", "SCR"],
+  calendarTitle: "季节性",
+  gapColorMax: 0.06,
+  companyMinShare: 10,
+  demandAlertMinLevel: "中",
+  note: "矿产量为 USGS 2026 年矿产品摘要（2026F 为估算）；精炼产量和消费按 ICSG 2026 年 10 月预测增速推算，中国约占消费 58%；欧盟、日本、韩国、印度消费和再生铜、终端结构比例为估算；流向为模型估算。单位为铜金属量。",
+  weeklyIsSample: false
+};

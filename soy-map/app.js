@@ -1,4 +1,4 @@
-// 大豆供需图谱（与橡胶图谱同一模板）—— 主程序。一般不需要改这里，改 data/ 下的数据文件即可。
+// 大豆供需图谱（与橡胶、铜图谱同一模板）—— 主程序。一般不需要改这里，改 data/ 下的数据文件即可。
 {
 const R = window.SOY || {};
 const $ = s => document.querySelector(s);
@@ -174,7 +174,7 @@ function tradeFlows(k) {
   modelFlows(k).filter(f => byId[f.from].li === 2).forEach(f => out.push(f));
   return out;
 }
-// 比例口径（大豆用）：各产区出口量用年度平衡表（模型流向里 产区 → 出口节点 的量），
+// 比例口径（大豆、铜用）：各产区出口量用年度平衡表（模型流向里 产区 → 出口节点 的量），
 // 去向按 UN Comtrade 当年各进口国报告的「从该产区进口」比例分配；出口国报告总量多出的部分记入「其他地区」。
 // 本国使用沿用模型流向。这样不会把日历年贸易量和市场年度产量直接相减。
 function tradeShareFlows(k, y) {
@@ -188,10 +188,12 @@ function tradeShareFlows(k, y) {
   const out = [];
   const add = (a, b, v) => { if (v > 0.005) out.push({ from: a, to: b, v }); };
   // 本国使用：把模型里「本国使用」节点流向各消费地的量，先分给以该地为本国的产区，剩下的由其余产区（其他产区等）按剩余量分担
-  const left = Object.fromEntries(producers.map(p => [p, mf.filter(f => f.from === p && f.to !== EX).reduce((t, f) => t + f.v, 0)]));
+  // 按中间节点分别记账：只有流入某个中间节点（如「本国使用」「再生铜」）的产区，才分担它的流出
+  const left = {};
+  mf.filter(f => byId[f.from].li === 0 && f.to !== EX).forEach(f => { left[f.from + ">" + f.to] = (left[f.from + ">" + f.to] || 0) + f.v; });
   mf.filter(f => byId[f.from].li === 1 && f.from !== EX).forEach(f => {
     let need = f.v;
-    const take = p => { const v = Math.min(need, left[p]); if (v > 0) { add(p, f.to, v); left[p] -= v; need -= v; } };
+    const take = p => { const k = p + ">" + f.from, v = Math.min(need, left[k] || 0); if (v > 0) { add(p, f.to, v); left[k] -= v; need -= v; } };
     producers.filter(p => HOME[p] === f.to).forEach(take);
     producers.filter(p => !HOME[p] || HOME[p] === "ROW").forEach(take);
   });
