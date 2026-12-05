@@ -126,7 +126,7 @@ function render() {
   chart.setOption({
     animation: false,
     legend: [{ top: 0, left: 0, data: lines.map(l => l.name), selected: Object.fromEntries(series.filter(s => s.role !== "价差").map(s => [s.name, s.main || s.role === "显示"])), itemWidth: 18, itemHeight: 3, textStyle: { color: C.ink2, fontSize: 12 } },
-      ...(m > 1 ? [{ top: "66%", left: 56, data: SPS.map(S => S.name), itemWidth: 18, itemHeight: 3, textStyle: { color: C.ink2, fontSize: 11 } }] : [])],
+      ...(m > 1 ? [{ top: "66%", left: 56, data: SPS.map(S => S.name), formatter: nm => nm + "（美元/吨）", itemWidth: 18, itemHeight: 3, textStyle: { color: C.ink2, fontSize: 11 } }] : [])],
     axisPointer: { link: [{ xAxisIndex: "all" }] },
     tooltip: { trigger: "axis", confine: true, backgroundColor: C.panel, borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 },
       formatter: ps => {
@@ -139,7 +139,7 @@ function render() {
       } },
     grid: grids,
     xAxis: SP ? [axis(0, false), axis(1, false), axis(2, true)] : [axis(0, true), axis(1, false)],
-    yAxis: [yax(0, ""), { type: "value", gridIndex: 1, min: -1, max: 1, show: false }, ...(SP ? [yax(2, m === 1 ? (SP.axis || SP.name) : (R.priceSpreadAxis || "价差 美元/吨"))] : [])],
+    yAxis: [yax(0, ""), { type: "value", gridIndex: 1, min: -1, max: 1, show: false }, ...(SP ? [yax(2, m === 1 ? (SP.axis || SP.name) : "")] : [])],
     dataZoom: [{ type: "inside", xAxisIndex: SP ? [0, 1, 2] : [0, 1], startValue: zoomStart(first, last) }, { type: "slider", xAxisIndex: SP ? [0, 1, 2] : [0, 1], startValue: zoomStart(first, last), height: 18, bottom: 10, borderColor: C.line, textStyle: { color: C.ink2, fontSize: 11 } }],
     series: [...lines,
       { name: "新闻", type: "scatter", xAxisIndex: 1, yAxisIndex: 1, data: newsPts, cursor: "pointer", tooltip: { trigger: "item", formatter: p => { const e = news.find(x => x.i === p.data.id); return `${esc(e.date)} · ${esc(e.cat)}<br><b>${esc(e.title)}</b><br><span style="color:${C.ink2}">点击查看</span>`; } } },

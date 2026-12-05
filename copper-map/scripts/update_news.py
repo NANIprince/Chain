@@ -42,7 +42,7 @@ CATS = {
     "市场": [(r"ICSG|国际铜研究小组|WBMS", 3), (r"创.{0,4}(新高|新低)|历史新高|record (high|low)|all-time high|year high", 3), (r"库存|inventor|stocks\b|逆价差|backwardation|升水|premium", 2), (r"LME|COMEX|上期所|SHFE", 1)],
 }
 EUDR_EVENT = re.compile(r"$^")   # 铜版不需要
-TOPIC = re.compile(r"铜|copper|Codelco|Escondida|Grasberg|Kamoa|smelter|冶炼", re.I)
+TOPIC = re.compile(r"铜|copper|Codelco|Escondida|Grasberg|Kamoa", re.I)
 # 每日行情评论、研报、广告之类：排除
 NOISE = re.compile(r"早评|午评|晚评|日评|早盘|午盘|夜盘|收盘|开盘|盘面|盘中|操作建议|策略|日报|周报|月报|快讯|一览|行情$|行情分析|价格行情|今日|最新价格|报价|走势分析|技术分析|"
                    r"股票|股份|概念股|涨停|跌停|招聘|中标|融资|stock to buy|shares|dividend|penny|junior|drill(ing)? results|assay|"
@@ -149,7 +149,7 @@ def iso_week(d):
 
 def select(cands, existing, manual):
     """打分、去重、每周限量。existing 是之前已收录的自动新闻（保留），manual 是人工整理的新闻（不重复收录）。"""
-    keep = [e for e in existing if not NOISE.search(e["title"])]   # 规则调整后，旧条目也按新规则清理
+    keep = [e for e in existing if not NOISE.search(e["title"]) and TOPIC.search(e["title"] + " " + e.get("desc", ""))]   # 规则调整后，旧条目也按新规则清理
     pool = []
     for c in cands:
         text = c["title"] + " " + c["desc"]
