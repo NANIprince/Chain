@@ -206,14 +206,22 @@ function tradeShareFlows(k, y) {
   producers.forEach(p => {
     const E = mf.filter(f => f.from === p && f.to === EX).reduce((t, f) => t + f.v, 0);
     if (!E) return;
+    if ((R.tradeShareOverride || {})[p]) { Object.entries(R.tradeShareOverride[p]).forEach(([c, sh]) => add(p, c, E * sh)); return; }   // meta.js 里人工指定去向比例的产区
     const d = agg[p] || {}, listed = Object.values(d).reduce((t, v) => t + v, 0), base = Math.max(listed, rep[p] || 0);
-    if (!base) { add(p, "ROW", E); return; }
-    Object.entries(d).forEach(([c, v]) => add(p, c, E * v / base));
-    add(p, "ROW", E * (base - listed) / base);
+    // tradeSharePartial（原油用）：贸易数据只覆盖出口的一部分（原油），平衡表出口还含成品油、NGL。
+    // 贸易能看到的部分（不超过平衡表出口）按贸易比例分配，其余按模型里「出口 → 各消费地」的比例分配。
+    const part = R.tradeSharePartial ? Math.min(E, base) : E;
+    if (base) { Object.entries(d).forEach(([c, v]) => add(p, c, part * v / base)); add(p, "ROW", part * (base - listed) / base); }
+    const rest = base ? E - part : E;
+    if (rest > 0.005) {
+      if (!R.tradeSharePartial) add(p, "ROW", rest);
+      else { const ex = mf.filter(f => f.from === EX), tot = ex.reduce((t, f) => t + f.v, 0); ex.forEach(f => add(p, f.to, rest * f.v / tot)); }
+    }
   });
   const cov = new Set(T.coverage && T.coverage[y] || []);
   const miss = nodes.filter(n => n.li === 2 && n.id !== "ROW" && !cov.has(n.id)).map(n => n.name);
-  notes.push(useX ? `出口量用年度平衡表，去向按 ${y} 年各出口国报告的分目的地比例分配` + (fromImp.length ? `（${fromImp.filter(p => p !== "OTP").map(p => byId[p].name).join("、")}未报告，改用进口国报告的比例）` : "") : `出口量用年度平衡表，去向按 ${y} 年各进口国报告的比例分配，出口国报告多出的部分记入其他地区`);
+  if (R.tradeSharePartial) notes.push(R.tradeSharePartialNote || "贸易数据只覆盖部分出口：能对上的部分按贸易比例分配，其余按模型比例分配");
+  notes.push(useX ? `出口量用年度平衡表，去向按 ${y} 年各出口国报告的分目的地比例分配` + (fromImp.length ? `（${fromImp.filter(p => p !== "OTP" && mf.some(f => f.from === p && f.to === EX && f.v > 0.5)).map(p => byId[p].name).join("、")}未报告，改用进口国报告的比例）` : "") : `出口量用年度平衡表，去向按 ${y} 年各进口国报告的比例分配，出口国报告多出的部分记入其他地区`);
   if (!useX && miss.length) notes.push(`${miss.join("、")} ${y} 年没有进口报告，进口量计入其他地区`);
   // 同一对节点合并成一条
   const m = {}; out.forEach(f => { const k = f.from + ">" + f.to; m[k] = m[k] ? { ...m[k], v: m[k].v + f.v } : { ...f }; });
@@ -289,7 +297,7 @@ let pi = periods.indexOf(store.get("period", R.defaultPeriod));
 if (pi < 0) pi = Math.max(0, periods.indexOf(R.defaultPeriod));
 let view = store.get("view", "graph");
 let sel = store.get("sel", null);
-flowMode = store.get("flowMode", "trade") === "model" ? "model" : "trade";
+flowMode = store.get("flowMode", R.flowModeDefault || "trade") === "model" ? "model" : "trade";
 recompute();
 function renderFlowBar() {
   const k = pi, y = tradeYear(periods[k]);

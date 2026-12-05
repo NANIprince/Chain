@@ -10,6 +10,14 @@ window.OIL = {
   // 贸易口径：share = 出口量用平衡表、去向按 Comtrade 出口国报告的比例分配；出口国未报告的（俄罗斯、伊朗等）改用进口国报告
   tradeMode: "share",
   tradeExportNode: "EXP",
+  // 人工指定去向比例的产区：伊朗对华出口在中国海关多记为马来西亚等「转口」来源，Comtrade 里几乎看不到，按公开航运追踪估计约九成去中国【估】
+  tradeShareOverride: { IRP: { CN: 0.9, ROW: 0.1 } },
+  // 平衡表是液体燃料口径，Comtrade 只有原油（HS 2709）：原油部分按贸易比例分配，成品油、NGL 等其余出口按模型比例分配
+  // 默认用模型流向：韩国、印度、中国、新加坡等炼油中心进口的原油多于本地消费（加工成成品油再出口），
+  // 贸易口径下这些地方会显示「过剩」、欧洲显示「短缺」，那是成品油转口，不是真实缺口。点「贸易数据」可切换查看
+  flowModeDefault: "model",
+  tradeSharePartial: true,
+  tradeSharePartialNote: "Comtrade 只有原油：各产区出口中原油部分按贸易比例分配去向，成品油、NGL 等其余部分按模型比例分配；伊朗按人工比例（约九成去中国）。注意：中国、印度、韩国等炼油中心进口原油多于本地消费（加工后出口成品油），所以这里显示的「过剩」和欧洲的「短缺」主要是成品油转口，不是真实缺口",
   // 产区「本国使用」流向哪个消费地节点（贸易口径计算用）
   homeConsumer: { USP: "US", SAP: "ME", RUP: "ROW", CAP: "ROW", CNP: "CN", IRP: "ME", BRP: "ROW", IQP: "ME", AEP: "ME", KWP: "ME", KZP: "ROW", NOP: "EUR", QAP: "ME", GYP: "ROW", OTP: "ROW" },
   // 推算残差节点：不参与顶部「缺口/过剩最大节点」

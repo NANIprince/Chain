@@ -6,7 +6,7 @@ OIL.news = [
   ["2026-05-01", "政策", "阿联酋正式退出 OPEC",
    "阿联酋 2026 年 5 月 1 日起退出 OPEC，EIA 预计其产量 2027 年升至 520 万桶/日。", "https://energynewsbeat.co/crude-oil-news/the-americas-are-the-new-oil-growth-engine-1-66-million-barrels-a-day-in-2026-as-opec-output-falls-5-4-million/", "AEP"],
   ["2026-11-04", "市场", "布伦特跌破 100 美元/桶",
-   "10 月布伦特均价 124 美元，11 月 4 日跌破 100 美元；EIA 预计四季度起全球重新累库。", "https://petroeyes.com/deep-dives/eia-november-2026-short-term-energy-outlook/", ""],
+   "EIA：10 月布伦特现货均价 124 美元（现货在危机中比期货高出很多），11 月 4 日跌破 100 美元；EIA 预计四季度起全球重新累库。", "https://petroeyes.com/deep-dives/eia-november-2026-short-term-energy-outlook/", ""],
   ["2026-11-16", "供应", "圭亚那 Uaru 项目投产",
    "埃克森美孚宣布 Uaru（Errea Wittu FPSO）投产，2027 年一季度达到 25 万桶/日，Stabroek 产能升至 110 万桶/日。", "https://www.rigzone.com/news/guyana_to_reach_11_mmbpd_of_oil_production_as_uaru_starts_up-17-nov-2026-185098-article/", "GYP"],
 ];
