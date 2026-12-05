@@ -3,7 +3,7 @@
 个人研究用的小网站：产业链 Sankey 图谱、供需平衡表、周度面板、供需预警、在建产能和产能退出。纯静态页面，不需要安装任何东西。
 
 ## 怎么打开
-**在线**：https://naniprince.github.io/Chain/ （进出口和价格数据每天自动更新，见下文「自动更新」）。
+**在线**：https://naniprince.github.io/Chain/ （进出口、价格和新闻每天自动更新，见下文「自动更新」）。
 
 **本地**：Windows 双击 `打开图谱.bat`，Mac 双击 `打开图谱.command`。它会先检查进出口数据，超过 7 天没更新就从 UN Comtrade 重新下载（约 1-3 分钟），然后在浏览器里打开图谱。没联网或下载失败时继续用旧数据。
 - 想放到桌面：Windows 右键 `打开图谱.bat` →「发送到」→「桌面快捷方式」；Mac 右键 `打开图谱.command` →「制作替身」。
@@ -33,7 +33,8 @@
 | `data/alerts.js` | 预警，分供给端（天气、航运）和需求端与政策两栏：端、类型、级别、影响节点、地区/航线、日期、预计影响、来源（可填网址）。需求端只收重要条目，低于 `meta.js` 里 `demandAlertMinLevel` 的不显示 |
 | `data/weekly.js` | 周度面板：先定义指标（名称、流量/存量、单位、关联节点），再每周加一行数字 |
 | `data/prices.js` | 价格：上期所 RU、BR，INE NR 日度收盘价和美元兑人民币汇率，由 `scripts/update_prices.py` 生成。文件开头 `priceSeries` 的「显示」列控制：主线（粗线）/ 隐藏（点图例才显示）/ 价差（只用于 RU−BR 价差） |
-| `data/news.js` | 新闻事件：日期、类别、标题、摘要、原文链接、关联节点。会标在行情图对应日期上，点击可看；关联节点的新闻也会出现在节点详情里 |
+| `data/news.js` | 人工整理的新闻事件：日期、类别、标题、摘要、原文链接、关联节点。会标在行情图对应日期上，点击可看；关联节点的新闻也会出现在节点详情里。末尾 `RUBBER.newsHide` 填标题可隐藏不想要的自动新闻 |
+| `data/news_auto.js` | 自动汇总的新闻，由 `scripts/update_news.py` 生成，不要手改。关注哪些关键词、怎么分类、排除什么，在脚本开头的 QUERIES / CATS / NOISE 里调 |
 
 每行最后的数字顺序和 `meta.js` 里 `periods` 的顺序一致（当前为 2024、2025、2026F）；某期没有数据就写 `null`。
 
@@ -45,7 +46,7 @@
 - 写错了 id 或数字，页面顶部会出现红色的「数据检查」提示，告诉你是哪个文件第几行。
 
 ## 自动更新（在线版）
-- GitHub Actions 每天北京时间早上 6 点运行 `scripts/update_trade.py` 和 `scripts/update_prices.py`，有实际变化才提交 `data/trade.js`、`data/prices.js`，网站随之更新。其中一个来源失败不影响另一个。
+- GitHub Actions 每天北京时间早上 6 点运行 `scripts/update_trade.py`、`scripts/update_prices.py` 和 `scripts/update_news.py`，有实际变化才提交 `data/trade.js`、`data/prices.js`、`data/news_auto.js`，网站随之更新。其中一个来源失败不影响其他。新闻从 Google 新闻 RSS（失败时用必应新闻 RSS）按关键词搜索，过滤掉每日行情评论，按政策/宏观/供应/需求/市场分类、去重，每周最多 2 条；第一次运行会从 2024-12 起按月回补。
 - 本地：双击 `更新价格数据.bat`（Mac：`更新价格数据.command`）立即下载最新价格；`打开图谱` 也会顺带检查，今天已更新就跳过。
 - 想立刻更新：GitHub 仓库 **Actions** →「更新进出口数据」→ **Run workflow**。
 - 其他数据要手动改 `data/` 里的文件并提交到 `main`（每周步骤见 `data/来源说明.md`）。
@@ -88,5 +89,5 @@ app.js       计算与绘图逻辑（一般不用改）
 price.js     行情与新闻视图（一般不用改）
 lib/         ECharts 图表库（离线版）
 data/        你要编辑的数据（来源见 data/来源说明.md）
-scripts/     update_trade.py：下载 UN Comtrade 进出口数据；update_prices.py：下载橡胶期货价格和汇率
+scripts/     update_trade.py：下载 UN Comtrade 进出口数据；update_prices.py：下载橡胶期货价格和汇率；update_news.py：自动汇总新闻
 ```
