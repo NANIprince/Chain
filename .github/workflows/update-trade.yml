@@ -39,7 +39,7 @@ jobs:
 
       - name: 有实际变化时提交
         run: |
-          git add -- '*-map/data/' home-data.js
+          git add -- *-map/data/ home-data.js
           # 只改了生成日期不算变化，避免每天空提交
           if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"|"generated"'; then
             git config user.name "github-actions[bot]"

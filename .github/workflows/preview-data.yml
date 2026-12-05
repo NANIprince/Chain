@@ -48,7 +48,7 @@ jobs:
 
       - name: 有变化时提交回分支
         run: |
-          git add -- '*-map/data/' home-data.js
+          git add -- *-map/data/ home-data.js
           if git diff --cached --quiet; then
             echo "数据没有变化，不提交。"
           else
