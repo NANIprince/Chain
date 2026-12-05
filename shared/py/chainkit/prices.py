@@ -205,6 +205,8 @@ def run(a):
         lines.append(f"{ns}.priceSpreadAxis = " + json.dumps(C.SPREAD_AXIS, ensure_ascii=False) + ";")
     if C.TEXT:
         lines.append(f"{ns}.priceText = " + json.dumps(C.TEXT, ensure_ascii=False) + ";")
+    if C.DERIVED:   # 折算序列不是独立的市场价格，首页价格预警跳过它们
+        lines.append(f"{ns}.priceDerived = " + json.dumps([d["id"] for d in C.DERIVED]) + ";")
     lines += [f"{ns}.priceFx = " + json.dumps(C.PRICE_FX) + ";", f"{ns}.prices = ["]
     lines += ["  " + json.dumps(r, ensure_ascii=False) + "," for r in rows] + ["];"]
     with open(a.out, "w", encoding="utf-8") as f:

@@ -17,7 +17,7 @@ const isoWeek = d => { const t = new Date(d + "T00:00:00Z"); const day = (t.getU
 // 一个品种：用首页摘要（home-data.js）
 function fromSummary(c, h) {
   return { c, s: h.series ? { name: h.series } : null, unit: c.unit || "美元/吨", sample: h.sample, weekly: h.weekly.map(([date, v]) => ({ date, v })),
-    last: h.last ? { date: h.last[0], v: h.last[1] } : null, chg7: h.chg7, chg365: h.chg365, news: h.news ? [[h.news[0], "", h.news[1]]] : [] };
+    last: h.last ? { date: h.last[0], v: h.last[1] } : null, chg7: h.chg7, chg365: h.chg365, news: h.news ? [[h.news[0], "", h.news[1]]] : [], alerts: h.alerts || [] };
 }
 // 一个品种：没有摘要时，从完整价格文件算主线的日度、周均价（美元/吨）
 function prepare(c) {
@@ -59,9 +59,11 @@ function card(d) {
   const w = d.chg7, y = d.chg365;
   const head = `<div class="ch"><div><h2>${esc(c.name)}<span class="en">${esc(c.en || "")}</span></h2><p class="ml">${s ? esc(s.name) : "暂无价格"}${d.sample ? "（示意数据）" : ""}</p></div>`
     + `<div class="px"><div class="v">${last ? num(last.v) : "–"}<small>${esc(d.unit)}</small></div><div class="d"><span class="${cls(w)}">近一周 ${pct(w)}</span><span class="${cls(y)}">近一年 ${pct(y)}</span></div><div class="rg" id="rg-${esc(c.id)}"></div></div></div>`;
-  const nw = d.news[0];
-  return `<article class="card" style="--accent:${esc(c.accent || "var(--ink)")}" data-path="${esc(c.path)}" data-id="${esc(c.id)}" tabindex="0" role="link" aria-label="进入${esc(c.name)}图谱">
+  const nw = d.news[0], al = d.alerts || [];
+  const alert = al.length ? `<p class="alert-line">⚠ 价格异动：${al.map(a => `${esc(a.name)} ${esc(a.date.slice(5))} ${a.chg > 0 ? "涨" : "跌"} ${(Math.abs(a.chg) * 100).toFixed(1)}%（半年波动 1σ = ${(a.sd * 100).toFixed(1)}%，${a.z} 倍）`).join("；")}</p>` : "";
+  return `<article class="card${al.length ? " alert" : ""}" style="--accent:${esc(c.accent || "var(--ink)")}" data-path="${esc(c.path)}" data-id="${esc(c.id)}" tabindex="0" role="link" aria-label="进入${esc(c.name)}图谱">
     ${head}
+    ${alert}
     <div class="mini" id="mini-${esc(c.id)}">${d.weekly.length ? "" : `<p class="empty">还没有价格数据。运行该品种的 <code>scripts/update_prices.py</code>，或等每日自动更新。</p>`}</div>
     <p class="chain">${esc(c.chain || "")}</p>
     ${nw ? `<p class="nw"><span>最新新闻 ${esc(nw[0])}</span>${esc(nw[2])}</p>` : ""}

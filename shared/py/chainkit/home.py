@@ -46,6 +46,37 @@ def ago(daily, days):
     return None
 
 
+ALERT_SIGMA = 2.5      # 最近一次涨跌超过过去半年涨跌幅标准差的几倍，就在首页标红
+ALERT_WINDOW = 182     # 半年（天）
+ALERT_MIN_OBS = 20     # 半年里至少要有这么多次涨跌才算（旬度、月度序列样本太少就不判断）
+ALERT_FRESH = 7        # 最新一次价格距离文件最后一天超过这么多天，就不算“当前”异动
+
+
+def alerts(series, rows, derived):
+    """每条市场价格（不含只算价差用的、折算出来的）：最近一次涨跌幅 vs 过去半年涨跌幅的标准差。"""
+    if not rows:
+        return []
+    end = datetime.date.fromisoformat(rows[-1][0])
+    out = []
+    for k, s in enumerate(series):
+        if s[4] == "价差" or s[0] in derived:
+            continue
+        pts = [(datetime.date.fromisoformat(r[0]), r[1 + k]) for r in rows if 1 + k < len(r) and isinstance(r[1 + k], (int, float)) and r[1 + k] > 0]
+        if len(pts) < ALERT_MIN_OBS + 2 or (end - pts[-1][0]).days > ALERT_FRESH:
+            continue
+        rets = [(pts[i][0], pts[i][1] / pts[i - 1][1] - 1) for i in range(1, len(pts))]
+        d_last, r_last = rets[-1]
+        start = d_last - datetime.timedelta(days=ALERT_WINDOW)
+        win = [r for d, r in rets[:-1] if d >= start]
+        if len(win) < ALERT_MIN_OBS:
+            continue
+        mean = sum(win) / len(win)
+        sd = (sum((r - mean) ** 2 for r in win) / (len(win) - 1)) ** 0.5
+        if sd > 0 and abs(r_last) > ALERT_SIGMA * sd:
+            out.append({"name": s[1], "date": d_last.isoformat(), "chg": round(r_last, 5), "sd": round(sd, 5), "z": round(abs(r_last) / sd, 1)})
+    return out
+
+
 def summarize(c):
     def read(p):
         try:
@@ -85,11 +116,14 @@ def summarize(c):
         hide |= set(js_array(t, "newsHide") or [])
     news = sorted((r for r in news if isinstance(r, list) and re.match(r"\d{4}-\d{2}-\d{2}$", str(r[0])) and r[2] not in hide), key=lambda r: r[0], reverse=True)
     sample = bool(re.search(r"\.pricesIsSample = true", ptxt))
+    rows_ok = sorted((r for r in rows if isinstance(r, list) and re.match(r"\d{4}-\d{2}-\d{2}$", str(r[0]))), key=lambda r: r[0])
+    warn = [] if sample else alerts(series, rows_ok, set(js_array(ptxt, "priceDerived") or []))
     return {"series": series[j][1] if series else None, "sample": sample,
             "weekly": [[w[1], round(w[2] / w[3], 2)] for w in weekly],
             "last": [last[0], round(last[1], 2)] if last else None,
             "chg7": chg(7), "chg365": chg(365),
-            "news": [news[0][0], news[0][2]] if news else None}
+            "news": [news[0][0], news[0][2]] if news else None,
+            **({"alerts": warn} if warn else {})}
 
 
 def build(quiet=False):
