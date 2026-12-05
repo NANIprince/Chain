@@ -14,4 +14,6 @@ window.CHAIN_COMMODITIES = [
     chain: "东南亚、科特迪瓦产区 → 标胶/烟片/乳胶/混合胶 → 中国等消费地 → 轮胎、手套", accent: "#1f2421" },
   { id: "soy", name: "大豆", en: "Soybeans", path: "soy-map/", ns: "SOY", prices: "soy-map/data/prices.js", news: ["soy-map/data/news.js", "soy-map/data/news_auto.js"],
     chain: "巴西、美国、阿根廷产区 → 出口原豆/本国使用 → 中国等压榨地 → 豆粕饲料、豆油、生物燃料", accent: "#5f8a2e" },
+  { id: "copper", name: "铜", en: "Copper", path: "copper-map/", ns: "CU", prices: "copper-map/data/prices.js", news: ["copper-map/data/news.js", "copper-map/data/news_auto.js"],
+    chain: "智利、秘鲁、刚果（金）矿山 + 再生铜 → 精矿/阴极铜出口 → 中国等精炼消费地 → 电网、建筑、家电、交通", accent: "#b06a3b" },
 ];
