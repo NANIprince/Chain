@@ -20,6 +20,7 @@ function usd(v, conv, fx) {
     case "usc_bu": return v * 36.7437 / 100;
     case "usc_lb": return v * 2204.62 / 100;
     case "usd_st": return v * 1.10231;
+    case "usd_gal": return v * 42;
     default: return v;
   }
 }

@@ -12,7 +12,7 @@
 ## 内容
 - [`index.html`](index.html)：首页。品种列表在 [`commodities.js`](commodities.js)，加一个品种只需加一行。
 - [`copper-map/`](copper-map/)：铜供需图谱。粗线为 LME 三个月期铜，价差为 COMEX−LME、沪铜−LME。说明见 [copper-map/README.md](copper-map/README.md)。
-- [`oil-map/`](oil-map/)：原油供需图谱（万桶/日，液体燃料口径）。粗线为 ICE 布伦特，价差为布伦特−WTI、上海原油−布伦特。说明见 [oil-map/README.md](oil-map/README.md)。
+- [`oil-map/`](oil-map/)：原油供需图谱（万桶/日，液体燃料口径）。粗线为 ICE 布伦特，价差为 3-2-1、柴油、汽油裂解价差；周度面板为 EIA 周度库存和炼厂开工率。说明见 [oil-map/README.md](oil-map/README.md)。
 - [`soy-map/`](soy-map/)：大豆供需图谱，和橡胶同一模板。粗线为 CBOT 大豆，价差为大商所盘面压榨毛利。说明见 [soy-map/README.md](soy-map/README.md)。
 - [`rubber-map/`](rubber-map/)：天然橡胶供需图谱。产业链 Sankey 图谱、供需平衡表、周度面板、预警、在建产能和产能退出（净变化）。使用和改数据的方法见 [rubber-map/README.md](rubber-map/README.md)，数据来源见 [rubber-map/data/来源说明.md](rubber-map/data/来源说明.md)。
 

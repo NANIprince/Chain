@@ -3,8 +3,9 @@
 原油价格更新脚本
 
 作用：下载 ICE 布伦特原油、NYMEX WTI 原油（新浪财经外盘期货接口，失败时用雅虎财经 BZ=F / CL=F）、
+      NYMEX RBOB 汽油和超低硫柴油（雅虎财经 RB=F / HO=F，用来算裂解价差）、
       上海国际能源交易中心（INE）原油主力连续日线收盘价（新浪财经期货接口），和美元兑人民币汇率（欧洲央行参考汇率），写入 data/prices.js。
-      页面统一换算成 美元/桶：INE 原油（元/桶，保税交割、不含增值税）÷ 汇率。
+      页面统一换算成 美元/桶：成品油 美元/加仑 × 42；INE 原油（元/桶，保税交割、不含增值税）÷ 汇率。
 
 用法（在 oil-map 文件夹里打开终端）：
     python scripts/update_prices.py                # 下载 2015 年至今
@@ -21,22 +22,27 @@ OUT = os.path.join(ROOT, "data", "prices.js")
 
 # 列顺序就是 prices.js 每行的顺序（日期之后）。显示：主线 = 粗线；隐藏 = 默认不画（点图例打开）；显示 = 默认画细线
 SERIES = [
-    # id       来源      代码   名称                         单位       换算   显示    来源说明
-    ("BRENT", "global", "OIL", "ICE 布伦特原油",             "美元/桶", "usd", "主线", "洲际交易所（ICE Futures Europe），新浪财经外盘主力连续日线；备用雅虎财经 BZ=F"),
-    ("WTI",   "global", "CL",  "NYMEX WTI 原油",             "美元/桶", "usd", "隐藏", "纽约商业交易所（CME Group），新浪财经外盘主力连续日线；备用雅虎财经 CL=F"),
-    ("SC",    "inner",  "SC0", "上海原油 INE（换算美元）",   "元/桶",   "cny", "隐藏", "上海国际能源交易中心，新浪财经主力连续日线（保税交割，价格不含增值税）"),
+    # id       来源      代码    名称                              单位         换算       显示    来源说明
+    ("BRENT", "global", "OIL",  "ICE 布伦特原油",                  "美元/桶",   "usd",     "主线", "洲际交易所（ICE Futures Europe），新浪财经外盘主力连续日线；备用雅虎财经 BZ=F"),
+    ("WTI",   "global", "CL",   "NYMEX WTI 原油",                  "美元/桶",   "usd",     "隐藏", "纽约商业交易所（CME Group），新浪财经外盘主力连续日线；备用雅虎财经 CL=F"),
+    ("RB",    "yahoo",  "RB=F", "NYMEX RBOB 汽油（折美元/桶）",    "美元/加仑", "usd_gal", "隐藏", "纽约商业交易所 RBOB 汽油期货，雅虎财经 RB=F 连续合约日线"),
+    ("HO",    "yahoo",  "HO=F", "NYMEX 超低硫柴油（折美元/桶）",   "美元/加仑", "usd_gal", "隐藏", "纽约商业交易所 NY Harbor ULSD 期货，雅虎财经 HO=F 连续合约日线"),
+    ("SC",    "inner",  "SC0",  "上海原油 INE（换算美元）",        "元/桶",     "cny",     "隐藏", "上海国际能源交易中心，新浪财经主力连续日线（保税交割，价格不含增值税）"),
 ]
 YAHOO_FALLBACK = {"OIL": "BZ=F", "CL": "CL=F"}
-# 价差（可以多条，画在下方同一张小图）
+# 价差（可以多条，画在下方同一张小图）。成品油期货先 × 42 折成 美元/桶 再相减。
 SPREAD = [
-    {"id": "Brent−WTI", "name": "布伦特 − WTI（美国原油出口套利）", "legs": [["BRENT", 1], ["WTI", -1]], "zeroLine": True,
-     "kpiLabel": "布伦特 − WTI 价差", "kpiNote": "价差越大，美国原油越有出口优势",
-     "note": "布伦特 − WTI 反映美国原油出口套利：价差扩大，美国原油运往欧洲、亚洲更划算，美国出口增加；"},
-    {"id": "SC−Brent", "name": "上海原油 − 布伦特（中东/亚洲供应松紧）", "legs": [["SC", 1], ["BRENT", -1]], "zeroLine": True,
-     "kpiLabel": "上海原油 − 布伦特", "kpiNote": "正值表示亚洲（中东油）偏紧",
-     "note": "上海原油交割的是中东中质含硫油，上海原油 − 布伦特 走高说明中东/亚洲供应比大西洋盆地紧（未计运费和期限差，只看方向）。"},
+    {"id": "3-2-1", "name": "3-2-1 裂解价差（美国炼厂毛利）", "legs": [["RB", 2 / 3], ["HO", 1 / 3], ["WTI", -1]],
+     "kpiLabel": "3-2-1 裂解价差", "kpiNote": "3 桶原油炼 2 桶汽油 + 1 桶柴油的毛利",
+     "note": "3-2-1 裂解价差 =（2 × RBOB 汽油 + 1 × 超低硫柴油）÷ 3 − WTI，是美国炼厂毛利的标准近似：走高说明成品油比原油紧，炼厂有动力提高开工；"},
+    {"id": "柴油裂解", "name": "柴油裂解（超低硫柴油 − 布伦特）", "legs": [["HO", 1], ["BRENT", -1]],
+     "kpiLabel": "柴油裂解价差", "kpiNote": "2026 年柴油危机的核心指标",
+     "note": "柴油裂解 = 纽约港超低硫柴油 − 布伦特，反映中间馏分（柴油、航煤）的紧张程度；"},
+    {"id": "汽油裂解", "name": "汽油裂解（RBOB − 布伦特）", "legs": [["RB", 1], ["BRENT", -1]],
+     "kpiLabel": "汽油裂解价差", "kpiNote": "夏季驾车季通常走高",
+     "note": "汽油裂解 = RBOB 汽油 − 布伦特，有明显季节性（夏季驾车旺季走高）。"},
 ]
-SPREAD_AXIS = "价差 美元/桶（0 线以上 = 前者升水）"
+SPREAD_AXIS = "裂解价差 美元/桶"
 TEXT = {"mainLabel": "ICE 布伦特原油（国际原油贸易定价基准）", "kpiLabel": "ICE 布伦特原油", "taxToggle": False, "unit": "美元/桶"}
 SINA_INNER = "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{sym}=/InnerFuturesNewService.getDailyKLine?symbol={sym}&_={ts}"
 SINA_GLOBAL = "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_{sym}=/GlobalFuturesService.getGlobalFuturesDailyKLine?symbol={sym}&_={ts}&source=web"
@@ -73,7 +79,7 @@ def parse_rows(rows, since, scale=1.0):
         except (TypeError, ValueError):
             continue
         if d and str(d)[:10] >= since and c > 0:
-            out[str(d)[:10]] = round(c, 2) if c < 10000 else round(c)
+            out[str(d)[:10]] = (round(c, 4) if c < 20 else round(c, 2)) if c < 10000 else round(c)
     return out
 
 
@@ -97,6 +103,12 @@ def yahoo_daily(sym, since):
 
 
 def fetch_series(kind, sym, since):
+    if kind == "yahoo":
+        try:
+            return yahoo_daily(sym, since), "雅虎"
+        except (SystemExit, Exception) as e:
+            print(f"  雅虎 {sym} 失败：{e}")
+            return {}, "无"
     try:
         out = sina_daily(kind, sym, since)
         if len(out) > 100:
@@ -172,7 +184,7 @@ def run(a):
         "// 原油价格（日度）：由 scripts/update_prices.py 自动生成，请勿手改（重跑脚本即可更新）。",
         f"// 生成日期：{today}；来源：新浪财经期货主力连续日线收盘价（外盘失败时用雅虎财经）；汇率为欧洲央行参考汇率（假日沿用上一工作日）。",
         f"// 每行：日期, {cols}, 美元兑人民币。没有数据填 null。",
-        "// 页面换算成 美元/桶：cny 元/桶 ÷ 汇率（INE 原油保税交割、不含增值税）。周度、月度由日度自动取均值。",
+        "// 页面换算成 美元/桶：usd_gal 美元/加仑 × 42；cny 元/桶 ÷ 汇率（INE 原油保税交割、不含增值税）。周度、月度由日度自动取均值。",
         "// 显示：主线 = 粗线；隐藏 = 默认不画（点图例可打开）；显示 = 默认画细线。价差和文字说明在脚本开头的 SPREAD、TEXT 里改。",
         "OIL.pricesIsSample = false;",
         "OIL.priceSeries = [",

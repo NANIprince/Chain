@@ -14,7 +14,7 @@ const store = { get(k, d) { try { return localStorage.getItem("oil." + k) ?? d; 
 const BU_PER_T = 36.7437, LB_PER_T = 2204.62, ST_PER_T = 1.10231;
 const VAT = { cny_vat9: 1.09, cny_vat13: 1.13, cny_vat: 1.13 };
 const CONV_TXT = { cny_vat9: "元/吨 ÷ 1.09（去 9% 增值税）÷ 美元兑人民币", cny_vat13: "元/吨 ÷ 1.13（去 13% 增值税）÷ 美元兑人民币", cny_vat: "元/吨 ÷ 1.13 ÷ 美元兑人民币", cny: PUC + " ÷ 美元兑人民币",
-  usc_bu: "美分/蒲式耳 × 36.74 ÷ 100", usc_lb: "美分/磅 × 2204.6 ÷ 100", usd_st: "美元/短吨 × 1.102", usd: PU };
+  usc_bu: "美分/蒲式耳 × 36.74 ÷ 100", usc_lb: "美分/磅 × 2204.6 ÷ 100", usd_st: "美元/短吨 × 1.102", usd_gal: "美元/加仑 × 42", usd: PU };
 
 const series = (R.priceSeries || []).map(r => ({ id: r[0], name: r[1], unit: r[2], conv: r[3], role: r[4] === true ? "主线" : r[4] || "隐藏", main: r[4] === true || r[4] === "主线", src: r[5] || "" }));
 const mainS = series.find(s => s.main) || series[0] || { id: "", name: "" };
@@ -47,6 +47,7 @@ function toUsd(r) {
       case "usc_bu": return v * BU_PER_T / 100;
       case "usc_lb": return v * LB_PER_T / 100;
       case "usd_st": return v * ST_PER_T;
+      case "usd_gal": return v * 42;   // 美元/加仑 → 美元/桶（1 桶 = 42 加仑）
       default: return v;
     }
   });

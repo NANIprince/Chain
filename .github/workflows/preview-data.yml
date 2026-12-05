@@ -38,6 +38,12 @@ jobs:
         continue-on-error: true
         run: python oil-map/scripts/update_trade.py
 
+      - name: 原油：EIA 周度库存和炼厂开工率
+        env:
+          EIA_KEY: ${{ secrets.EIA_KEY }}
+        continue-on-error: true
+        run: python oil-map/scripts/update_weekly.py
+
       - name: 原油：新闻汇总
         continue-on-error: true
         run: |
