@@ -130,6 +130,7 @@ const modelFlows = k => flows.map(f => ({ from: f.from, to: f.to, v: f.vals[k] }
 const tradeNotes = {};
 function tradeFlows(k) {
   const y = tradeYear(periods[k]); if (!y) return null;
+  if (R.tradeMode === "share") return tradeShareFlows(k, y);
   const notes = tradeNotes[k] = [];
   const producers = nodes.filter(n => n.li === 0).map(n => n.id);
   const consumers = nodes.filter(n => n.li === 2).map(n => n.id);
@@ -171,6 +172,42 @@ function tradeFlows(k) {
   const r = rem(); producers.forEach(a => add(a, "ROW", r[a]));
   // 消费地 → 终端沿用模型估算
   modelFlows(k).filter(f => byId[f.from].li === 2).forEach(f => out.push(f));
+  return out;
+}
+// 比例口径（大豆用）：各产区出口量用年度平衡表（模型流向里 产区 → 出口节点 的量），
+// 去向按 UN Comtrade 当年各进口国报告的「从该产区进口」比例分配；出口国报告总量多出的部分记入「其他地区」。
+// 本国使用沿用模型流向。这样不会把日历年贸易量和市场年度产量直接相减。
+function tradeShareFlows(k, y) {
+  const notes = tradeNotes[k] = [];
+  const mf = modelFlows(k), EX = R.tradeExportNode || "EXP";
+  const producers = nodes.filter(n => n.li === 0).map(n => n.id);
+  // 去向比例：优先用出口国报告的分目的地出口（exportsTo），没有时用进口国报告（imports）
+  const agg = {}, useX = (T.exportsTo || []).some(r => r[0] === y);
+  (useX ? T.exportsTo : T.imports).filter(r => r[0] === y && byId[r[1]] && byId[r[2]]).forEach(r => { const a = agg[r[1]] || (agg[r[1]] = {}); a[r[2]] = (a[r[2]] || 0) + (+r[3] || 0); });
+  const rep = {}; (T.exports || []).filter(r => r[0] === y).forEach(r => rep[r[1]] = (rep[r[1]] || 0) + (+r[2] || 0));
+  const out = [];
+  const add = (a, b, v) => { if (v > 0.005) out.push({ from: a, to: b, v }); };
+  // 本国使用：把模型里「本国使用」节点流向各消费地的量，先分给以该地为本国的产区，剩下的由其余产区（其他产区等）按剩余量分担
+  const left = Object.fromEntries(producers.map(p => [p, mf.filter(f => f.from === p && f.to !== EX).reduce((t, f) => t + f.v, 0)]));
+  mf.filter(f => byId[f.from].li === 1 && f.from !== EX).forEach(f => {
+    let need = f.v;
+    const take = p => { const v = Math.min(need, left[p]); if (v > 0) { add(p, f.to, v); left[p] -= v; need -= v; } };
+    producers.filter(p => HOME[p] === f.to).forEach(take);
+    producers.filter(p => !HOME[p] || HOME[p] === "ROW").forEach(take);
+  });
+  producers.forEach(p => {
+    const E = mf.filter(f => f.from === p && f.to === EX).reduce((t, f) => t + f.v, 0);
+    if (!E) return;
+    const d = agg[p] || {}, listed = Object.values(d).reduce((t, v) => t + v, 0), base = Math.max(listed, rep[p] || 0);
+    if (!base) { add(p, "ROW", E); return; }
+    Object.entries(d).forEach(([c, v]) => add(p, c, E * v / base));
+    add(p, "ROW", E * (base - listed) / base);
+  });
+  const cov = new Set(T.coverage && T.coverage[y] || []);
+  const miss = nodes.filter(n => n.li === 2 && n.id !== "ROW" && !cov.has(n.id)).map(n => n.name);
+  notes.push(useX ? `出口量用年度平衡表，去向按 ${y} 年各出口国报告的分目的地比例分配` : `出口量用年度平衡表，去向按 ${y} 年各进口国报告的比例分配，出口国报告多出的部分记入其他地区`);
+  if (!useX && miss.length) notes.push(`${miss.join("、")} ${y} 年没有进口报告，进口量计入其他地区`);
+  mf.filter(f => byId[f.from].li === 2).forEach(f => out.push(f));
   return out;
 }
 let flowMode = "trade";
@@ -275,8 +312,9 @@ function renderKpis() {
   const invOf = S0 => { if (!S0) return null; const xs = Object.values(S0).filter(s => s.inv != null); return xs.length ? xs.reduce((a, s) => a + s.inv, 0) : null; };
   const prod = prodOf(S), cons = consOf(S), bal = prod - cons;
   const chg = (a, b) => b ? `较 ${esc(periods[pi - 1])} ${pct(a / b - 1)}` : "&nbsp;";
-  const worst = arr.filter(s => s.gap < -0.05).sort((a, b) => a.ratio - b.ratio)[0];
-  const best = arr.filter(s => s.gap > 0.05).sort((a, b) => b.ratio - a.ratio)[0];
+  const skip = new Set(R.kpiExclude || []);   // 推算残差节点（如其他地区）不参与「缺口/过剩最大」
+  const worst = arr.filter(s => s.gap < -0.05 && !skip.has(s.id)).sort((a, b) => a.ratio - b.ratio)[0];
+  const best = arr.filter(s => s.gap > 0.05 && !skip.has(s.id)).sort((a, b) => b.ratio - a.ratio)[0];
   const tile = (k, v, d, cls = "") => `<div class="kpi"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
   $("#kpis").innerHTML =
     tile("总产量（产区合计）", `${fmt(prod)}<small>${esc(unit)}</small>`, chg(prod, prodOf(P))) +

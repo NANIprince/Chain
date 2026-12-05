@@ -101,8 +101,8 @@ def build_year(year, key, raw_rows):
         raw_rows += rows
         imp.update(collect(rows))
         time.sleep(1.5)
-    print(f"  {year} 出口：主要产国")
-    rows = fetch({**common, "reporterCode": ",".join(map(str, EXPORTERS)), "partnerCode": "0", "flowCode": "X"}, key)
+    print(f"  {year} 出口：主要产国（分目的地）")
+    rows = fetch({**common, "reporterCode": ",".join(map(str, EXPORTERS)), "partnerCode": ",".join(map(str, [0] + list(IMPORTER))), "flowCode": "X"}, key)
     raw_rows += rows
     exp = collect(rows)
     time.sleep(1.5)
@@ -131,12 +131,17 @@ def build_year(year, key, raw_rows):
             flows[("OTP", dest)] = flows.get(("OTP", dest), 0) + rest
         if total > 0 or listed > 0:
             covered.add(dest)
-    exports = {}
+    exports, exports_to = {}, {}
     for (rep, par, cmd, fl), kg in exp.items():
-        if fl == "X" and par == 0:
-            node = PRODUCER.get(rep, "OTP")
+        if fl != "X":
+            continue
+        node = PRODUCER.get(rep, "OTP")
+        if par == 0:
             exports[node] = exports.get(node, 0) + kg
-    return flows, exports, covered
+        elif par in IMPORTER and HOME.get(node) != IMPORTER[par]:
+            k = (node, IMPORTER[par])
+            exports_to[k] = exports_to.get(k, 0) + kg
+    return flows, exports, covered, exports_to
 
 
 def main():
@@ -177,15 +182,16 @@ def existing_age_days(path):
 
 def run(a):
     print("UN Comtrade：" + ("使用密钥接口" if a.key else "使用公开预览接口（无密钥）"))
-    raw_rows, imports, exports, coverage = [], [], [], {}
+    raw_rows, imports, exports, exports_to, coverage = [], [], [], [], {}
     for y in a.years:
-        flows, exp, cov = build_year(y, a.key, raw_rows)
+        flows, exp, cov, exp_to = build_year(y, a.key, raw_rows)
         if not flows:
             print(f"  {y} 年没有数据（可能尚未发布），跳过")
             continue
         coverage[str(y)] = sorted(cov)
         imports += [[str(y), s, d, round(kg / 1e7, 2)] for (s, d), kg in sorted(flows.items()) if kg > 0]
         exports += [[str(y), n, round(kg / 1e7, 2)] for n, kg in sorted(exp.items()) if kg > 0]
+        exports_to += [[str(y), s, d, round(kg / 1e7, 2)] for (s, d), kg in sorted(exp_to.items()) if kg > 0]
     if not imports:
         raise SystemExit("没有拿到任何数据，trade.js 未修改。")
     today = datetime.date.today().isoformat()
@@ -193,9 +199,9 @@ def run(a):
         "// 进出口数据：由 scripts/update_trade.py 从 UN Comtrade 自动生成，请勿手改（重跑脚本即可更新）。",
         f"// 生成日期：{today}；税号：1201 大豆；单位：万吨（净重）。页面按 meta.js 的 tradeYearMap 把日历年对应到市场年度。",
         "// imports：[年份, 来源产区节点, 进口消费地节点, 万吨]，按进口国报告的数据汇总；",
-        "// exports：[年份, 产区节点, 出口总量 万吨]，按出口国报告；coverage：每年有报告的消费地。",
+        "// exports：[年份, 产区节点, 出口总量 万吨]，按出口国报告；exportsTo：[年份, 产区节点, 目的地节点, 万吨]，按出口国报告的分目的地出口；coverage：每年有报告的消费地。",
         "SOY.trade = " + json.dumps({"source": "UN Comtrade", "fetched": today, "years": sorted(coverage),
-                                         "coverage": coverage, "imports": imports, "exports": exports}, ensure_ascii=False, indent=1) + ";",
+                                         "coverage": coverage, "imports": imports, "exports": exports, "exportsTo": exports_to}, ensure_ascii=False, indent=1) + ";",
     ]
     with open(a.out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

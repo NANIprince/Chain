@@ -9,8 +9,13 @@ window.SOY = {
   tradeYearMap: { "2024/25": "2025", "2025/26": "2026" },
   // 环节（从左到右的列）。nodes.js 里每个节点必须属于其中一个。
   layers: ["产区", "流通方式", "压榨/消费地", "终端用途"],
+  // 贸易口径：share = 出口量用平衡表、去向按 Comtrade 比例分配（日历年贸易和市场年度产量口径不同，不直接相减）
+  tradeMode: "share",
+  tradeExportNode: "EXP",
   // 产区「本国使用」流向哪个消费地节点（贸易口径计算用）
   homeConsumer: { BRP: "BR", USP: "US", ARP: "AR", PYP: "ROW", CNP: "CN", OTP: "ROW" },
+  // 推算残差节点：缺口里含世界进出口统计差，不参与顶部「缺口/过剩最大节点」
+  kpiExclude: ["ROW", "OTP"],
   calendarTitle: "收获与出口节奏（旺 = 收获上市、出口高峰）",
   // 缺口率超过这个值（±）时颜色达到最深
   gapColorMax: 0.10,
