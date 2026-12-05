@@ -22,6 +22,7 @@ window.OIL = {
   homeConsumer: { USP: "US", SAP: "ME", RUP: "ROW", CAP: "ROW", CNP: "CN", IRP: "ME", BRP: "ROW", IQP: "ME", AEP: "ME", KWP: "ME", KZP: "ROW", NOP: "EUR", QAP: "ME", GYP: "ROW", OTP: "ROW" },
   // 推算残差节点：不参与顶部「缺口/过剩最大节点」
   kpiExclude: ["ROW", "OTP"],
+  consLabel: "炼厂加工合计",
   calendarTitle: "季节性",
   gapColorMax: 0.08,
   companyMinShare: 10,

@@ -346,7 +346,7 @@ function renderKpis() {
   const tile = (k, v, d, cls = "") => `<div class="kpi"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
   $("#kpis").innerHTML =
     tile("总产量（产区合计）", `${fmt(prod)}<small>${esc(unit)}</small>`, chg(prod, prodOf(P))) +
-    tile("终端消费合计", `${fmt(cons)}<small>${esc(unit)}</small>`, chg(cons, consOf(P))) +
+    tile(R.consLabel || "终端消费合计", `${fmt(cons)}<small>${esc(unit)}</small>`, chg(cons, consOf(P))) +
     tile("全链供需差额", `${sgn(bal)}<small>${esc(unit)}</small>`, bal < 0 ? "产量低于消费，需消耗库存" : "产量高于消费，库存累积", bal < -0.05 ? "neg" : bal > 0.05 ? "pos" : "") +
     tile("已记录库存合计", `${fmt(invOf(S))}<small>${esc(unit)}</small>`, chg(invOf(S), invOf(P))) +
     tile("缺口最大节点", worst ? esc(worst.name) : "无", worst ? `<span class="neg">${sgn(worst.gap)} ${esc(unit)}（${pct(worst.ratio)}）</span>` : "&nbsp;") +
