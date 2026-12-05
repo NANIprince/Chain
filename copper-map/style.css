@@ -186,3 +186,41 @@ table.bal{width:100%;border-collapse:collapse;font-size:14px}
 .ncat{margin:0 0 6px;flex-wrap:wrap}
 .ncat button{padding:3px 8px;min-height:28px;font-size:12px}
 .news-list{max-height:min(60vh,640px);overflow:auto}
+
+/* 产能变化汇总（供需平衡表页顶部） */
+.capsum{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;background:var(--panel)}
+.capsum:empty,.capsum[hidden]{display:none}
+.cs-side{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.cs-side-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.cs-side-h h3{font-size:15px;margin:0;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.cs-side-h span{font-size:12px;color:var(--ink2)}
+.cs-side.empty .cnote{margin:0 0 4px}
+.cs-layer{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin:8px 0 0}
+.cs-layer i{font-style:normal;font-variant-numeric:tabular-nums}
+.cs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.cs-h h2{font-size:17px;margin:0}
+.cs-h span{font-size:12px;color:var(--ink2)}
+.cs-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs-b{border:1px solid var(--line);border-radius:10px;padding:10px 14px;border-left:5px solid var(--ink2)}
+.cs-b.pos{border-left-color:var(--surplus)}.cs-b.neg{border-left-color:var(--short)}
+.cs-b span{display:block;font-size:13px;color:var(--ink2)}
+.cs-b b{display:block;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.cs-b.pos b{color:var(--surplus)}.cs-b.neg b{color:var(--short)}
+.cs-b b small{font-size:13px;font-weight:400;color:var(--ink2);margin-left:6px}
+.cs-b em,.cs-s em{display:block;font-style:normal;font-size:12px;color:var(--ink2)}
+.cs-sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.cs-s{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.cs-s span{display:block;font-size:12px;color:var(--ink2)}
+.cs-s b{font-size:18px;font-variant-numeric:tabular-nums}
+.cs-s.pos b{color:var(--surplus)}.cs-s.neg b{color:var(--short)}
+.cs-list{margin-top:8px;font-size:13px}
+.cs-list summary{cursor:pointer;color:var(--ink2)}
+.cs-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:6px}
+.cs-cols h3{font-size:13px;margin:4px 0;color:var(--ink2);font-weight:500}
+.cs-cols ul{list-style:none;margin:0;padding:0}
+.cs-cols li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cs-cols li:hover{background:var(--bg)}
+.cs-cols li em{display:block;font-style:normal;font-size:12px;color:var(--ink2)}
+.cs-cols .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.cs-cols .n small{font-weight:400;color:var(--ink2)}
+@media (max-width:760px){.cs-big,.cs-cols{grid-template-columns:1fr}.cs-sub{grid-template-columns:1fr 1fr}.cs-b b{font-size:28px}}
