@@ -33,7 +33,7 @@ QUERIES = [
 ]
 # 分类：类别 → [(正则, 权重)]。命中多个类别时取得分最高的。
 CATS = {
-    "政策": [(r"EUDR|毁林|零毁林|deforestation", 4), (r"收储|抛储|放储|国储|储备", 4), (r"出口(限制|禁令|税|配额)|export (ban|tax|curb|restriction)", 4),
+    "政策": [(r"EUDR|毁林|零毁林|deforestation", 2), (r"推迟|延期|暂缓|生效|实施|通过|批准|修订|简化|禁令|终裁|初裁|delay|postpone|adopt|approv|amend|simplif|enter(s|ed)? into force|\bban\b|final ruling", 2), (r"收储|抛储|放储|国储|储备", 4), (r"出口(限制|禁令|税|配额)|export (ban|tax|curb|restriction)", 4),
              (r"反倾销|反补贴|anti-?dumping|countervailing", 3), (r"补贴|政策|法规|regulation|policy", 1)],
     "宏观": [(r"关税|tariff", 3), (r"美联储|降息|加息|Fed\b|rate cut", 2), (r"原油|crude|oil price", 1), (r"贸易战|trade war|贸易协议|trade deal", 2)],
     "供应": [(r"洪水|洪灾|水灾|flood", 4), (r"干旱|旱情|drought", 4), (r"台风|风灾|typhoon|storm", 3), (r"厄尔尼诺|拉尼娜|El Ni[nñ]o|La Ni[nñ]a", 3),
@@ -41,10 +41,13 @@ CATS = {
     "需求": [(r"轮胎|tyre|tire", 1), (r"开工率", 1), (r"汽车(销量|产量|零售)|car sales|auto sales", 2), (r"需求|demand|消费", 1)],
     "市场": [(r"ANRPC|IRSG|天然橡胶生产国协会|国际橡胶研究组", 3), (r"上市|新合约|交易规则|保证金|listing", 2), (r"创.{0,4}(新高|新低)|\d+年(来)?(新)?(高|低)|record high|year high|year low", 2)],
 }
-RUBBER = re.compile(r"橡胶|胶价|轮胎|rubber|tyre|tire|EUDR|ANRPC", re.I)
+EUDR_EVENT = re.compile(r"(EUDR|零毁林|毁林法|[Dd]eforestation [Rr]egulation).*(推迟|延期|暂缓|生效|实施|通过|批准|修订|简化|delay|postpone|adopt|approv|amend|simplif)|(推迟|延期|delay|postpone).*(EUDR|零毁林)", re.I)
+RUBBER = re.compile(r"橡胶|胶价|胶农|轮胎|rubber|tyre|tire", re.I)
 # 每日行情评论、研报、广告之类：排除
 NOISE = re.compile(r"早评|午评|晚评|日评|早盘|午盘|夜盘|收盘|开盘|盘面|盘中|操作建议|策略|日报|周报|月报|快讯|一览|行情$|行情分析|价格行情|今日|最新价格|报价|走势分析|技术分析|"
-                   r"股票|股份|概念股|涨停|跌停|招聘|中标|融资|手套|鞋|床垫|地板|跑道|playground|gloves|mattress|stock to buy|shares", re.I)
+                   r"股票|股份|概念股|涨停|跌停|招聘|中标|融资|手套|鞋|床垫|地板|跑道|playground|gloves|mattress|stock to buy|shares|"
+                   r"指南|解读|怎么|如何|攻略|倒计时|入场券|合规工具|平台|commentary|opinion|timeline|what is|policy brief|briefing|guide|how to|what it means|explained|interview|blog|webinar|podcast|readiness|prepar|tool|platform|"
+                   r"coffee|cocoa|soy|palm oil|timber|furniture|leather|IKEA|咖啡|可可|大豆|棕榈油|家具", re.I)
 NODES = [  # 关键词 → 图谱节点
     (r"泰国|Thai", "TH"), (r"印尼|印度尼西亚|Indonesia", "ID"), (r"越南|Vietnam", "VN"), (r"马来西亚|Malaysia", "MY"),
     (r"科特迪瓦|Ivory Coast|C[oô]te d", "CI"), (r"海南|云南|国产胶", "CNP"), (r"欧盟|EUDR|欧洲|EU\b|Europe", "EU"),
@@ -148,7 +151,8 @@ def select(cands, existing, manual):
     pool = []
     for c in cands:
         text = c["title"] + " " + c["desc"]
-        if not RUBBER.search(text) or NOISE.search(c["title"]):
+        # 必须和橡胶相关；EUDR 本身的落地、推迟这类大事例外（标题里常不提橡胶）
+        if not (RUBBER.search(text) or EUDR_EVENT.search(c["title"])) or NOISE.search(c["title"]):
             continue
         cat, score = classify(text)
         if not cat or score < MIN_SCORE:
@@ -175,7 +179,7 @@ def load_existing(path):
     try:
         with open(path, encoding="utf-8") as f:
             m = re.search(r"RUBBER\.newsAuto = (\[.*\]);", f.read(), re.S)
-        rows = json.loads(m.group(1)) if m else []
+        rows = json.loads(re.sub(r",\s*\]$", "]", m.group(1).strip())) if m else []   # 去掉末尾逗号
     except (OSError, ValueError):
         rows = []
     return [{"date": r[0], "cat": r[1], "title": r[2], "desc": r[3], "link": r[4], "nodes": [x for x in r[5].split(",") if x], "src": r[6], "score": r[7] if len(r) > 7 else MIN_SCORE} for r in rows]
