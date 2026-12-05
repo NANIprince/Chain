@@ -139,6 +139,10 @@ table.bal{width:100%;border-collapse:collapse;font-size:14px}
 .pb i{display:block;height:100%;background:var(--surplus);border-radius:4px}
 .pb i.full{background:var(--c3)}
 .cap .cd{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.cap.exit li{border-left:3px solid var(--short);padding-left:8px}
+.cap.exit .n{color:var(--short)}
+.cap.exit li.cancel{border-left-style:dashed;opacity:.8}
+.cap.exit li.cancel .n{color:var(--ink2)}
 
 .wk-note{margin:2px 0 12px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
