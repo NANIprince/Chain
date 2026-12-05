@@ -180,3 +180,4 @@ table.bal{width:100%;border-collapse:collapse;font-size:14px}
 .news-list button:hover{background:var(--bg)}
 .news-list button.on{background:color-mix(in srgb,var(--sev2) 14%,transparent)}
 .news-list .d{color:var(--ink2);font-variant-numeric:tabular-nums}
+.kpi.go{cursor:pointer}.kpi.go:hover{border-color:var(--ink2)}

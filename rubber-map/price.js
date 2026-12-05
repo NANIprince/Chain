@@ -11,7 +11,8 @@ const series = (R.priceSeries || []).map(r => ({ id: r[0], name: r[1], unit: r[2
 const raw = (R.prices || []).filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0])).sort((a, b) => a[0] < b[0] ? -1 : 1);
 const news = (R.news || []).map((r, i) => ({ i, date: r[0], cat: r[1] || "", title: r[2] || "", sum: r[3] || "", link: r[4] || "", nodes: String(r[5] || "").split(/[,，\s]+/).filter(Boolean) }))
   .sort((a, b) => a.date < b.date ? -1 : 1);
-const n = series.length, iCNY = 1 + n, iJPY = 2 + n;
+const n = series.length, fxList = R.priceFx || ["CNY", "JPY"];
+const iCNY = 1 + n + fxList.indexOf("CNY"), iJPY = fxList.includes("JPY") ? 1 + n + fxList.indexOf("JPY") : -1;
 
 let freq = store.get("priceFreq", "W"), withTax = store.get("priceTax", "0") === "1", selNews = null, chart = null, C = {};
 
@@ -73,7 +74,7 @@ function render() {
   box.innerHTML = (R.pricesIsSample ? `<div class="warn" style="margin:0 0 10px">⚠ 当前价格是<b>示意数据</b>（随机生成，只用来看图表效果），接入真实数据前不要据此判断行情。新闻是第一版草稿。</div>` : "")
     + `<div class="flowbar">${seg("freq", [["D", "日"], ["W", "周"], ["M", "月"]], freq)}${seg("tax", [["0", "RU 去税"], ["1", "RU 含税"]], withTax ? "1" : "0")}<span>统一换算为 美元/吨 · 周度、月度为当期均值 · 粗线 = 成交量最大的上期所 RU · 其他市场默认隐藏，点图例可打开 · ▼ = 新闻事件，点击查看</span></div>`
     + kpis(pts) + `<div id="pchart" class="pchart"></div>`
-    + `<p class="cnote">换算：RU、BR 元/吨 ÷ 1.13（去 13% 增值税）÷ 美元兑人民币；NR 为保税不含税价，直接 ÷ 汇率；OSE 日元/公斤 × 1000 ÷ 美元兑日元；泰国 STR20 FOB 本身是美元报价。BR（顺丁橡胶）是轮胎配方里替代天然胶最多的合成胶，成本跟着丁二烯和原油走；RU − BR 价差走阔时轮胎厂会多用合成胶，压制天然胶需求，收窄时相反。来源：${series.map(s => esc(s.name) + " — " + esc(s.src)).join("；")}；汇率为欧洲央行参考汇率。</p>`;
+    + `<p class="cnote">换算：${series.map(s => esc(s.id) + (s.conv === "cny_vat" ? " 元/吨 ÷ 1.13（去 13% 增值税）÷ 美元兑人民币" : s.conv === "cny" ? " 元/吨（保税不含税）÷ 美元兑人民币" : s.conv === "jpy_kg" ? " 日元/公斤 × 1000 ÷ 美元兑日元" : " 美元/吨")).join("；")}。BR（顺丁橡胶）是轮胎配方里替代天然胶最多的合成胶，成本跟着丁二烯和原油走；RU − BR 价差走阔时轮胎厂会多用合成胶，压制天然胶需求，收窄时相反。来源：${series.map(s => esc(s.name) + " — " + esc(s.src)).join("；")}；汇率为欧洲央行参考汇率。</p>`;
 
   const P = pal();
   const lines = series.map((s, j) => ({ s, j })).filter(x => x.s.role !== "价差").map(({ s, j }) => ({
@@ -115,13 +116,19 @@ function render() {
     grid: [{ left: 56, right: 70, top: 34, height: "52%" }, { left: 56, right: 70, top: "61%", height: 22 }, { left: 56, right: 70, top: "70%", bottom: 56 }],
     xAxis: [axis(0, false), axis(1, false), axis(2, true)],
     yAxis: [yax(0, ""), { type: "value", gridIndex: 1, min: -1, max: 1, show: false }, yax(2, "RU − BR 价差 美元/吨（天然胶减合成胶，价差越大，轮胎厂越倾向多用合成胶）")],
-    dataZoom: [{ type: "inside", xAxisIndex: [0, 1, 2] }, { type: "slider", xAxisIndex: [0, 1, 2], height: 18, bottom: 10, borderColor: C.line, textStyle: { color: C.ink2, fontSize: 11 } }],
+    dataZoom: [{ type: "inside", xAxisIndex: [0, 1, 2], startValue: zoomStart(first, last) }, { type: "slider", xAxisIndex: [0, 1, 2], startValue: zoomStart(first, last), height: 18, bottom: 10, borderColor: C.line, textStyle: { color: C.ink2, fontSize: 11 } }],
     series: [...lines,
       { name: "新闻", type: "scatter", xAxisIndex: 1, yAxisIndex: 1, data: newsPts, cursor: "pointer", tooltip: { trigger: "item", formatter: p => { const e = news.find(x => x.i === p.data.id); return `${esc(e.date)} · ${esc(e.cat)}<br><b>${esc(e.title)}</b><br><span style="color:${C.ink2}">点击查看</span>`; } } },
       ...spreads],
     graphic: [{ type: "text", left: 8, top: "61%", style: { text: "新闻 ▼", fill: C.ink2, fontSize: 11 } }]
   });
   chart.on("click", p => { if (p.seriesName === "新闻") pick(p.data.id); });
+}
+// 默认显示最近两年（月度显示全部），拖动下方滑块看更早
+function zoomStart(first, last) {
+  if (freq === "M") return first;
+  const d = new Date(last + "T00:00:00Z"); d.setUTCFullYear(d.getUTCFullYear() - 2);
+  const s = d.toISOString().slice(0, 10); return s > first ? s : first;
 }
 function sameBucket(date, bucketDate, pts) {
   if (freq === "D") return date === bucketDate;
@@ -157,5 +164,16 @@ document.addEventListener("click", e => {
   if (g) { selNews = +g.dataset.goto; window.dispatchEvent(new CustomEvent("rubber:view", { detail: "price" })); }
 });
 
-return { render, detail, nodeBlock, resize: () => chart && chart.resize(), has: () => raw.length > 0 };
+// 图谱顶部关键数字里的两格：RU 最新价、RU−BR 价差（点击进入行情页）
+function kpiTiles() {
+  if (!raw.length) return "";
+  const last = raw[raw.length - 1], prev = raw[Math.max(0, raw.length - 6)];
+  const a = toUsd(last), b = toUsd(prev), iRU = idx("RU"), iBR = idx("BR");
+  const ch = (x, y) => x != null && y ? (x / y - 1 > 0 ? "+" : x / y - 1 < 0 ? "−" : "") + (Math.abs(x / y - 1) * 100).toFixed(1) + "%" : "–";
+  const tag = R.pricesIsSample ? "（示意）" : "";
+  let h = `<div class="kpi go" title="查看行情与新闻"><div class="k">RU 主力${withTax ? "（含税）" : "（去税）"}${tag}</div><div class="v">${num(a[iRU])}<small>美元/吨</small></div><div class="d">${esc(last[0])} · 近一周 ${ch(a[iRU], b[iRU])}</div></div>`;
+  if (iBR >= 0 && a[iBR] != null) h += `<div class="kpi go" title="查看行情与新闻"><div class="k">RU − BR 价差${tag}</div><div class="v">${num(a[iRU] - a[iBR])}<small>美元/吨</small></div><div class="d">天然胶减丁二烯橡胶</div></div>`;
+  return h;
+}
+return { render, detail, nodeBlock, kpiTiles, resize: () => chart && chart.resize(), has: () => raw.length > 0 };
 })();

@@ -283,7 +283,8 @@ function renderKpis() {
     tile("全链供需差额", `${sgn(bal)}<small>${esc(unit)}</small>`, bal < 0 ? "产量低于消费，需消耗库存" : "产量高于消费，库存累积", bal < -0.05 ? "neg" : bal > 0.05 ? "pos" : "") +
     tile("已记录库存合计", `${fmt(invOf(S))}<small>${esc(unit)}</small>`, chg(invOf(S), invOf(P))) +
     tile("缺口最大节点", worst ? esc(worst.name) : "无", worst ? `<span class="neg">${sgn(worst.gap)} ${esc(unit)}（${pct(worst.ratio)}）</span>` : "&nbsp;") +
-    tile("过剩最大节点", best ? esc(best.name) : "无", best ? `<span class="pos">${sgn(best.gap)} ${esc(unit)}（${pct(best.ratio)}）</span>` : "&nbsp;");
+    tile("过剩最大节点", best ? esc(best.name) : "无", best ? `<span class="pos">${sgn(best.gap)} ${esc(unit)}（${pct(best.ratio)}）</span>` : "&nbsp;") +
+    (window.RubberPrice ? RubberPrice.kpiTiles() : "");
 }
 
 // ---------- 预警 ----------
@@ -552,6 +553,7 @@ function renderAll() {
   renderDetail();
 }
 $("#periods").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pi = +b.dataset.i; store.set("period", periods[pi]); renderAll(); } });
+$("#kpis").addEventListener("click", e => { if (e.target.closest(".kpi.go")) window.dispatchEvent(new CustomEvent("rubber:view", { detail: "price" })); });
 $("#views").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { view = b.dataset.view; store.set("view", view); renderAll(); } });
 document.addEventListener("keydown", e => {
   if (e.target.closest("input,textarea")) return;
