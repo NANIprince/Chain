@@ -14,7 +14,7 @@ OIL.alerts = [
    "EIA 预计阿联酋产量 2027 年回升到 520 万桶/日（2025 年 434 万）。推断：OPEC+ 减产协调能力下降，2027 年供应过剩压力加大",
    "https://energynewsbeat.co/crude-oil-news/the-americas-are-the-new-oil-growth-engine-1-66-million-barrels-a-day-in-2026-as-opec-output-falls-5-4-million/"],
   ["供给", "其他", "中", "BRP,GYP,USP", "美洲", "美洲成为增产主力：巴西、圭亚那、美国、阿根廷 2026 年合计增产约 166 万桶/日", "2026-01-01", "2027-12-31",
-   "EIA 10 月版：美国 2027 年液体燃料产量预计 2525 万桶/日创纪录；圭亚那 Uaru 投产后 Stabroek 产能 110 万桶/日",
+   "EIA 10 月版：美国 2027 年原油产量预计 1430 万桶/日创纪录（液体燃料 2525 万桶/日）；圭亚那 Uaru 投产后 Stabroek 产能 110 万桶/日",
    "https://energynewsbeat.co/crude-oil-news/the-americas-are-the-new-oil-growth-engine-1-66-million-barrels-a-day-in-2026-as-opec-output-falls-5-4-million/"],
 
   // —— 需求端与政策 ——

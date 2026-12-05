@@ -30,7 +30,7 @@ KG_TO_UNIT = BBL_PER_T / 1000 / 365 / 1e4
 PRODUCER = {842: "USP", 682: "SAP", 643: "RUP", 124: "CAP", 368: "IQP", 156: "CNP", 784: "AEP", 364: "IRP", 76: "BRP", 414: "KWP", 398: "KZP", 578: "NOP", 328: "GYP", 634: "QAP"}
 OTHER_PRODUCERS = {484: "墨西哥", 566: "尼日利亚", 24: "安哥拉", 434: "利比亚", 12: "阿尔及利亚", 512: "阿曼", 32: "阿根廷", 170: "哥伦比亚", 826: "英国", 862: "委内瑞拉"}
 PARTNERS = list(PRODUCER) + list(OTHER_PRODUCERS) + [0]   # 0 = 全世界合计
-HOME = {"CNP": "CN", "USP": "US", "NOP": "EUR"}
+HOME = {"CNP": "CN", "USP": "US"}   # 挪威属于「欧洲」，但挪威对欧盟、英国的出口是真实的跨境原油贸易，要计入
 
 # 进口国（报告国）编码 → 图谱消费地节点（欧洲 = 欧盟 27 国 + 英国）
 EU27 = [40, 56, 100, 191, 196, 203, 208, 233, 246, 251, 276, 300, 348, 372, 381, 428, 440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752]
@@ -89,6 +89,9 @@ def is_total_row(r):
     return r.get("partner2Code") in (0, None) and r.get("customsCode") in ("C00", None) and r.get("motCode") in (0, None)
 
 
+VALUE = {}   # (报告国, 伙伴, 税号, 流向) → 美元，用于补缺失的重量
+
+
 def collect(rows):
     """(报告国, 伙伴, 税号, 流向) → 千克；同一键出现多次时取最大值，防止重复。"""
     out = {}
@@ -97,6 +100,7 @@ def collect(rows):
             continue
         k = (r.get("reporterCode"), r.get("partnerCode"), str(r.get("cmdCode")), r.get("flowCode"))
         out[k] = max(out.get(k, 0), weight_kg(r))   # 净重（千克）
+        VALUE[k] = max(VALUE.get(k, 0), float(r.get("primaryValue") or 0))
     return out
 
 
@@ -119,14 +123,26 @@ def build_year(year, key, raw_rows):
 
     flows, covered = {}, set()
     by_rep = {}
+    by_val = {}
     for (rep, par, cmd, fl), kg in imp.items():
         if fl != "M" or rep not in IMPORTER:
             continue
         by_rep.setdefault(rep, {}).setdefault(par, 0)
         by_rep[rep][par] += kg
+        by_val.setdefault(rep, {}).setdefault(par, 0)
+        by_val[rep][par] += VALUE.get((rep, par, cmd, fl), 0)
     for rep, parts in by_rep.items():
         dest = IMPORTER[rep]
         total = parts.get(0, 0)
+        # 有的年份合计行只有金额没有重量（如中国 2025 年）：按已列伙伴的平均单价把金额折成重量，
+        # 否则马来西亚等未单列伙伴（含转口）的进口会被漏掉
+        vals = by_val.get(rep, {})
+        if not total and vals.get(0):
+            kg_l = sum(kg for par, kg in parts.items() if par and vals.get(par))
+            val_l = sum(v for par, v in vals.items() if par and parts.get(par))
+            if kg_l and val_l:
+                total = vals[0] * kg_l / val_l
+                print(f"  {year} 报告国 {rep} 合计重量缺失，按金额折算：{total / 1e9:.1f} 百万吨")
         listed = 0
         for par, kg in parts.items():
             if par == 0:

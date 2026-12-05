@@ -203,11 +203,22 @@ function tradeShareFlows(k, y) {
     producers.filter(p => HOME[p] === f.to).forEach(take);
     producers.filter(p => !HOME[p] || HOME[p] === "ROW").forEach(take);
   });
+  const EXv = p => mf.filter(f => f.from === p && f.to === EX).reduce((t, f) => t + f.v, 0);
+  // tradeShareFromImports（原油的「其他产区」用）：汇总节点的出口国报告不全，改用各进口国报告的「从这些国家进口」的量，直接按量分配，剩余记入其他地区
+  (R.tradeShareFromImports || []).forEach(p => {
+    const a = agg[p] = {};
+    (T.imports || []).filter(r => r[0] === y && r[1] === p && byId[r[2]]).forEach(r => a[r[2]] = (a[r[2]] || 0) + (+r[3] || 0));
+    // tradeOverrideRelabel：人工指定去向的产区（如伊朗），在进口国报告里记在这个汇总节点下（如马来西亚转口），先扣掉，避免重复
+    Object.entries(R.tradeOverrideRelabel || {}).filter(([, to]) => to === p).forEach(([q]) => {
+      const E = EXv(q); Object.entries((R.tradeShareOverride || {})[q] || {}).forEach(([c, sh]) => { if (a[c] != null) a[c] = Math.max(0, a[c] - E * sh); });
+    });
+  });
   producers.forEach(p => {
-    const E = mf.filter(f => f.from === p && f.to === EX).reduce((t, f) => t + f.v, 0);
+    const E = EXv(p);
     if (!E) return;
     if ((R.tradeShareOverride || {})[p]) { Object.entries(R.tradeShareOverride[p]).forEach(([c, sh]) => add(p, c, E * sh)); return; }   // meta.js 里人工指定去向比例的产区
-    const d = agg[p] || {}, listed = Object.values(d).reduce((t, v) => t + v, 0), base = Math.max(listed, rep[p] || 0);
+    const d = agg[p] || {}, listed = Object.values(d).reduce((t, v) => t + v, 0);
+    const base = (R.tradeShareFromImports || []).includes(p) ? Math.max(listed, E) : Math.max(listed, rep[p] || 0);
     // tradeSharePartial（原油用）：贸易数据只覆盖出口的一部分（原油），平衡表出口还含成品油、NGL。
     // 贸易能看到的部分（不超过平衡表出口）按贸易比例分配，其余按模型里「出口 → 各消费地」的比例分配。
     const part = R.tradeSharePartial ? Math.min(E, base) : E;
@@ -306,7 +317,7 @@ function renderFlowBar() {
   if (!T) txt = `流向口径：模型估算（按产品和消费结构比例分配）。运行 <code>scripts/update_trade.py</code> 可获取 UN Comtrade 分国别进出口数据。`;
   else if (flowMode === "model") txt = `流向口径：模型估算。贸易数据来自 ${esc(T.source)}，${esc(T.fetched)} 更新，覆盖 ${esc((T.years || []).join("、"))} 年。`;
   else if (!y) txt = `${esc(periods[k])} 没有贸易数据（覆盖 ${esc((T.years || []).join("、"))} 年），本期使用模型估算。`;
-  else txt = `流向口径：${esc(T.source)} ${esc(y)} 年贸易数据（${esc(T.fetched)} 更新），产区 → 消费地直接连线，中间的「${esc(layers[1] || "")}」层不显示；消费地 → 终端仍为模型估算。` + ((tradeNotes[k] || []).length ? `<br>${tradeNotes[k].map(esc).join("；")}` : "");
+  else txt = `流向口径：${esc(T.source)} ${esc(y)} 年贸易数据（${esc(T.fetched)} 更新），产区 → ${esc(layers[2] || "消费地")}直接连线，中间的「${esc(layers[1] || "")}」层不显示` + (layers.length > 3 ? `；${esc(layers[2])} → ${esc(layers[3])}仍为模型估算。` : "。") + ((tradeNotes[k] || []).length ? `<br>${tradeNotes[k].map(esc).join("；")}` : "");
   $("#flowbar").innerHTML = `${seg}<span>${txt}</span>`;
 }
 $("#flowbar").addEventListener("click", e => { const b = e.target.closest("button[data-m]"); if (!b) return; flowMode = b.dataset.m; store.set("flowMode", flowMode); recompute(); renderAll(); });
