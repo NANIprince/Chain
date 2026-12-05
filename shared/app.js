@@ -1,6 +1,8 @@
-// 大豆供需图谱（与橡胶、铜图谱同一模板）—— 主程序。一般不需要改这里，改 data/ 下的数据文件即可。
+// 供需图谱共用主程序（所有品种共用）。一般不需要改这里，改各品种 data/ 下的数据文件即可。
+// 品种由页面 <html data-ns="…" data-key="…"> 指定：ns = 数据文件用的全局变量名，key = 本地保存设置用的前缀。
 {
-const R = window.SOY || {};
+const NS = document.documentElement.dataset.ns, KEY = document.documentElement.dataset.key || String(NS).toLowerCase();
+const R = window[NS] || {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = v => v == null || isNaN(v) ? "–" : (Math.round(v * 10) / 10).toLocaleString("zh-CN");
@@ -51,7 +53,7 @@ const capacity = (R.capacity || []).map((r, i) => {
   if (!byId[r[0]]) warnings.push(`capacity.js 第 ${i + 1} 行引用了不存在的节点「${r[0]}」`);
   return { id: r[0], name: r[1], co: r[2], add: r[3], unit: r[4] || "", start: r[5] || "", end: r[6] || "", prog: Math.max(0, Math.min(100, +r[7] || 0)), note: r[8] || "" };
 }).filter(c => byId[c.id]);
-const EXIT_TYPES = ["关厂", "停线", "改种", "弃耕", "拟建取消"];
+const EXIT_TYPES = R.exitTypes || ["关厂", "停线", "改种", "弃耕", "拟建取消"];   // meta.js 可改（如橡胶：砍伐改种、弃割）
 const exits = (R.exits || []).map((r, i) => {
   if (!byId[r[0]]) warnings.push(`exits.js 第 ${i + 1} 行引用了不存在的节点「${r[0]}」`);
   if (r[7] && !EXIT_TYPES.includes(r[7])) warnings.push(`exits.js 第 ${i + 1} 行的类型「${r[7]}」无法识别（可用：${EXIT_TYPES.join("、")}）`);
@@ -204,7 +206,7 @@ function tradeShareFlows(k, y) {
     producers.filter(p => !HOME[p] || HOME[p] === "ROW").forEach(take);
   });
   const EXv = p => mf.filter(f => f.from === p && f.to === EX).reduce((t, f) => t + f.v, 0);
-  // tradeShareFromImports（原油的「其他产区」用）：汇总节点的出口国报告不全，改用各进口国报告的「从这些国家进口」的量，直接按量分配，剩余记入其他地区
+  // tradeShareFromImports（如原油的「其他产区」）：汇总节点的出口国报告不全，改用各进口国报告的「从这些国家进口」的量，直接按量分配，剩余记入其他地区
   (R.tradeShareFromImports || []).forEach(p => {
     const a = agg[p] = {};
     (T.imports || []).filter(r => r[0] === y && r[1] === p && byId[r[2]]).forEach(r => a[r[2]] = (a[r[2]] || 0) + (+r[3] || 0));
@@ -219,7 +221,7 @@ function tradeShareFlows(k, y) {
     if ((R.tradeShareOverride || {})[p]) { Object.entries(R.tradeShareOverride[p]).forEach(([c, sh]) => add(p, c, E * sh)); return; }   // meta.js 里人工指定去向比例的产区
     const d = agg[p] || {}, listed = Object.values(d).reduce((t, v) => t + v, 0);
     const base = (R.tradeShareFromImports || []).includes(p) ? Math.max(listed, E) : Math.max(listed, rep[p] || 0);
-    // tradeSharePartial（原油用）：贸易数据只覆盖出口的一部分（原油），平衡表出口还含成品油、NGL。
+    // tradeSharePartial（如原油）：贸易数据只覆盖出口的一部分（原油），平衡表出口还含成品油、NGL。
     // 贸易能看到的部分（不超过平衡表出口）按贸易比例分配，其余按模型里「出口 → 各消费地」的比例分配。
     const part = R.tradeSharePartial ? Math.min(E, base) : E;
     if (base) { Object.entries(d).forEach(([c, v]) => add(p, c, part * v / base)); add(p, "ROW", part * (base - listed) / base); }
@@ -261,7 +263,7 @@ function compute(pi) {
   // 贸易口径下，「其他产区」同时承接转口和重复统计：流出超过产量时视为平衡，并在说明中注明
   if (usingTrade(pi) && S.OTP && S.OTP.prod != null && S.OTP.outflow > S.OTP.prod + 0.3) {
     S.OTP.supOv = S.OTP.outflow;
-    S.OTP.notes.push(`贸易口径：流出 ${fmt(S.OTP.outflow)} 超过推算产量 ${fmt(S.OTP.prod)}，差额主要是转口和重复统计`);
+    S.OTP.notes.push(`贸易口径：流出 ${fmt(S.OTP.outflow)} 超过推算产量 ${fmt(S.OTP.prod)}，差额主要是${R.otpTradeNote || "转口和重复统计"}`);
   }
   const days = periodDays(periods[pi]);
   Object.values(S).forEach(s => {
@@ -303,7 +305,7 @@ const gapColor = r => {
 };
 
 // ---------- 状态 ----------
-const store = { get(k, d) { try { return localStorage.getItem("soy." + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("soy." + k, v); } catch {} } };
+const store = { get(k, d) { try { return localStorage.getItem(KEY + "." + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(KEY + "." + k, v); } catch {} } };
 let pi = periods.indexOf(store.get("period", R.defaultPeriod));
 if (pi < 0) pi = Math.max(0, periods.indexOf(R.defaultPeriod));
 let view = store.get("view", "graph");
@@ -317,13 +319,13 @@ function renderFlowBar() {
   if (!T) txt = `流向口径：模型估算（按产品和消费结构比例分配）。运行 <code>scripts/update_trade.py</code> 可获取 UN Comtrade 分国别进出口数据。`;
   else if (flowMode === "model") txt = `流向口径：模型估算。贸易数据来自 ${esc(T.source)}，${esc(T.fetched)} 更新，覆盖 ${esc((T.years || []).join("、"))} 年。`;
   else if (!y) txt = `${esc(periods[k])} 没有贸易数据（覆盖 ${esc((T.years || []).join("、"))} 年），本期使用模型估算。`;
-  else txt = `流向口径：${esc(T.source)} ${esc(y)} 年贸易数据（${esc(T.fetched)} 更新），产区 → 消费地直接连线，中间的「${esc(layers[1] || "")}」层不显示；消费地 → 终端仍为模型估算。` + ((tradeNotes[k] || []).length ? `<br>${tradeNotes[k].map(esc).join("；")}` : "");
+  else txt = `流向口径：${esc(T.source)} ${esc(y)} 年贸易数据（${esc(T.fetched)} 更新），产区 → ${esc(layers[2] || "消费地")}直接连线，中间的「${esc(layers[1] || "")}」层不显示` + (layers.length > 3 ? `；${esc(layers[2])} → ${esc(layers[3])}仍为模型估算。` : "。") + ((tradeNotes[k] || []).length ? `<br>${tradeNotes[k].map(esc).join("；")}` : "");
   $("#flowbar").innerHTML = `${seg}<span>${txt}</span>`;
 }
 $("#flowbar").addEventListener("click", e => { const b = e.target.closest("button[data-m]"); if (!b) return; flowMode = b.dataset.m; store.set("flowMode", flowMode); recompute(); renderAll(); });
 let layerFilter = "全部", onlyGap = false, sortKey = null, sortAsc = false;
 
-$("#title").textContent = R.title || "大豆供需图谱";
+$("#title").textContent = R.title || "供需图谱";
 document.title = R.title || document.title;
 $("#note").textContent = (R.note || "") + ` 单位：${unit}。`;
 $("#periods").innerHTML = periods.map((p, i) => `<button data-i="${i}">${esc(p)}</button>`).join("");
@@ -351,7 +353,7 @@ function renderKpis() {
     tile("已记录库存合计", `${fmt(invOf(S))}<small>${esc(unit)}</small>`, chg(invOf(S), invOf(P))) +
     tile("缺口最大节点", worst ? esc(worst.name) : "无", worst ? `<span class="neg">${sgn(worst.gap)} ${esc(unit)}（${pct(worst.ratio)}）</span>` : "&nbsp;") +
     tile("过剩最大节点", best ? esc(best.name) : "无", best ? `<span class="pos">${sgn(best.gap)} ${esc(unit)}（${pct(best.ratio)}）</span>` : "&nbsp;") +
-    (window.SoyPrice ? SoyPrice.kpiTiles() : "");
+    (window.ChainPrice ? ChainPrice.kpiTiles() : "");
 }
 
 // ---------- 预警 ----------
@@ -511,7 +513,7 @@ let trend = null;
 function renderDetail() {
   const box = $("#detail");
   if (trend) { trend.dispose(); trend = null; }
-  if (view === "price") { SoyPrice.detail(box); return; }
+  if (view === "price") { ChainPrice.detail(box); return; }
   const s = sel && all[pi][sel];
   if (!s) { box.innerHTML = `<p class="empty">点击图谱中的节点或表格中的一行，查看该节点的供需明细、流入流出和历史走势。</p>`; return; }
   const list = (items, total) => items.length ? `<ul class="fl">${items.sort((a, b) => b.v - a.v).map(x => {
@@ -530,7 +532,7 @@ function renderDetail() {
       <div><span>库存可用天数</span><b>${s.days == null ? "–" : Math.round(s.days) + " 天"}</b></div>
       ${s.util != null ? `<div><span>产能利用率（开工率）</span><b>${fmt(s.util)}%</b></div><div><span>较上期</span><b>${pi > 0 && all[pi - 1][s.id].util != null ? (s.util - all[pi - 1][s.id].util >= 0 ? "+" : "−") + fmt(Math.abs(s.util - all[pi - 1][s.id].util)) + " 个百分点" : "–"}</b></div>` : ""}
     </div>
-    ${calBlock(s.id)}${nodeAlertBlock(s.id)}${window.SoyPrice ? SoyPrice.nodeBlock(s.id) : ""}${weeklyBlock(s.id)}${netBlock(s.id)}${capBlock(s.id)}${exitBlock(s.id)}
+    ${calBlock(s.id)}${nodeAlertBlock(s.id)}${window.ChainPrice ? ChainPrice.nodeBlock(s.id) : ""}${weeklyBlock(s.id)}${netBlock(s.id)}${capBlock(s.id)}${exitBlock(s.id)}
     <h3>各期供应与需求</h3><div id="trend"></div>
     ${companyBlock(s.id)}
     <h3>流入（来自）</h3>${list(s.ins, s.inflow)}
@@ -674,19 +676,19 @@ function renderAll() {
   $("#kpis").hidden = view === "price";
   renderKpis();
   if (!$("#alerts").firstChild) renderAlerts();
-  if (view === "graph") { renderGraph(); chart.resize(); } else if (view === "table") renderTable(); else if (view === "price") SoyPrice.render(); else renderWeekly();
+  if (view === "graph") { renderGraph(); chart.resize(); } else if (view === "table") renderTable(); else if (view === "price") ChainPrice.render(); else renderWeekly();
   renderDetail();
 }
 $("#periods").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pi = +b.dataset.i; store.set("period", periods[pi]); renderAll(); } });
-$("#kpis").addEventListener("click", e => { if (e.target.closest(".kpi.go")) window.dispatchEvent(new CustomEvent("soy:view", { detail: "price" })); });
+$("#kpis").addEventListener("click", e => { if (e.target.closest(".kpi.go")) window.dispatchEvent(new CustomEvent("chain:view", { detail: "price" })); });
 $("#views").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { view = b.dataset.view; store.set("view", view); renderAll(); } });
 document.addEventListener("keydown", e => {
   if (e.target.closest("input,textarea")) return;
   if (e.key === "ArrowLeft" && pi > 0) { pi--; renderAll(); }
   if (e.key === "ArrowRight" && pi < periods.length - 1) { pi++; renderAll(); }
 });
-window.addEventListener("soy:view", e => { view = e.detail; store.set("view", view); renderAll(); scrollTo({ top: 0, behavior: "smooth" }); });
-const onResize = () => { window.SoyPrice && SoyPrice.resize(); chart.resize(); trend && trend.resize(); wCharts.forEach(c => c.resize()); };
+window.addEventListener("chain:view", e => { view = e.detail; store.set("view", view); renderAll(); scrollTo({ top: 0, behavior: "smooth" }); });
+const onResize = () => { window.ChainPrice && ChainPrice.resize(); chart.resize(); trend && trend.resize(); wCharts.forEach(c => c.resize()); };
 window.addEventListener("resize", onResize);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
 new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

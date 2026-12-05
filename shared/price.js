@@ -1,86 +1,85 @@
-// 行情与新闻 —— 价格走势（统一换算成 美元/吨）+ 新闻标记。数据在 data/prices.js 和 data/news.js。
-window.RubberPrice = (() => {
-const R = window.RUBBER || {};
+// 行情与新闻 —— 价格走势（统一换算成 美元/吨）+ 新闻标记 + 价差。数据在 data/prices.js 和 data/news.js。
+// 和橡胶版同一套逻辑，但不写死品种：主线、价差、文字说明都由 data/prices.js 里的 priceSeries / priceSpread / priceText 决定。
+window.ChainPrice = (() => {
+const R = window[document.documentElement.dataset.ns] || {}, KEY = document.documentElement.dataset.key || "";
+// 价格单位：meta.js 的 priceUnit（默认 美元/吨；原油为 美元/桶）
+const PU = R.priceUnit || "美元/吨", PUC = PU.replace("美元", "元");
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num = v => v == null || !isFinite(v) ? "–" : Math.round(v).toLocaleString("zh-CN");
-const VAT = 1.13;
-const store = { get(k, d) { try { return localStorage.getItem("rubber." + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("rubber." + k, v); } catch {} } };
+const store = { get(k, d) { try { return localStorage.getItem(KEY + "." + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(KEY + "." + k, v); } catch {} } };
+const CONV_TXT = ChainUnits.text(PU, PUC);   // 换算方式见 shared/units.js
 
 const series = (R.priceSeries || []).map(r => ({ id: r[0], name: r[1], unit: r[2], conv: r[3], role: r[4] === true ? "主线" : r[4] || "隐藏", main: r[4] === true || r[4] === "主线", src: r[5] || "" }));
+const mainS = series.find(s => s.main) || series[0] || { id: "", name: "" };
+const T = Object.assign({ mainLabel: mainS.name, taxToggle: false, freqNote: "" }, R.priceText || {});
+// 价差：一条 { id, name, axis, legs: [[序列id, 系数], ...], note } 或多条组成的数组，美元/吨，画在下方同一张小图里
+const SPS = (Array.isArray(R.priceSpread) ? R.priceSpread : R.priceSpread ? [R.priceSpread] : []).filter(x => x && Array.isArray(x.legs));
+const SP = SPS[0] || null;
+const m = SPS.length;
 const raw = (R.prices || []).filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0])).sort((a, b) => a[0] < b[0] ? -1 : 1);
-// 人工整理（news.js）+ 自动汇总（news_auto.js）。newsHide 里的标题不显示。
 const hide = new Set(R.newsHide || []);
 const news = [...(R.news || []).map(r => [...r.slice(0, 6), "", false]), ...(R.newsAuto || []).map(r => [...r.slice(0, 7), true])]
   .filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && !hide.has(r[2]))
   .map((r, i) => ({ i, date: r[0], cat: r[1] || "", title: r[2] || "", sum: r[3] || "", link: r[4] || "", nodes: String(r[5] || "").split(/[,，\s]+/).filter(Boolean), src: r[6] || "", auto: r[7] }))
   .sort((a, b) => a.date < b.date ? -1 : 1);
-const n = series.length, fxList = R.priceFx || ["CNY", "JPY"];
+const n = series.length, fxList = R.priceFx || ["CNY"];
 const iCNY = 1 + n + fxList.indexOf("CNY"), iJPY = fxList.includes("JPY") ? 1 + n + fxList.indexOf("JPY") : -1;
 
 let catF = "全部";
 const shown = () => news.filter(e => catF === "全部" || e.cat === catF);
-let freq = store.get("priceFreq", "W"), withTax = store.get("priceTax", "0") === "1", selNews = null, chart = null, C = {};
+let freq = store.get("priceFreq", "W"), withTax = T.taxToggle && store.get("priceTax", "0") === "1", selNews = null, chart = null, C = {};
 
-// 一行日度数据 → 各序列 美元/吨
 function toUsd(r) {
-  return series.map((s, k) => {
-    const v = r[1 + k], cny = r[iCNY], jpy = r[iJPY];
-    if (v == null) return null;
-    switch (s.conv) {
-      case "cny_vat": return cny ? v / (withTax ? 1 : VAT) / cny : null;
-      case "cny": return cny ? v / cny : null;
-      case "jpy_kg": return jpy ? v * 1000 / jpy : null;
-      default: return v;
-    }
-  });
+  const fx = { CNY: r[iCNY], JPY: iJPY >= 0 ? r[iJPY] : null };
+  return series.map((s, k) => ChainUnits.toUsd(r[1 + k], s.conv, fx, withTax));
 }
-// 周度 / 月度：按 ISO 周或自然月取均值，日期记在该期最后一个交易日
+const idx = id => series.findIndex(s => s.id === id);
+const spreadOne = (sp, v) => { let t = 0; for (const [id, w] of sp.legs) { const x = v[idx(id)]; if (x == null) return null; t += w * x; } return t; };
+const spreadsOf = v => SPS.map(sp => spreadOne(sp, v));
+
 const isoWeek = d => { const t = new Date(d + "T00:00:00Z"); const day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day + 3); const y = t.getUTCFullYear(); const w = 1 + Math.round((t - Date.UTC(y, 0, 4)) / 864e5 / 7 - ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7 - 3) / 7); return y + "-W" + String(w).padStart(2, "0"); };
 function bucketed() {
-  const daily = raw.map(r => ({ date: r[0], v: toUsd(r) }));
+  const daily = raw.map(r => ({ date: r[0], v: toUsd(r) })).map(p => ({ ...p, sp: spreadsOf(p.v) }));
   if (freq === "D") return daily;
   const key = freq === "W" ? (d => isoWeek(d)) : (d => d.slice(0, 7));
   const out = []; let cur = null;
   daily.forEach(p => {
     const k = key(p.date);
-    if (!cur || cur.k !== k) { cur = { k, date: p.date, sum: Array(n).fill(0), cnt: Array(n).fill(0) }; out.push(cur); }
-    cur.date = p.date; p.v.forEach((v, j) => { if (v != null) { cur.sum[j] += v; cur.cnt[j]++; } });
+    if (!cur || cur.k !== k) { cur = { k, date: p.date, sum: Array(n + m).fill(0), cnt: Array(n + m).fill(0) }; out.push(cur); }
+    cur.date = p.date; [...p.v, ...p.sp].forEach((v, j) => { if (v != null) { cur.sum[j] += v; cur.cnt[j]++; } });
   });
-  return out.map(b => ({ date: b.date, label: b.k, v: b.sum.map((s, j) => b.cnt[j] ? s / b.cnt[j] : null) }));
+  return out.map(b => { const a = b.sum.map((s, j) => b.cnt[j] ? s / b.cnt[j] : null); return { date: b.date, label: b.k, v: a.slice(0, n), sp: a.slice(n) }; });
 }
 
 let probe = null;
 const css = k => { if (!probe) { probe = document.createElement("i"); probe.hidden = true; document.body.appendChild(probe); } probe.style.color = `var(${k})`; return getComputedStyle(probe).color; };
-const pal = () => ["--p1", "--p2", "--p3", "--p4"].map(css);
-const idx = id => series.findIndex(s => s.id === id);
+const pal = () => ["--p1", "--p2", "--p3", "--p4", "--p5", "--p6"].map(css);
+const sgnPct = d => d == null ? "–" : (d > 0 ? "+" : d < 0 ? "−" : "") + (Math.abs(d) * 100).toFixed(1) + "%";
 
 function kpis(pts) {
   const last = pts[pts.length - 1], prev = pts[pts.length - 2];
   if (!last) return "";
-  const P = pal();
-  const chg = (v, p) => { const d = v != null && p ? v / p - 1 : null; return `较上${freq === "D" ? "日" : freq === "W" ? "周" : "月"} <b>${d == null ? "–" : (d > 0 ? "+" : d < 0 ? "−" : "") + (Math.abs(d) * 100).toFixed(1) + "%"}</b>`; };
-  const iRU = idx("RU"), iBR = idx("BR");
-  const sp = pt => pt && pt.v[iRU] != null && pt.v[iBR] != null ? pt.v[iRU] - pt.v[iBR] : null;
-  const cards = series.map((s, j) => ({ s, j })).filter(x => x.s.role !== "隐藏");
+  const P = pal(), per = freq === "D" ? "日" : freq === "W" ? "周" : "月";
+  const cards = series.map((s, j) => ({ s, j })).filter(x => x.s.main || x.s.role === "卡片");
   return `<div class="pk">${cards.map(({ s, j }) => {
     const v = last.v[j], p = prev && prev.v[j], d = v != null && p ? v / p - 1 : null;
-    return `<div class="pki${s.main ? " pmain" : ""}">${s.main ? `<span class="sw" style="background:${P[0]};height:4px"></span>` : ""}<div class="k">${esc(s.name)}${s.conv === "cny_vat" && withTax ? "（含税）" : ""}</div><div class="v">${num(v)}<small>美元/吨</small></div><div class="d">${chg(v, p)}</div></div>`;
-  }).join("")}${iRU >= 0 && iBR >= 0 ? (() => { const v = sp(last), pv = sp(prev), cny = raw[raw.length - 1][iCNY];
-    return `<div class="pki"><div class="k">RU − BR 价差（天然胶 − 合成胶）</div><div class="v">${num(v)}<small>美元/吨 ≈ ${num(v * cny)} 元/吨${withTax ? "" : "（去税）"}</small></div><div class="d">较上期 <b>${v == null || pv == null ? "–" : (v - pv > 0 ? "+" : v - pv < 0 ? "−" : "") + num(Math.abs(v - pv))}</b> 美元/吨</div></div>`; })() : ""}</div>`;
+    return `<div class="pki${s.main ? " pmain" : ""}">${s.main ? `<span class="sw" style="background:${P[0]};height:4px"></span>` : ""}<div class="k">${esc(s.name)}${ChainUnits.isVat(s.conv) && withTax ? "（含税）" : ""}</div><div class="v">${num(v)}<small>${PU}</small></div><div class="d">较上${per} <b>${sgnPct(d)}</b></div></div>`;
+  }).join("")}${SPS.map((S, q) => { const v = last.sp[q], pv = prev && prev.sp[q], cny = raw[raw.length - 1][iCNY];
+    return `<div class="pki"><div class="k">${esc(S.name)}</div><div class="v">${num(v)}<small>${PU}${cny ? " ≈ " + num(v * cny) + " " + PUC : ""}</small></div><div class="d">较上${per} <b>${v == null || pv == null ? "–" : (v - pv > 0 ? "+" : v - pv < 0 ? "−" : "") + num(Math.abs(v - pv))}</b> ${PU}</div></div>`; }).join("")}</div>`;
 }
 
 function render() {
   C = { ink: css("--ink"), ink2: css("--ink2"), line: css("--line"), panel: css("--panel"), bg: css("--bg"), sel: css("--ink") };
   const box = $("#price");
   if (chart) { chart.dispose(); chart = null; }
-  if (!raw.length) { box.innerHTML = `<p class="empty">还没有价格数据，可在 data/prices.js 添加。</p>`; return; }
+  if (!raw.length) { box.innerHTML = `<p class="empty">还没有价格数据：运行 <code>scripts/update_prices.py</code>（或等每日自动更新）后刷新。</p>`; return; }
   const pts = bucketed();
   const seg = (name, opts, cur) => `<span class="seg2" data-k="${name}">${opts.map(([v, t]) => `<button data-v="${v}" class="${v === cur ? "on" : ""}">${t}</button>`).join("")}</span>`;
-  box.innerHTML = (R.pricesIsSample ? `<div class="warn" style="margin:0 0 10px">⚠ 当前价格是<b>示意数据</b>（随机生成，只用来看图表效果），接入真实数据前不要据此判断行情。新闻是第一版草稿。</div>` : "")
-    + `<div class="flowbar">${seg("freq", [["D", "日"], ["W", "周"], ["M", "月"]], freq)}${seg("tax", [["0", "RU 去税"], ["1", "RU 含税"]], withTax ? "1" : "0")}<span>统一换算为 美元/吨 · 周度、月度为当期均值 · 粗线 = 成交量最大的上期所 RU · 其他市场默认隐藏，点图例可打开 · ▼ = 新闻事件，点击查看</span></div>`
-    + kpis(pts) + `<div id="pchart" class="pchart"></div>`
-    + `<p class="cnote">换算：${series.map(s => esc(s.id) + (s.conv === "cny_vat" ? " 元/吨 ÷ 1.13（去 13% 增值税）÷ 美元兑人民币" : s.conv === "cny" ? " 元/吨（保税不含税）÷ 美元兑人民币" : s.conv === "jpy_kg" ? " 日元/公斤 × 1000 ÷ 美元兑日元" : " 美元/吨")).join("；")}。BR（顺丁橡胶）是轮胎配方里替代天然胶最多的合成胶，成本跟着丁二烯和原油走；RU − BR 价差走阔时轮胎厂会多用合成胶，压制天然胶需求，收窄时相反。来源：${series.map(s => esc(s.name) + " — " + esc(s.src)).join("；")}；汇率为欧洲央行参考汇率。</p>`;
+  box.innerHTML = (R.pricesIsSample ? `<div class="warn" style="margin:0 0 10px">⚠ 当前价格是<b>示意数据</b>，接入真实数据前不要据此判断行情。</div>` : "")
+    + `<div class="flowbar">${seg("freq", [["D", "日"], ["W", "周"], ["M", "月"]], freq)}${T.taxToggle ? seg("tax", [["0", "国内价去税"], ["1", "国内价含税"]], withTax ? "1" : "0") : ""}<span>统一换算为 ${PU} · 周度、月度为当期均值 · 粗线 = ${esc(T.mainLabel)} · 其他市场默认隐藏，点图例可打开 · ▼ = 新闻事件，点击查看</span></div>`
+    + kpis(pts) + `<div id="pchart" class="pchart${SP ? "" : " nospread"}"></div>`
+    + `<p class="cnote">换算：${series.map(s => esc(s.id) + " " + (CONV_TXT[s.conv] || "")).join("；")}。${SPS.map(S => esc(S.note || "")).join("")}来源：${series.map(s => esc(s.name) + " — " + esc(s.src)).join("；")}；汇率为欧洲央行参考汇率。</p>`;
 
   const P = pal();
   const lines = series.map((s, j) => ({ s, j })).filter(x => x.s.role !== "价差").map(({ s, j }) => ({
@@ -89,15 +88,15 @@ function render() {
     lineStyle: { width: s.main ? 3.5 : 1.5, color: P[j % P.length] }, itemStyle: { color: P[j % P.length] },
     emphasis: { focus: "series" }, endLabel: { show: true, formatter: s.id, color: C.ink2, fontSize: 11 }
   }));
-  const iRU = idx("RU"), iBR = idx("BR");
-  const spread = (a, b, name, dashed) => ({
-    name, type: "line", xAxisIndex: 2, yAxisIndex: 2, showSymbol: false, connectNulls: true,
-    data: pts.map(p => [p.date, p.v[a] != null && p.v[b] != null ? Math.round(p.v[a] - p.v[b]) : null]),
-    lineStyle: { width: 1.5, color: dashed ? C.ink2 : C.ink, type: dashed ? "dashed" : "solid" }, itemStyle: { color: dashed ? C.ink2 : C.ink },
-    endLabel: { show: true, formatter: name.split("：")[0], color: C.ink2, fontSize: 11 }
-  });
-  const spreads = [];
-  if (iRU >= 0 && iBR >= 0) spreads.push(spread(iRU, iBR, "RU−BR：天然胶与丁二烯橡胶价差", false));
+  const SC = [C.ink, P[1], P[2], P[3]];
+  const spreads = SPS.map((S, q) => ({
+    name: S.name, type: "line", xAxisIndex: 2, yAxisIndex: 2, showSymbol: false, connectNulls: true,
+    data: pts.map(p => [p.date, p.sp[q] == null ? null : Math.round(p.sp[q])]),
+    lineStyle: { width: 1.5, color: SC[q % SC.length] }, itemStyle: { color: SC[q % SC.length] },
+    areaStyle: m === 1 ? { opacity: 0.06, color: C.ink } : undefined,
+    markLine: q === 0 && SPS.some(x => x.zeroLine) ? { silent: true, symbol: "none", lineStyle: { color: C.ink2, type: "dashed" }, label: { show: false }, data: [{ yAxis: 0 }] } : undefined,
+    endLabel: { show: true, formatter: S.id || "价差", color: C.ink2, fontSize: 11 }
+  }));
   const first = pts[0].date, last = pts[pts.length - 1].date;
   const newsPts = shown().filter(e => e.date >= first && e.date <= last).map(e => ({
     value: [e.date, 0], id: e.i, symbol: "triangle", symbolRotate: 180,
@@ -105,10 +104,14 @@ function render() {
   }));
   const axis = (gi, show) => ({ type: "time", gridIndex: gi, min: first, max: last, axisLabel: { show, color: C.ink2, fontSize: 11 }, axisTick: { show: false }, axisLine: { lineStyle: { color: C.line } }, splitLine: { show: false } });
   const yax = (gi, name) => ({ type: "value", gridIndex: gi, scale: true, name, nameTextStyle: { color: C.ink2, fontSize: 11, align: "left" }, splitLine: { lineStyle: { color: C.line } }, axisLabel: { color: C.ink2, fontSize: 11 } });
+  const grids = SP
+    ? [{ left: 56, right: 70, top: 34, height: "52%" }, { left: 56, right: 70, top: "61%", height: 22 }, { left: 56, right: 70, top: "70%", bottom: 56 }]
+    : [{ left: 56, right: 70, top: 34, bottom: 104 }, { left: 56, right: 70, bottom: 58, height: 22 }];
   chart = echarts.init($("#pchart"));
   chart.setOption({
     animation: false,
-    legend: { top: 0, left: 0, data: lines.map(l => l.name), selected: Object.fromEntries(series.filter(s => s.role !== "价差").map(s => [s.name, s.role !== "隐藏"])), itemWidth: 18, itemHeight: 3, textStyle: { color: C.ink2, fontSize: 12 } },
+    legend: [{ top: 0, left: 0, data: lines.map(l => l.name), selected: Object.fromEntries(series.filter(s => s.role !== "价差").map(s => [s.name, s.main || s.role === "显示"])), itemWidth: 18, itemHeight: 3, textStyle: { color: C.ink2, fontSize: 12 } },
+      ...(m > 1 ? [{ top: "66%", left: 56, data: SPS.map(S => S.name), formatter: nm => nm + "（" + PU + "）", itemWidth: 18, itemHeight: 3, textStyle: { color: C.ink2, fontSize: 11 } }] : [])],
     axisPointer: { link: [{ xAxisIndex: "all" }] },
     tooltip: { trigger: "axis", confine: true, backgroundColor: C.panel, borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 },
       formatter: ps => {
@@ -116,21 +119,20 @@ function render() {
         if (!ls.length) return "";
         const d = ls[0].value[0];
         const ev = news.filter(e => sameBucket(e.date, d, pts));
-        return `<b>${esc(freq === "D" ? d : (pts.find(p => p.date === d) || {}).label || d)}</b>` + ls.map(p => `<br>${p.marker}${esc(p.seriesName)}：<b>${num(p.value[1])}</b> 美元/吨`).join("")
+        return `<b>${esc(freq === "D" ? d : (pts.find(p => p.date === d) || {}).label || d)}</b>` + ls.map(p => `<br>${p.marker}${esc(p.seriesName)}：<b>${num(p.value[1])}</b> ${PU}`).join("")
           + ev.map(e => `<br>▼ ${esc(e.date)} ${esc(e.title)}`).join("");
       } },
-    grid: [{ left: 56, right: 70, top: 34, height: "52%" }, { left: 56, right: 70, top: "61%", height: 22 }, { left: 56, right: 70, top: "70%", bottom: 56 }],
-    xAxis: [axis(0, false), axis(1, false), axis(2, true)],
-    yAxis: [yax(0, ""), { type: "value", gridIndex: 1, min: -1, max: 1, show: false }, yax(2, "RU − BR 价差 美元/吨（天然胶减合成胶，价差越大，轮胎厂越倾向多用合成胶）")],
-    dataZoom: [{ type: "inside", xAxisIndex: [0, 1, 2], startValue: zoomStart(first, last) }, { type: "slider", xAxisIndex: [0, 1, 2], startValue: zoomStart(first, last), height: 18, bottom: 10, borderColor: C.line, textStyle: { color: C.ink2, fontSize: 11 } }],
+    grid: grids,
+    xAxis: SP ? [axis(0, false), axis(1, false), axis(2, true)] : [axis(0, true), axis(1, false)],
+    yAxis: [yax(0, ""), { type: "value", gridIndex: 1, min: -1, max: 1, show: false }, ...(SP ? [yax(2, m === 1 ? (SP.axis || R.priceSpreadAxis || SP.name) : "")] : [])],
+    dataZoom: [{ type: "inside", xAxisIndex: SP ? [0, 1, 2] : [0, 1], startValue: zoomStart(first, last) }, { type: "slider", xAxisIndex: SP ? [0, 1, 2] : [0, 1], startValue: zoomStart(first, last), height: 18, bottom: 10, borderColor: C.line, textStyle: { color: C.ink2, fontSize: 11 } }],
     series: [...lines,
       { name: "新闻", type: "scatter", xAxisIndex: 1, yAxisIndex: 1, data: newsPts, cursor: "pointer", tooltip: { trigger: "item", formatter: p => { const e = news.find(x => x.i === p.data.id); return `${esc(e.date)} · ${esc(e.cat)}<br><b>${esc(e.title)}</b><br><span style="color:${C.ink2}">点击查看</span>`; } } },
       ...spreads],
-    graphic: [{ type: "text", left: 8, top: "61%", style: { text: "新闻 ▼", fill: C.ink2, fontSize: 11 } }]
+    graphic: [{ type: "text", left: 8, ...(SP ? { top: "61%" } : { bottom: 62 }), style: { text: "新闻 ▼", fill: C.ink2, fontSize: 11 } }]
   });
   chart.on("click", p => { if (p.seriesName === "新闻") pick(p.data.id); });
 }
-// 默认显示最近两年（月度显示全部），拖动下方滑块看更早
 function zoomStart(first, last) {
   if (freq === "M") return first;
   const d = new Date(last + "T00:00:00Z"); d.setUTCFullYear(d.getUTCFullYear() - 2);
@@ -155,7 +157,6 @@ function detail(box) {
   box.innerHTML = (cur ? card(cur) : `<p class="empty">点击图上的 ▼ 或下面的列表查看新闻。</p>`)
     + `<h3>新闻事件（${shown().length}）</h3><div class="seg2 ncat">${["全部", "政策", "宏观", "供应", "需求", "市场"].map(c => `<button data-cat="${c}" class="${c === catF ? "on" : ""}">${c}</button>`).join("")}</div><ul class="news-list">${shown().slice().reverse().map(e => `<li><button data-i="${e.i}" class="${e.i === selNews ? "on" : ""}"><span class="d">${esc(e.date)}</span><span>${esc(e.title)}<em class="nc">${esc(e.cat)}${e.auto ? " · 自动" : ""}</em></span></button></li>`).join("")}</ul>`;
 }
-// 节点详情里的「相关新闻」
 function nodeBlock(id) {
   const es = news.filter(e => e.nodes.includes(id)); if (!es.length) return "";
   return `<h3>相关新闻</h3><ul class="news-list">${es.slice().reverse().map(e => `<li><button data-goto="${e.i}"><span class="d">${esc(e.date)}</span><span>${esc(e.title)}</span></button></li>`).join("")}</ul>`;
@@ -169,18 +170,18 @@ document.addEventListener("click", e => {
   const b = e.target.closest("#detail .news-list button[data-i]");
   if (b) { pick(+b.dataset.i); return; }
   const g = e.target.closest("#detail .news-list button[data-goto]");
-  if (g) { selNews = +g.dataset.goto; window.dispatchEvent(new CustomEvent("rubber:view", { detail: "price" })); }
+  if (g) { selNews = +g.dataset.goto; window.dispatchEvent(new CustomEvent("chain:view", { detail: "price" })); }
 });
 
-// 图谱顶部关键数字里的两格：RU 最新价、RU−BR 价差（点击进入行情页）
+// 图谱顶部关键数字里的格子：主线最新价、价差（点击进入行情页）
 function kpiTiles() {
   if (!raw.length) return "";
   const last = raw[raw.length - 1], prev = raw[Math.max(0, raw.length - 6)];
-  const a = toUsd(last), b = toUsd(prev), iRU = idx("RU"), iBR = idx("BR");
-  const ch = (x, y) => x != null && y ? (x / y - 1 > 0 ? "+" : x / y - 1 < 0 ? "−" : "") + (Math.abs(x / y - 1) * 100).toFixed(1) + "%" : "–";
+  const a = toUsd(last), b = toUsd(prev), im = idx(mainS.id);
+  const ch = (x, y) => x != null && y ? sgnPct(x / y - 1) : "–";
   const tag = R.pricesIsSample ? "（示意）" : "";
-  let h = `<div class="kpi go" title="查看行情与新闻"><div class="k">RU 主力${withTax ? "（含税）" : "（去税）"}${tag}</div><div class="v">${num(a[iRU])}<small>美元/吨</small></div><div class="d">${esc(last[0])} · 近一周 ${ch(a[iRU], b[iRU])}</div></div>`;
-  if (iBR >= 0 && a[iBR] != null) h += `<div class="kpi go" title="查看行情与新闻"><div class="k">RU − BR 价差${tag}</div><div class="v">${num(a[iRU] - a[iBR])}<small>美元/吨</small></div><div class="d">天然胶减丁二烯橡胶</div></div>`;
+  let h = `<div class="kpi go" title="查看行情与新闻"><div class="k">${esc(T.kpiLabel || mainS.name)}${tag}</div><div class="v">${num(a[im])}<small>${PU}</small></div><div class="d">${esc(last[0])} · 近一周 ${ch(a[im], b[im])}</div></div>`;
+  spreadsOf(a).forEach((sp, q) => { const S = SPS[q]; if (sp != null) h += `<div class="kpi go" title="查看行情与新闻"><div class="k">${esc(S.kpiLabel || S.name)}${tag}</div><div class="v">${num(sp)}<small>${PU}</small></div><div class="d">${esc(S.kpiNote || "")}</div></div>`; });
   return h;
 }
 return { render, detail, nodeBlock, kpiTiles, resize: () => chart && chart.resize(), has: () => raw.length > 0 };

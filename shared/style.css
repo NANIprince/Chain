@@ -1,8 +1,8 @@
 /*
-VOICE: 研究台账，冷静、数字优先
+VOICE: 研究台账，冷静、数字优先（所有品种共用）
 IDEA: 像一张印刷的物料平衡表 + 流向图
 PICTURE: 大幅 Sankey，节点按缺口着色（红=短缺，蓝=过剩）
-COLOUR and TYPE: 轮胎黑顶栏、乳白底；数据只用红/灰/蓝发散色
+COLOUR and TYPE: 顶栏颜色区分品种（各品种 index.html 设置）、乳白底；数据只用红/灰/蓝发散色
 LAYOUT: 顶栏控件 → 关键数字 → 图谱/表格 + 右侧节点详情
 */
 :root{
@@ -12,7 +12,7 @@ LAYOUT: 顶栏控件 → 关键数字 → 图谱/表格 + 右侧节点详情
   --ink:light-dark(#1d2220,#e9ebe8);
   --ink2:light-dark(#5f6762,#9fa7a2);
   --line:light-dark(#e3e2dc,#2e3330);
-  --top:#1f2421;
+  --top:#1b2733;   /* 顶栏颜色：各品种在自己的 index.html 里用 style="--top:…" 覆盖 */
   --topink:#f3f1ea;
   --short:light-dark(#d23f31,#ef6a5a);
   --surplus:light-dark(#257de0,#4a9bf0);
@@ -22,7 +22,7 @@ LAYOUT: 顶栏控件 → 关键数字 → 图谱/表格 + 右侧节点详情
   --sev1:light-dark(#b08900,#f2c94c);
   --sev2:light-dark(#e07b00,#f5a524);
   --sev3:light-dark(#c4361c,#ff7a59);
-  --p1:light-dark(#257de0,#338ced);--p2:light-dark(#f47230,#e76624);--p3:light-dark(#00b894,#00a888);--p4:light-dark(#f2a600,#d28e05);
+  --p1:light-dark(#257de0,#338ced);--p2:light-dark(#f47230,#e76624);--p3:light-dark(#00b894,#00a888);--p4:light-dark(#f2a600,#d28e05);--p5:light-dark(#8e5bd6,#a77ae6);--p6:light-dark(#6b7a72,#8f9c95);
   --c0:light-dark(#eceeec,#2a2e2c);--c1:light-dark(#c9dccd,#38513f);--c2:light-dark(#7fae8c,#4f8a60);--c3:light-dark(#2f6b45,#7cc895);
 }
 :root[data-theme=light]{color-scheme:light}
