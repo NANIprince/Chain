@@ -18,6 +18,7 @@
     PRICE_FX       汇率列，默认 ["CNY"]
     DERIVED        由已下载序列算出的折算序列：[{"id", "name", "unit", "conv", "display", "note", "legs": [[序列id, 系数], ...], "const": 常数}, ...]
                    值 = Σ 系数 × 序列 + 常数，任一腿缺数据时为 null；排在 SERIES 之后
+    MIN_MAIN       主线至少要有多少天才写文件，默认 100（逐页回补的自定义来源第一次可以设小一点）
 """
 import argparse, datetime, json, os, re, tempfile, time, urllib.parse
 from .common import rebuild_home, load_cfg, get as _get, file_age_days, soft_run
@@ -28,7 +29,7 @@ FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sym}&cosd={since}"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={a}&period2={b}&interval=1d"
 FX = "https://api.frankfurter.dev/v1/{a}..{b}?base=USD&symbols=CNY"
 
-DEFAULTS = {"YAHOO_FALLBACK": {}, "SPREAD": [], "SPREAD_AXIS": None, "TEXT": {}, "FALLBACK_MAIN": None, "CONV_NOTE": "", "PRICE_FX": ["CNY"], "DERIVED": []}
+DEFAULTS = {"YAHOO_FALLBACK": {}, "SPREAD": [], "SPREAD_AXIS": None, "TEXT": {}, "FALLBACK_MAIN": None, "CONV_NOTE": "", "PRICE_FX": ["CNY"], "DERIVED": [], "MIN_MAIN": 100}
 C = None          # 当前品种设置
 TRIES = 4
 
@@ -159,12 +160,12 @@ def run(a):
     series = list(C.SERIES)
     main_id = next(s[0] for s in series if s[6] == "主线")
     fb = C.FALLBACK_MAIN
-    if len(px[main_id]) < 100 and fb and len(px.get(fb, {})) >= 100:
+    if len(px[main_id]) < C.MIN_MAIN and fb and len(px.get(fb, {})) >= 100:
         fb_name = next(s[3] for s in series if s[0] == fb)
         print(f"  ⚠ 主线数据不足，改用 {fb_name} 作粗线")
         series = [(s[0], *s[1:6], "主线" if s[0] == fb else ("隐藏" if s[6] == "主线" else s[6]), s[7]) for s in series]
         main_id = fb
-    if len(px[main_id]) < 100:
+    if len(px[main_id]) < C.MIN_MAIN:
         raise SystemExit("主线数据太少，prices.js 未修改。")
     for d in C.DERIVED:   # 折算序列（如纽卡斯尔离岸价 + 运费 → 中国到岸价）
         days = set.intersection(*[set(px.get(i, {})) for i, _ in d["legs"]]) if d["legs"] else set()
