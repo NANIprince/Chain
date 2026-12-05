@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PREVIEW: "beef coal sugar aluminium wheat"
+  PREVIEW: "pork coal"
 
 jobs:
   update:
