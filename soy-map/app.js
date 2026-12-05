@@ -566,13 +566,16 @@ function exitBlock(id) {
 const EQU = R.capEquivUnit || "万吨/年";
 const eqf = (id, unit) => unit === "万吨/年" ? 1 : ((R.capEquiv || {})[id] && R.capEquiv[id].unit === unit ? +R.capEquiv[id].k : null);
 const capVal = r => +("add" in r ? r.add : r.cut) || 0;
-function capBuckets() {
+// 供应端 / 需求端：meta.js 的 capSupplyLayers 列出算「供应」的环节（产区、初加工等），其余环节（消费地、终端、压榨）算「需求」
+const supplyLayers = R.capSupplyLayers || layers.slice(0, Math.ceil(layers.length / 2));
+const sideOf = id => supplyLayers.includes(byId[id].layer) ? "supply" : "demand";
+function capBuckets(rowsC, rowsE) {
   const W = R.capacityWindowMonths ?? 24;
   const B = [
-    { t: "在建 · 未投产", rows: capacity.filter(c => c.prog < 100), s: 1 },
-    { t: `近 ${W} 个月已投产`, rows: capacity.filter(c => c.prog >= 100 && inWin(c.end)), s: 1 },
-    { t: "退出中", rows: exits.filter(e => e.type !== "拟建取消" && !exitDone(e)), s: -1 },
-    { t: `近 ${W} 个月已退出`, rows: exits.filter(e => e.type !== "拟建取消" && exitDone(e) && inWin(e.end)), s: -1 },
+    { t: "在建 · 未投产", rows: rowsC.filter(c => c.prog < 100), s: 1 },
+    { t: `近 ${W} 个月已投产`, rows: rowsC.filter(c => c.prog >= 100 && inWin(c.end)), s: 1 },
+    { t: "退出中", rows: rowsE.filter(e => e.type !== "拟建取消" && !exitDone(e)), s: -1 },
+    { t: `近 ${W} 个月已退出`, rows: rowsE.filter(e => e.type !== "拟建取消" && exitDone(e) && inWin(e.end)), s: -1 },
   ];
   B.forEach(b => {
     b.eq = 0; b.raw = {}; b.un = {};
@@ -583,27 +586,34 @@ function capBuckets() {
 const unitTxt = o => Object.entries(o).map(([u, v]) => `${fmt(v)} ${esc(u)}`).join("，");
 function capSumHtml() {
   if (!capacity.length && !exits.length) return "";
-  const B = capBuckets(), add = B[0].eq + B[1].eq, cut = B[2].eq + B[3].eq, net = add - cut;
-  const unAdd = {}, unCut = {};
-  B.forEach((b, i) => Object.entries(b.un).forEach(([u, v]) => { const o = i < 2 ? unAdd : unCut; o[u] = (o[u] || 0) + v; }));
-  const cancel = exits.filter(e => e.type === "拟建取消");
-  // 按环节拆分：产区/加工的产能是「供应」，终端/消费地的产能变化代表「需求」，分开看才不会互相抵消
-  const LY = {};
-  B.forEach((b, i) => b.rows.forEach(r => { const f = eqf(r.id, r.unit); if (f == null) return; const l = byId[r.id].layer, o = LY[l] || (LY[l] = { a: 0, c: 0 }); o[i < 2 ? "a" : "c"] += capVal(r) * f; }));
-  const byLayer = layers.filter(l => LY[l]).map(l => [l, LY[l]]);
+  const SIDES = [
+    { k: "supply", t: "供应端", d: (R.capSideNote || {}).supply || supplyLayers.join("、"), up: "供应扩张", down: "供应收缩" },
+    { k: "demand", t: "需求端", d: (R.capSideNote || {}).demand || layers.filter(l => !supplyLayers.includes(l)).join("、"), up: "需求扩张", down: "需求收缩" },
+  ];
+  const unAll = {}, cancel = exits.filter(e => e.type === "拟建取消");
   const big = (cls, k, v, d) => `<div class="cs-b ${cls}"><span>${k}</span><b>${v}<small>${esc(EQU)}</small></b><em>${d}</em></div>`;
   const sub = (b, cls) => `<div class="cs-s ${cls}"><span>${esc(b.t)}</span><b>${b.s < 0 && b.eq ? "−" : b.s > 0 && b.eq ? "+" : ""}${fmt(b.eq)}</b><em>${b.rows.length} 个项目${Object.keys(b.raw).length > 1 || (Object.keys(b.raw)[0] && Object.keys(b.raw)[0] !== "万吨/年") ? " · 原单位：" + unitTxt(b.raw) : ""}</em></div>`;
   const items = (rows, s) => rows.map(r => ({ r, eq: eqf(r.id, r.unit) == null ? null : capVal(r) * eqf(r.id, r.unit) })).sort((a, b) => (b.eq ?? -1) - (a.eq ?? -1)).map(({ r, eq }) => {
     const st = s > 0 ? (r.prog >= 100 ? "已投产" : "在建 " + r.prog + "%") : (exitDone(r) ? "已退出" : "退出中");
-    return `<li data-id="${esc(r.id)}" title="${esc(r.note)}"><span><b>${esc(r.name)}</b><em>${esc(byId[r.id].name)} · ${esc(r.co)} · ${st} · ${esc(s > 0 ? r.end : r.end) || "–"}</em></span><span class="n ${s > 0 ? "pos" : "neg"}">${s > 0 ? "+" : "−"}${fmt(capVal(r))} <small>${esc(r.unit)}</small>${eq != null && r.unit !== "万吨/年" ? `<em>≈ ${fmt(eq)} ${esc(EQU)}</em>` : ""}</span></li>`;
+    return `<li data-id="${esc(r.id)}" title="${esc(r.note)}"><span><b>${esc(r.name)}</b><em>${esc(byId[r.id].name)} · ${esc(r.co)} · ${st} · ${esc(r.end) || "–"}</em></span><span class="n ${s > 0 ? "pos" : "neg"}">${s > 0 ? "+" : "−"}${fmt(capVal(r))} <small>${esc(r.unit)}</small>${eq != null && r.unit !== "万吨/年" ? `<em>≈ ${fmt(eq)} ${esc(EQU)}</em>` : ""}</span></li>`;
   }).join("");
-  const addRows = [...B[0].rows, ...B[1].rows], cutRows = [...B[2].rows, ...B[3].rows];
-  return `<div class="cs-h"><h2>产能变化汇总</h2><span>按今天统计，与上方年份无关：在建和退出中的项目全部计入，已投产/已退出的只计 ${esc(capFrom)} 以来的；单位统一折算为 <b>${esc(EQU)}</b></span></div>
-    <div class="cs-big">${big("pos", "新增产能", "+" + fmt(add), `在建 ${fmt(B[0].eq)} + 已投产 ${fmt(B[1].eq)}`)}${big("neg", "退出产能", "−" + fmt(cut), `退出中 ${fmt(B[2].eq)} + 已退出 ${fmt(B[3].eq)}`)}${big(net < 0 ? "neg" : net > 0 ? "pos" : "", "净变化", netSgn(net), net < 0 ? "退出多于新增，产能收缩" : "新增多于退出，产能扩张")}</div>
-    <div class="cs-sub">${sub(B[0], "pos")}${sub(B[1], "pos")}${sub(B[2], "neg")}${sub(B[3], "neg")}</div>
-    ${byLayer.length > 1 ? `<p class="cs-layer">按环节：${byLayer.map(([l, v]) => `<span><b>${esc(l)}</b> <i class="pos">+${fmt(v.a)}</i> <i class="neg">−${fmt(v.c)}</i> = ${netSgn(v.a - v.c)}</span>`).join("")}</p>` : ""}
-    <p class="cnote">${esc(R.capEquivNote || "")}${Object.keys(unAdd).length || Object.keys(unCut).length ? ` 未折算、未计入上面合计：${Object.keys(unAdd).length ? "新增 " + unitTxt(unAdd) : ""}${Object.keys(unAdd).length && Object.keys(unCut).length ? "；" : ""}${Object.keys(unCut).length ? "退出 " + unitTxt(unCut) : ""}。` : ""}${cancel.length ? ` 另有 ${cancel.length} 个拟建项目已取消（${cancel.map(e => esc(e.name)).join("、")}），不计入。` : ""} 部分数字为估算（来源里标【估】），悬停项目看来源。</p>
-    <details class="cs-list"><summary>查看全部 ${addRows.length + cutRows.length} 个项目（点击项目定位到节点）</summary><div class="cs-cols"><div><h3>新增（${addRows.length}）</h3><ul>${items(addRows, 1) || "<li>暂无</li>"}</ul></div><div><h3>退出（${cutRows.length}）</h3><ul>${items(cutRows, -1) || "<li>暂无</li>"}</ul></div></div></details>`;
+  let n = 0;
+  const blocks = SIDES.map(S => {
+    const B = capBuckets(capacity.filter(c => sideOf(c.id) === S.k), exits.filter(e => sideOf(e.id) === S.k));
+    const add = B[0].eq + B[1].eq, cut = B[2].eq + B[3].eq, net = add - cut;
+    const addRows = [...B[0].rows, ...B[1].rows], cutRows = [...B[2].rows, ...B[3].rows];
+    B.forEach((b, i) => Object.entries(b.un).forEach(([u, v]) => { const key = (i < 2 ? "新增|" : "退出|") + u; unAll[key] = (unAll[key] || 0) + v; }));
+    n += addRows.length + cutRows.length;
+    const head = `<div class="cs-side-h"><h3>${S.t}</h3><span>${esc(S.d)}</span></div>`;
+    if (!addRows.length && !cutRows.length) return `<div class="cs-side ${S.k} empty">${head}<p class="cnote">暂无已整理的项目，可在 data/capacity.js、data/exits.js 添加（节点属于：${esc(S.d)}）。</p></div>`;
+    return `<div class="cs-side ${S.k}">${head}
+      <div class="cs-big">${big("pos", "新增产能", "+" + fmt(add), `在建 ${fmt(B[0].eq)} + 已投产 ${fmt(B[1].eq)}`)}${big("neg", "退出产能", "−" + fmt(cut), `退出中 ${fmt(B[2].eq)} + 已退出 ${fmt(B[3].eq)}`)}${big(net < 0 ? "neg" : net > 0 ? "pos" : "", "净变化", netSgn(net), net < 0 ? `退出多于新增，${S.down}` : `新增多于退出，${S.up}`)}</div>
+      <div class="cs-sub">${sub(B[0], "pos")}${sub(B[1], "pos")}${sub(B[2], "neg")}${sub(B[3], "neg")}</div>
+      <details class="cs-list"><summary>查看${S.t}全部 ${addRows.length + cutRows.length} 个项目（点击项目定位到节点）</summary><div class="cs-cols"><div><h3>新增（${addRows.length}）</h3><ul>${items(addRows, 1) || "<li>暂无</li>"}</ul></div><div><h3>退出（${cutRows.length}）</h3><ul>${items(cutRows, -1) || "<li>暂无</li>"}</ul></div></div></details></div>`;
+  }).join("");
+  return `<div class="cs-h"><h2>产能变化汇总</h2><span>供应端、需求端分开统计 · 按今天统计，与上方年份无关：在建和退出中的项目全部计入，已投产/已退出的只计 ${esc(capFrom)} 以来的 · 单位统一折算为 <b>${esc(EQU)}</b></span></div>
+    ${blocks}
+    <p class="cnote">${esc(R.capEquivNote || "")}${Object.keys(unAll).length ? ` 未折算、未计入上面合计：${Object.entries(unAll).map(([k, v]) => `${k.split("|")[0]} ${fmt(v)} ${esc(k.split("|")[1])}`).join("，")}。` : ""}${cancel.length ? ` 另有 ${cancel.length} 个拟建项目已取消（${cancel.map(e => esc(e.name)).join("、")}），不计入。` : ""} 部分数字为估算（来源里标【估】），悬停项目看来源。</p>`;
 }
 $("#capsum").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) select(li.dataset.id); });
 function topCos(id) {

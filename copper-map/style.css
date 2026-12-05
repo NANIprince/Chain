@@ -190,6 +190,11 @@ table.bal{width:100%;border-collapse:collapse;font-size:14px}
 /* 产能变化汇总（供需平衡表页顶部） */
 .capsum{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;background:var(--panel)}
 .capsum:empty,.capsum[hidden]{display:none}
+.cs-side{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.cs-side-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.cs-side-h h3{font-size:15px;margin:0;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.cs-side-h span{font-size:12px;color:var(--ink2)}
+.cs-side.empty .cnote{margin:0 0 4px}
 .cs-layer{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin:8px 0 0}
 .cs-layer i{font-style:normal;font-variant-numeric:tabular-nums}
 .cs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
