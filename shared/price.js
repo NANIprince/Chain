@@ -49,7 +49,7 @@ function bucketed() {
     if (!cur || cur.k !== k) { cur = { k, date: p.date, sum: Array(n + m).fill(0), cnt: Array(n + m).fill(0) }; out.push(cur); }
     cur.date = p.date; [...p.v, ...p.sp].forEach((v, j) => { if (v != null) { cur.sum[j] += v; cur.cnt[j]++; } });
   });
-  return out.map(b => { const a = b.sum.map((s, j) => b.cnt[j] ? s / b.cnt[j] : null); return { date: b.date, label: b.k, v: a.slice(0, n), sp: a.slice(n) }; });
+  return out.map(b => { const a = b.sum.map((s, j) => b.cnt[j] ? s / b.cnt[j] : null); const v = a.slice(0, n), sv = spreadsOf(v); return { date: b.date, label: b.k, v, sp: a.slice(n).map((x, q) => x ?? sv[q]) }; });   // 腿的日期错开（旬度、月度）时用均值重算价差
 }
 
 let probe = null;
@@ -62,10 +62,12 @@ function kpis(pts) {
   if (!last) return "";
   const P = pal(), per = freq === "D" ? "日" : freq === "W" ? "周" : "月";
   const cards = series.map((s, j) => ({ s, j })).filter(x => x.s.main || x.s.role === "卡片");
+  // 最近两个有数据的点（旬度、月度序列最后一期可能没有值）
+  const two = f => { const xs = pts.map(f).filter(x => x != null); return [xs[xs.length - 1] ?? null, xs[xs.length - 2] ?? null]; };
   return `<div class="pk">${cards.map(({ s, j }) => {
-    const v = last.v[j], p = prev && prev.v[j], d = v != null && p ? v / p - 1 : null;
+    const [v, p] = two(t => t.v[j]), d = v != null && p ? v / p - 1 : null;
     return `<div class="pki${s.main ? " pmain" : ""}">${s.main ? `<span class="sw" style="background:${P[0]};height:4px"></span>` : ""}<div class="k">${esc(s.name)}${ChainUnits.isVat(s.conv) && withTax ? "（含税）" : ""}</div><div class="v">${num(v)}<small>${PU}</small></div><div class="d">较上${per} <b>${sgnPct(d)}</b></div></div>`;
-  }).join("")}${SPS.map((S, q) => { const v = last.sp[q], pv = prev && prev.sp[q], cny = raw[raw.length - 1][iCNY];
+  }).join("")}${SPS.map((S, q) => { const [v, pv] = two(t => t.sp[q]), cny = raw[raw.length - 1][iCNY];
     return `<div class="pki"><div class="k">${esc(S.name)}</div><div class="v">${num(v)}<small>${PU}${cny ? " ≈ " + num(v * cny) + " " + PUC : ""}</small></div><div class="d">较上${per} <b>${v == null || pv == null ? "–" : (v - pv > 0 ? "+" : v - pv < 0 ? "−" : "") + num(Math.abs(v - pv))}</b> ${PU}</div></div>`; }).join("")}</div>`;
 }
 
@@ -176,8 +178,10 @@ document.addEventListener("click", e => {
 // 图谱顶部关键数字里的格子：主线最新价、价差（点击进入行情页）
 function kpiTiles() {
   if (!raw.length) return "";
-  const last = raw[raw.length - 1], prev = raw[Math.max(0, raw.length - 6)];
-  const a = toUsd(last), b = toUsd(prev), im = idx(mainS.id);
+  const im = idx(mainS.id), rows = raw.filter(r => r[im + 1] != null);   // 主线有数据的最近一天
+  if (!rows.length) return "";
+  const last = rows[rows.length - 1], prev = rows[Math.max(0, rows.length - 6)];
+  const a = toUsd(last), b = toUsd(prev);
   const ch = (x, y) => x != null && y ? sgnPct(x / y - 1) : "–";
   const tag = R.pricesIsSample ? "（示意）" : "";
   let h = `<div class="kpi go" title="查看行情与新闻"><div class="k">${esc(T.kpiLabel || mainS.name)}${tag}</div><div class="v">${num(a[im])}<small>${PU}</small></div><div class="d">${esc(last[0])} · 近一周 ${ch(a[im], b[im])}</div></div>`;
