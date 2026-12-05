@@ -31,8 +31,10 @@ NBS_ITEM = "山西优混"
 
 CACHE = os.path.join(HERE, "..", "data", "nbs_coal.json")   # 国家统计局旬度价格缓存（随数据一起提交）
 BUDGET = 600
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
-nbs_get = lambda url: _get(url, UA, tries=2, timeout=20)   # 国家统计局偶尔很慢：少重试、短超时   # 每次运行最多花 10 分钟抓国家统计局；回补没完成的下次接着抓
+NBS_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
+# 每次运行最多花 10 分钟抓国家统计局；回补没完成的下次接着抓。国家统计局偶尔很慢：少重试、短超时
+# （变量名别用大写 UA：引擎会把脚本里的大写变量当成设置，覆盖掉它自己的 UA 字符串）
+nbs_get = lambda url: _get(url, NBS_UA, tries=2, timeout=20)
 
 
 def _title_date(title):
@@ -75,18 +77,27 @@ def nbs_coal(since):
         cache = {}
     px, nxt, done = cache.get("prices", {}), cache.get("next_page", 0), cache.get("backfill_done", False)
     before = len(px)
+    if not px:   # 一期都还没抓到（比如解析规则刚修好）：回补从头开始
+        nxt, done = 0, False
+
+    shown = [False]
 
     def grab(items):
         for u, d in items:
             if d in px or d < since or time.time() - t0 > BUDGET:
                 continue
             try:
-                text = re.sub(r"<[^>]+>", "|", nbs_get(u))
+                html = nbs_get(u)
             except SystemExit:
                 continue
-            v = re.search(NBS_ITEM + r"[^|]*\|[|\s]*吨[|\s]*([\d.]+)", text)
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;|&#160;|\u3000", " ", html))
+            v = re.search(NBS_ITEM + r".{0,80}?吨\s*([\d,]+(?:\.\d+)?)", text)
             if v:
-                px[d] = float(v[1])
+                px[d] = float(v[1].replace(",", ""))
+            elif not shown[0]:   # 详情页认不出价格：打印一段原文，方便修正
+                shown[0] = True
+                i = text.find(NBS_ITEM)
+                print(f"    ⚠ {u} 没认出{NBS_ITEM}价格，原文片段：", text[max(0, i - 100):i + 300] if i >= 0 else text[:600])
             time.sleep(0.2)
 
     # 1) 新公告：从第 0 页往后翻，直到碰到已有的日期

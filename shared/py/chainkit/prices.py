@@ -110,9 +110,10 @@ def fetch_series(kind, sym, since):
             return {}, "无"
     try:
         out = sina_daily(kind, sym, since)
-        if len(out) > 100:
+        stale = out and (datetime.date.today() - datetime.date.fromisoformat(max(out))).days > 30
+        if len(out) > 100 and not stale:
             return out, "新浪"
-        print(f"  新浪 {sym} 只有 {len(out)} 天")
+        print(f"  新浪 {sym} " + (f"停在 {max(out)}，已不更新" if stale else f"只有 {len(out)} 天"))
     except SystemExit as e:
         print(f"  新浪 {sym} 失败：{e}")
     if sym in C.YAHOO_FALLBACK:
