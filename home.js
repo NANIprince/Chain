@@ -60,7 +60,7 @@ function card(d) {
   const head = `<div class="ch"><div><h2>${esc(c.name)}<span class="en">${esc(c.en || "")}</span></h2><p class="ml">${s ? esc(s.name) : "暂无价格"}${d.sample ? "（示意数据）" : ""}</p></div>`
     + `<div class="px"><div class="v">${last ? num(last.v) : "–"}<small>${esc(d.unit)}</small></div><div class="d"><span class="${cls(w)}">近一周 ${pct(w)}</span><span class="${cls(y)}">近一年 ${pct(y)}</span></div><div class="rg" id="rg-${esc(c.id)}"></div></div></div>`;
   const nw = d.news[0], al = d.alerts || [];
-  const alert = al.length ? `<p class="alert-line">⚠ 价格异动：${al.map(a => `${esc(a.name)} ${esc(a.date.slice(5))} ${a.chg > 0 ? "涨" : "跌"} ${(Math.abs(a.chg) * 100).toFixed(1)}%（半年波动 1σ = ${(a.sd * 100).toFixed(1)}%，${a.z} 倍）`).join("；")}</p>` : "";
+  const alert = al.length ? `<p class="alert-line">⚠ 价格异动：${al.map(a => `${esc(a.name)} ${esc(a.date.slice(5))} ${a.chg > 0 ? "涨" : "跌"} ${(Math.abs(a.chg) * 100).toFixed(1)}%（三个月波动 1σ = ${(a.sd * 100).toFixed(1)}%，${a.z} 倍）`).join("；")}</p>` : "";
   return `<article class="card${al.length ? " alert" : ""}" style="--accent:${esc(c.accent || "var(--ink)")}" data-path="${esc(c.path)}" data-id="${esc(c.id)}" tabindex="0" role="link" aria-label="进入${esc(c.name)}图谱">
     ${head}
     ${alert}

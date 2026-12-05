@@ -46,14 +46,14 @@ def ago(daily, days):
     return None
 
 
-ALERT_SIGMA = 2.5      # 最近一次涨跌超过过去半年涨跌幅标准差的几倍，就在首页标红
-ALERT_WINDOW = 182     # 半年（天）
-ALERT_MIN_OBS = 20     # 半年里至少要有这么多次涨跌才算（旬度、月度序列样本太少就不判断）
+ALERT_SIGMA = 2.5      # 最近一次涨跌超过过去三个月涨跌幅标准差的几倍，就在首页标红
+ALERT_WINDOW = 91      # 三个月（天）
+ALERT_MIN_OBS = 20     # 三个月里至少要有这么多次涨跌才算（旬度、月度序列样本太少就不判断）
 ALERT_FRESH = 7        # 最新一次价格距离文件最后一天超过这么多天，就不算“当前”异动
 
 
 def alerts(series, rows, derived):
-    """每条市场价格（不含只算价差用的、折算出来的）：最近一次涨跌幅 vs 过去半年涨跌幅的标准差。"""
+    """每条市场价格（不含只算价差用的、折算出来的）：最近一次涨跌幅 vs 过去三个月涨跌幅的标准差。"""
     if not rows:
         return []
     end = datetime.date.fromisoformat(rows[-1][0])
