@@ -1,4 +1,4 @@
-name: 更新进出口数据
+name: 更新进出口和价格数据
 
 on:
   schedule:
@@ -26,16 +26,21 @@ jobs:
       - name: 从 UN Comtrade 下载数据
         env:
           COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}   # 可选：在仓库 Secrets 里添加后自动使用
+        continue-on-error: true   # 一个来源失败不影响另一个
         run: python rubber-map/scripts/update_trade.py
+
+      - name: 下载橡胶期货价格和汇率（新浪财经、欧洲央行）
+        continue-on-error: true
+        run: python rubber-map/scripts/update_prices.py
 
       - name: 有实际变化时提交
         run: |
-          git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv
+          git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv rubber-map/data/prices.js
           # 只改了生成日期不算变化，避免每天空提交
           if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"'; then
             git config user.name "github-actions[bot]"
             git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-            git commit -m "自动更新进出口数据 $(date -u +%F)"
+            git commit -m "自动更新数据 $(date -u +%F)"
             git push
           else
             echo "数据没有变化，不提交。"

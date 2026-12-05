@@ -22,6 +22,7 @@ LAYOUT: 顶栏控件 → 关键数字 → 图谱/表格 + 右侧节点详情
   --sev1:light-dark(#b08900,#f2c94c);
   --sev2:light-dark(#e07b00,#f5a524);
   --sev3:light-dark(#c4361c,#ff7a59);
+  --p1:light-dark(#257de0,#338ced);--p2:light-dark(#f47230,#e76624);--p3:light-dark(#00b894,#00a888);--p4:light-dark(#f2a600,#d28e05);
   --c0:light-dark(#eceeec,#2a2e2c);--c1:light-dark(#c9dccd,#38513f);--c2:light-dark(#7fae8c,#4f8a60);--c3:light-dark(#2f6b45,#7cc895);
 }
 :root[data-theme=light]{color-scheme:light}
@@ -159,3 +160,24 @@ table.bal{width:100%;border-collapse:collapse;font-size:14px}
 .seg2{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
 .seg2 button{border:0;background:none;padding:5px 10px;min-height:32px;font-size:13px}
 .seg2 button.on{background:var(--ink);color:var(--bg)}
+
+/* 行情与新闻 */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 10px}
+.pki{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pki .sw{display:block;width:28px;border-radius:2px;margin-bottom:6px}
+.pki .k{font-size:13px;color:var(--ink2)}
+.pki .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pki.pmain .v{font-size:26px}
+.pki .v small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:4px}
+.pki .d{font-size:12px;color:var(--ink2)}
+.pki .d b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pchart{width:100%;height:max(560px,calc(100vh - 330px))}
+.news-card h2{font-size:20px;margin:4px 0 8px}
+.news-card p{margin:0 0 8px;font-size:14px}
+.news-card a{color:var(--surplus)}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list button{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 6px;border-radius:6px;font-size:13px}
+.news-list button:hover{background:var(--bg)}
+.news-list button.on{background:color-mix(in srgb,var(--sev2) 14%,transparent)}
+.news-list .d{color:var(--ink2);font-variant-numeric:tabular-nums}
+.kpi.go{cursor:pointer}.kpi.go:hover{border-color:var(--ink2)}
