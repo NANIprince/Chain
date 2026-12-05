@@ -10,7 +10,7 @@
 //   chain   一句话产业链说明
 //   accent  卡片顶部色条颜色
 //   unit    价格单位（可省略，默认 美元/吨）
-//   category 首页分类：能源 / 金属 / 谷物油籽 / 软商品（顺序见文件末尾 CHAIN_CATEGORIES）
+//   category 首页分类：能源 / 金属 / 谷物油籽 / 软商品 / 畜产品（顺序见文件末尾 CHAIN_CATEGORIES）
 //   soon    true = 还在建设中，首页显示灰色占位卡片（做好后删掉这一项）
 window.CHAIN_COMMODITIES = [
   { id: "rubber", name: "天然橡胶", category: "软商品", en: "Natural rubber", path: "rubber-map/", ns: "RUBBER", prices: "rubber-map/data/prices.js", news: ["rubber-map/data/news.js", "rubber-map/data/news_auto.js"],
@@ -40,6 +40,12 @@ window.CHAIN_COMMODITIES = [
     chain: "美国、巴西、印度、中国新疆、澳大利亚产区 → 出口/本国使用 → 纺纱厂", accent: "#5a5f6e" },
   { id: "sugar", name: "白糖", en: "Sugar", category: "软商品", path: "sugar-map/", ns: "SUGAR", prices: "sugar-map/data/prices.js", news: ["sugar-map/data/news.js", "sugar-map/data/news_auto.js"],
     chain: "巴西、印度、泰国甘蔗 + 欧洲甜菜 → 糖厂 → 出口原糖/白糖 → 精炼厂、消费地", accent: "#6b4a5a" },
+  { id: "pork", name: "猪肉", en: "Pork", category: "畜产品", soon: true, path: "pork-map/", ns: "PORK",
+    chain: "中国各省生猪产区 + 进口 → 本省消费/调出 → 七大区消费地（屠宰加工为止）", accent: "#7a4a4a" },
+  { id: "beef", name: "牛肉", en: "Beef", category: "畜产品", path: "beef-map/", ns: "BEEF", prices: "beef-map/data/prices.js", news: ["beef-map/data/news.js", "beef-map/data/news_auto.js"],
+    chain: "巴西、美国、澳大利亚、印度产区 → 出口/本国使用 → 中国、美国等消费地（屠宰加工为止）", accent: "#6b3030" },
+  { id: "chicken", name: "鸡肉", en: "Chicken", category: "畜产品", soon: true, path: "chicken-map/", ns: "CHICKEN",
+    chain: "中国各省肉鸡产区 + 进口 → 本省消费/调出 → 七大区消费地（屠宰加工为止）", accent: "#8a6a3a" },
 ];
 // 首页分类的顺序和一句话说明
 window.CHAIN_CATEGORIES = [
@@ -47,4 +53,5 @@ window.CHAIN_CATEGORIES = [
   ["金属", "有色、黑色和电池金属"],
   ["谷物油籽", "饲料、口粮和油脂原料"],
   ["软商品", "热带作物和纤维"],
+  ["畜产品", "肉类（猪肉、鸡肉看中国，牛肉看全球）"],
 ];

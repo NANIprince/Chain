@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PREVIEW: "corn wheat sugar cotton aluminium ironore lithium coal cokingcoal"
+  PREVIEW: "beef coal sugar aluminium wheat"
 
 jobs:
   update:
