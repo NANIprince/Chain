@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""
+天然橡胶进出口数据更新脚本（UN Comtrade）
+
+作用：从联合国 Comtrade 数据库下载天然橡胶（HS 4001）、混合胶（HS 400280）、复合胶（HS 400591）的
+      年度分国别进出口量，汇总成图谱节点之间的流向，写入 data/trade.js。页面刷新后即可看到「贸易数据」口径。
+
+用法（在 rubber-map 文件夹里打开终端）：
+    python scripts/update_trade.py                 # 默认下载最近两个完整年度
+    python scripts/update_trade.py --years 2024 2025
+    python scripts/update_trade.py --key 你的密钥     # 有免费密钥时用，额度更大、更稳定
+
+只用 Python 自带库，不需要 pip 安装任何东西。需要 Python 3.8 以上。
+免费密钥：在 https://comtradedeveloper.un.org 注册，订阅「comtrade - v1」免费套餐即可（每天 500 次请求）。
+不填密钥时使用公开预览接口（每次最多 500 行），本脚本的请求已按这个限制拆分好。
+"""
+import argparse, csv, re, datetime, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+CMDS = "4001,400280,400591"   # 天然橡胶、天然胶与合成胶混合物（混合胶）、复合胶
+
+# 出口国（合作伙伴）编码 → 图谱产区节点；不在表里的归入「其他产区」OTP
+PRODUCER = {764: "TH", 360: "ID", 704: "VN", 384: "CI", 458: "MY", 156: "CNP", 699: "INP"}
+OTHER_PRODUCERS = {116: "柬埔寨", 104: "缅甸", 418: "老挝", 608: "菲律宾", 144: "斯里兰卡", 430: "利比里亚",
+                   288: "加纳", 566: "尼日利亚", 120: "喀麦隆", 320: "危地马拉", 76: "巴西", 702: "新加坡"}
+PARTNERS = list(PRODUCER) + list(OTHER_PRODUCERS) + [0]   # 0 = 全世界合计
+
+# 进口国（报告国）编码 → 图谱消费地节点
+EU27 = [40, 56, 100, 191, 196, 203, 208, 233, 246, 251, 276, 300, 348, 372, 381, 428, 440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752]
+IMPORTER = {156: "CN", 699: "IN", 842: "US", 392: "JP", 764: "SEA", 458: "SEA", 704: "SEA", 360: "SEA", 116: "SEA"}
+IMPORTER.update({c: "EU" for c in EU27})
+# 报告国分组：每组 × 伙伴数 × 3 个税号要 < 500 行
+IMPORT_GROUPS = [[156, 699, 842, 392], [764, 458, 704, 360, 116], EU27[:9], EU27[9:18], EU27[18:]]
+EXPORTERS = list(PRODUCER) + [116, 104, 418]
+
+PREVIEW = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
+KEYED = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
+
+
+MAX_TRIES = 5
+
+
+def fetch(params, key, tries=None):
+    tries = tries or MAX_TRIES
+    url = (KEYED if key else PREVIEW) + "?" + urllib.parse.urlencode(params)
+    headers = {"User-Agent": "rubber-map/1.0"}
+    if key:
+        headers["Ocp-Apim-Subscription-Key"] = key
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as r:
+                body = json.loads(r.read().decode("utf-8"))
+            rows = body.get("data") or []
+            if len(rows) >= 500 and not key:
+                print("  ⚠ 返回 500 行，可能被截断；建议申请免费密钥后用 --key 重跑")
+            return rows
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")[:200]
+            if e.code in (429, 500, 502, 503, 504):
+                wait = 3 * (i + 1)
+                print(f"  服务器忙（{e.code}），{wait} 秒后重试…")
+                time.sleep(wait)
+                continue
+            raise SystemExit(f"请求失败 HTTP {e.code}：{msg}\n{url}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            wait = 3 * (i + 1)
+            print(f"  网络错误（{e}），{wait} 秒后重试…")
+            time.sleep(wait)
+    raise SystemExit("多次重试仍失败，请检查网络后再试。")
+
+
+def weight_kg(r):
+    w = r.get("netWgt")
+    if w in (None, 0) and r.get("qtyUnitCode") == 8:   # 8 = kg
+        w = r.get("qty")
+    return float(w or 0)
+
+
+def is_total_row(r):
+    """只保留合计口径（第二伙伴=全部、海关程序=全部、运输方式=全部），避免重复计算。"""
+    return r.get("partner2Code") in (0, None) and r.get("customsCode") in ("C00", None) and r.get("motCode") in (0, None)
+
+
+def collect(rows):
+    """(报告国, 伙伴, 税号, 流向) → 千克；同一键出现多次时取最大值，防止重复。"""
+    out = {}
+    for r in rows:
+        if not is_total_row(r):
+            continue
+        k = (r.get("reporterCode"), r.get("partnerCode"), str(r.get("cmdCode")), r.get("flowCode"))
+        out[k] = max(out.get(k, 0), weight_kg(r))
+    return out
+
+
+def build_year(year, key, raw_rows):
+    common = {"period": str(year), "cmdCode": CMDS, "partner2Code": 0, "customsCode": "C00", "motCode": 0}
+    imp = {}
+    for grp in IMPORT_GROUPS:
+        print(f"  {year} 进口：报告国 {grp[:3]}… 共 {len(grp)} 个")
+        rows = fetch({**common, "reporterCode": ",".join(map(str, grp)), "partnerCode": ",".join(map(str, PARTNERS)), "flowCode": "M"}, key)
+        raw_rows += rows
+        imp.update(collect(rows))
+        time.sleep(1.5)
+    print(f"  {year} 出口：主要产国")
+    rows = fetch({**common, "reporterCode": ",".join(map(str, EXPORTERS)), "partnerCode": "0", "flowCode": "X"}, key)
+    raw_rows += rows
+    exp = collect(rows)
+    time.sleep(1.5)
+
+    flows, covered = {}, set()
+    by_rep = {}
+    for (rep, par, cmd, fl), kg in imp.items():
+        if fl != "M" or rep not in IMPORTER:
+            continue
+        by_rep.setdefault(rep, {}).setdefault(par, 0)
+        by_rep[rep][par] += kg
+    for rep, parts in by_rep.items():
+        dest = IMPORTER[rep]
+        total = parts.get(0, 0)
+        listed = 0
+        for par, kg in parts.items():
+            if par == 0:
+                continue
+            src = PRODUCER.get(par, "OTP")
+            if src == "CNP" and dest == "CN":
+                continue
+            # 东南亚内部：本国「进口自本国」不存在；他国之间的进口照常计入
+            flows[(src, dest)] = flows.get((src, dest), 0) + kg
+            listed += kg
+        rest = total - listed   # 未列出伙伴（含转口地）的进口
+        if rest > 0:
+            flows[("OTP", dest)] = flows.get(("OTP", dest), 0) + rest
+        if total > 0 or listed > 0:
+            covered.add(dest)
+    exports = {}
+    for (rep, par, cmd, fl), kg in exp.items():
+        if fl == "X" and par == 0:
+            node = PRODUCER.get(rep, "OTP")
+            exports[node] = exports.get(node, 0) + kg
+    return flows, exports, covered
+
+
+def main():
+    ap = argparse.ArgumentParser(description="从 UN Comtrade 更新天然橡胶进出口数据")
+    this = datetime.date.today().year
+    ap.add_argument("--years", nargs="+", type=int, default=[this - 2, this - 1])
+    ap.add_argument("--key", default=os.environ.get("COMTRADE_KEY", ""))
+    ap.add_argument("--out", default=os.path.join(ROOT, "data", "trade.js"))
+    ap.add_argument("--max-age", type=int, default=0, help="现有数据不超过这么多天就跳过下载（0 = 总是下载）")
+    ap.add_argument("--soft-fail", action="store_true", help="下载失败时保留旧数据、不报错退出（给「打开图谱」用）")
+    a = ap.parse_args()
+    if a.max_age > 0:
+        age = existing_age_days(a.out)
+        if age is not None and age < a.max_age:
+            print(f"进出口数据 {age} 天前已更新（{a.max_age} 天内不重复下载），跳过。")
+            return
+    if a.soft_fail:
+        global MAX_TRIES
+        MAX_TRIES = 2   # 打开图谱时不要等太久
+        try:
+            run(a)
+        except SystemExit as e:
+            print(f"⚠ 更新没有成功，继续使用旧数据。原因：{e}")
+        except Exception as e:
+            print(f"⚠ 更新没有成功，继续使用旧数据。原因：{e!r}")
+        return
+    run(a)
+
+
+def existing_age_days(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            m = re.search(r'"fetched":\s*"(\d{4}-\d{2}-\d{2})"', f.read())
+        return (datetime.date.today() - datetime.date.fromisoformat(m.group(1))).days if m else None
+    except OSError:
+        return None
+
+
+def run(a):
+    print("UN Comtrade：" + ("使用密钥接口" if a.key else "使用公开预览接口（无密钥）"))
+    raw_rows, imports, exports, coverage = [], [], [], {}
+    for y in a.years:
+        flows, exp, cov = build_year(y, a.key, raw_rows)
+        if not flows:
+            print(f"  {y} 年没有数据（可能尚未发布），跳过")
+            continue
+        coverage[str(y)] = sorted(cov)
+        imports += [[str(y), s, d, round(kg / 1e7, 2)] for (s, d), kg in sorted(flows.items()) if kg > 0]
+        exports += [[str(y), n, round(kg / 1e7, 2)] for n, kg in sorted(exp.items()) if kg > 0]
+    if not imports:
+        raise SystemExit("没有拿到任何数据，trade.js 未修改。")
+    today = datetime.date.today().isoformat()
+    lines = [
+        "// 进出口数据：由 scripts/update_trade.py 从 UN Comtrade 自动生成，请勿手改（重跑脚本即可更新）。",
+        f"// 生成日期：{today}；税号：4001 天然橡胶、400280 混合胶、400591 复合胶；单位：万吨（净重）。",
+        "// imports：[年份, 来源产区节点, 进口消费地节点, 万吨]，按进口国报告的数据汇总；",
+        "// exports：[年份, 产区节点, 出口总量 万吨]，按出口国报告；coverage：每年有报告的消费地。",
+        "RUBBER.trade = " + json.dumps({"source": "UN Comtrade", "fetched": today, "years": sorted(coverage),
+                                         "coverage": coverage, "imports": imports, "exports": exports}, ensure_ascii=False, indent=1) + ";",
+    ]
+    with open(a.out, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    raw_path = os.path.join(os.path.dirname(a.out), "trade_raw.csv")
+    keys = ["period", "reporterCode", "partnerCode", "cmdCode", "flowCode", "netWgt", "qty", "qtyUnitCode", "primaryValue", "partner2Code", "customsCode", "motCode"]
+    with open(raw_path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f); w.writerow(keys)
+        for r in raw_rows:
+            w.writerow([r.get(k) for k in keys])
+    print(f"\n完成：写入 {a.out}（{len(imports)} 条流向），原始数据 {raw_path}")
+    for y in coverage:
+        tot = {}
+        for yy, s, d, v in imports:
+            if yy == y:
+                tot[d] = tot.get(d, 0) + v
+        print(f"  {y} 进口合计：" + "，".join(f"{d} {v:.1f}" for d, v in sorted(tot.items(), key=lambda t: -t[1])))
+    print("刷新浏览器页面即可看到「贸易数据」口径。")
+
+
+if __name__ == "__main__":
+    main()
