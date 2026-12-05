@@ -1,0 +1,61 @@
+name: 分支预览：抓取大豆数据
+
+# 在设计分支上推送脚本改动时自动运行一次（也可以在 Actions 页面手动运行），
+# 把大豆的价格、进出口和新闻数据提交回这个分支，方便预览。合并到 main 后由每日更新接管。
+on:
+  push:
+    branches: ["claude/project-thread-ax6khe"]
+    paths:
+      - "soy-map/scripts/**"
+      - ".github/workflows/preview-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 大豆：CBOT、大商所价格和汇率
+        continue-on-error: true
+        run: python soy-map/scripts/update_prices.py
+
+      - name: 大豆：UN Comtrade 进出口
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+        continue-on-error: true
+        run: python soy-map/scripts/update_trade.py
+
+      - name: 大豆：新闻汇总
+        continue-on-error: true
+        run: |
+          if grep -q '^  \[' soy-map/data/news_auto.js; then
+            python soy-map/scripts/update_news.py
+          else
+            python soy-map/scripts/update_news.py --backfill 2024-12
+          fi
+
+      - name: 有变化时提交回分支
+        run: |
+          git add soy-map/data/
+          if git diff --cached --quiet; then
+            echo "数据没有变化，不提交。"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git commit -m "分支预览：自动更新大豆数据 $(date -u +%F)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
