@@ -30,7 +30,7 @@ window.CHAIN_COMMODITIES = [
     chain: "几内亚、澳大利亚铝土矿 → 氧化铝厂 → 电解铝厂 → 原铝消费地（铝加工厂）", accent: "#4a5560" },
   { id: "ironore", name: "铁矿石", en: "Iron ore", category: "金属", path: "ironore-map/", ns: "FE", prices: "ironore-map/data/prices.js", news: ["ironore-map/data/news.js", "ironore-map/data/news_auto.js"],
     chain: "澳大利亚、巴西矿山 → 海运出口 → 中国等港口库存 → 钢厂高炉", accent: "#5a2e24" },
-  { id: "lithium", name: "锂", en: "Lithium", category: "金属", soon: true, path: "lithium-map/", ns: "LI",
+  { id: "lithium", name: "锂", en: "Lithium", category: "金属", path: "lithium-map/", ns: "LI", prices: "lithium-map/data/prices.js", news: ["lithium-map/data/news.js", "lithium-map/data/news_auto.js"],
     chain: "澳大利亚锂辉石、智利/阿根廷盐湖、中国锂云母 → 锂盐厂（碳酸锂、氢氧化锂）", accent: "#2f4f5a" },
   { id: "corn", name: "玉米", en: "Corn", category: "谷物油籽", path: "corn-map/", ns: "CORN", prices: "corn-map/data/prices.js", news: ["corn-map/data/news.js", "corn-map/data/news_auto.js"],
     chain: "美国、巴西、阿根廷、乌克兰产区 → 出口/本国使用 → 饲料厂、淀粉厂、乙醇厂", accent: "#8a6d12" },
