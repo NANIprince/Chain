@@ -1,4 +1,4 @@
-name: 更新进出口和价格数据
+name: 更新进出口、价格和新闻数据
 
 on:
   schedule:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -33,9 +33,19 @@ jobs:
         continue-on-error: true
         run: python rubber-map/scripts/update_prices.py
 
+      - name: 汇总橡胶新闻（Google 新闻 / 必应新闻 RSS）
+        continue-on-error: true
+        run: |
+          # 还没有自动新闻时，先从 2024-12 起按月回补一次
+          if grep -q '^  \[' rubber-map/data/news_auto.js; then
+            python rubber-map/scripts/update_news.py
+          else
+            python rubber-map/scripts/update_news.py --backfill 2024-12
+          fi
+
       - name: 有实际变化时提交
         run: |
-          git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv rubber-map/data/prices.js
+          git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv rubber-map/data/prices.js rubber-map/data/news_auto.js
           # 只改了生成日期不算变化，避免每天空提交
           if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"'; then
             git config user.name "github-actions[bot]"

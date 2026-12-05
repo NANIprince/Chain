@@ -9,11 +9,17 @@ const store = { get(k, d) { try { return localStorage.getItem("rubber." + k) ?? 
 
 const series = (R.priceSeries || []).map(r => ({ id: r[0], name: r[1], unit: r[2], conv: r[3], role: r[4] === true ? "主线" : r[4] || "隐藏", main: r[4] === true || r[4] === "主线", src: r[5] || "" }));
 const raw = (R.prices || []).filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0])).sort((a, b) => a[0] < b[0] ? -1 : 1);
-const news = (R.news || []).map((r, i) => ({ i, date: r[0], cat: r[1] || "", title: r[2] || "", sum: r[3] || "", link: r[4] || "", nodes: String(r[5] || "").split(/[,，\s]+/).filter(Boolean) }))
+// 人工整理（news.js）+ 自动汇总（news_auto.js）。newsHide 里的标题不显示。
+const hide = new Set(R.newsHide || []);
+const news = [...(R.news || []).map(r => [...r.slice(0, 6), "", false]), ...(R.newsAuto || []).map(r => [...r.slice(0, 7), true])]
+  .filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && !hide.has(r[2]))
+  .map((r, i) => ({ i, date: r[0], cat: r[1] || "", title: r[2] || "", sum: r[3] || "", link: r[4] || "", nodes: String(r[5] || "").split(/[,，\s]+/).filter(Boolean), src: r[6] || "", auto: r[7] }))
   .sort((a, b) => a.date < b.date ? -1 : 1);
 const n = series.length, fxList = R.priceFx || ["CNY", "JPY"];
 const iCNY = 1 + n + fxList.indexOf("CNY"), iJPY = fxList.includes("JPY") ? 1 + n + fxList.indexOf("JPY") : -1;
 
+let catF = "全部";
+const shown = () => news.filter(e => catF === "全部" || e.cat === catF);
 let freq = store.get("priceFreq", "W"), withTax = store.get("priceTax", "0") === "1", selNews = null, chart = null, C = {};
 
 // 一行日度数据 → 各序列 美元/吨
@@ -93,7 +99,7 @@ function render() {
   const spreads = [];
   if (iRU >= 0 && iBR >= 0) spreads.push(spread(iRU, iBR, "RU−BR：天然胶与丁二烯橡胶价差", false));
   const first = pts[0].date, last = pts[pts.length - 1].date;
-  const newsPts = news.filter(e => e.date >= first && e.date <= last).map(e => ({
+  const newsPts = shown().filter(e => e.date >= first && e.date <= last).map(e => ({
     value: [e.date, 0], id: e.i, symbol: "triangle", symbolRotate: 180,
     symbolSize: selNews === e.i ? 20 : 13, itemStyle: { color: selNews === e.i ? C.sel : C.ink2, borderColor: C.panel, borderWidth: 2 }
   }));
@@ -139,7 +145,7 @@ function pick(i) { selNews = i; render(); detail($("#detail")); }
 
 const node = id => ((R.nodes || []).find(r => r[0] === id) || [])[1] || id;
 function card(e) {
-  return `<div class="news-card"><div class="meta">${esc(e.date)} · <span class="tag">${esc(e.cat)}</span></div><h2>${esc(e.title)}</h2><p>${esc(e.sum)}</p>`
+  return `<div class="news-card"><div class="meta">${esc(e.date)} · <span class="tag">${esc(e.cat)}</span>${e.auto ? ` <span class="tag">自动汇总</span>` : ""}${e.src ? " · " + esc(e.src) : ""}</div><h2>${esc(e.title)}</h2>${e.sum ? `<p>${esc(e.sum)}</p>` : ""}`
     + (e.nodes.length ? `<p class="cnote">关联节点：${e.nodes.map(x => esc(node(x))).join("、")}</p>` : "")
     + (e.link ? `<p><a href="${esc(e.link)}" target="_blank" rel="noopener">阅读原文 ↗</a></p>` : `<p class="cnote">原文链接待补</p>`) + `</div>`;
 }
@@ -147,7 +153,7 @@ function detail(box) {
   if (!news.length) { box.innerHTML = `<p class="empty">还没有新闻事件，可在 data/news.js 添加。</p>`; return; }
   const cur = news.find(e => e.i === selNews);
   box.innerHTML = (cur ? card(cur) : `<p class="empty">点击图上的 ▼ 或下面的列表查看新闻。</p>`)
-    + `<h3>新闻事件（${news.length}）</h3><ul class="news-list">${news.slice().reverse().map(e => `<li><button data-i="${e.i}" class="${e.i === selNews ? "on" : ""}"><span class="d">${esc(e.date)}</span><span>${esc(e.title)}</span></button></li>`).join("")}</ul>`;
+    + `<h3>新闻事件（${shown().length}）</h3><div class="seg2 ncat">${["全部", "政策", "宏观", "供应", "需求", "市场"].map(c => `<button data-cat="${c}" class="${c === catF ? "on" : ""}">${c}</button>`).join("")}</div><ul class="news-list">${shown().slice().reverse().map(e => `<li><button data-i="${e.i}" class="${e.i === selNews ? "on" : ""}"><span class="d">${esc(e.date)}</span><span>${esc(e.title)}<em class="nc">${esc(e.cat)}${e.auto ? " · 自动" : ""}</em></span></button></li>`).join("")}</ul>`;
 }
 // 节点详情里的「相关新闻」
 function nodeBlock(id) {
@@ -158,6 +164,8 @@ function nodeBlock(id) {
 document.addEventListener("click", e => {
   const s = e.target.closest("#price .seg2 button");
   if (s) { const k = s.parentElement.dataset.k; if (k === "freq") { freq = s.dataset.v; store.set("priceFreq", freq); } else { withTax = s.dataset.v === "1"; store.set("priceTax", withTax ? "1" : "0"); } render(); return; }
+  const cb = e.target.closest("#detail .ncat button");
+  if (cb) { catF = cb.dataset.cat; render(); detail($("#detail")); return; }
   const b = e.target.closest("#detail .news-list button[data-i]");
   if (b) { pick(+b.dataset.i); return; }
   const g = e.target.closest("#detail .news-list button[data-goto]");

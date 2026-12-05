@@ -181,3 +181,7 @@ table.bal{width:100%;border-collapse:collapse;font-size:14px}
 .news-list button.on{background:color-mix(in srgb,var(--sev2) 14%,transparent)}
 .news-list .d{color:var(--ink2);font-variant-numeric:tabular-nums}
 .kpi.go{cursor:pointer}.kpi.go:hover{border-color:var(--ink2)}
+.news-list .nc{display:block;font-style:normal;font-size:11px;color:var(--ink2)}
+.ncat{margin:0 0 6px;flex-wrap:wrap}
+.ncat button{padding:3px 8px;min-height:28px;font-size:12px}
+.news-list{max-height:min(60vh,640px);overflow:auto}
