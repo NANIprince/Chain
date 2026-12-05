@@ -316,7 +316,7 @@ function renderFlowBar() {
   const k = pi, y = tradeYear(periods[k]);
   const seg = T ? `<span class="seg2">${[["trade", "贸易数据"], ["model", "模型估算"]].map(([m, t]) => `<button data-m="${m}" class="${flowMode === m ? "on" : ""}">${t}</button>`).join("")}</span>` : "";
   let txt;
-  if (!T) txt = `流向口径：模型估算（按产品和消费结构比例分配）。运行 <code>scripts/update_trade.py</code> 可获取 UN Comtrade 分国别进出口数据。`;
+  if (!T) txt = R.flowNote || `流向口径：模型估算（按产品和消费结构比例分配）。运行 <code>scripts/update_trade.py</code> 可获取 UN Comtrade 分国别进出口数据。`;
   else if (flowMode === "model") txt = `流向口径：模型估算。贸易数据来自 ${esc(T.source)}，${esc(T.fetched)} 更新，覆盖 ${esc((T.years || []).join("、"))} 年。`;
   else if (!y) txt = `${esc(periods[k])} 没有贸易数据（覆盖 ${esc((T.years || []).join("、"))} 年），本期使用模型估算。`;
   else txt = `流向口径：${esc(T.source)} ${esc(y)} 年贸易数据（${esc(T.fetched)} 更新），产区 → ${esc(layers[2] || "消费地")}直接连线，中间的「${esc(layers[1] || "")}」层不显示` + (layers.length > 3 ? `；${esc(layers[2])} → ${esc(layers[3])}仍为模型估算。` : "。") + ((tradeNotes[k] || []).length ? `<br>${tradeNotes[k].map(esc).join("；")}` : "");
