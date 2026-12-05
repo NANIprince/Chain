@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,tr:focus-visible{outline:2px solid var(--surplus);outline-offset:2px}
 
 .top{background:var(--top);color:var(--topink)}
+.top .home{display:inline-block;color:var(--topink);opacity:.7;font-size:13px;text-decoration:none;margin-bottom:4px}.top .home:hover{opacity:1;text-decoration:underline}
 .top-in{max-width:1480px;margin:0 auto;padding:18px max(3vw,16px);display:flex;gap:16px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 h1{margin:0;font-size:26px;line-height:1.1;font-weight:600;letter-spacing:.02em}
 .sub{margin:6px 0 0;font-size:13px;color:#b8bcb5}

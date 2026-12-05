@@ -1,4 +1,4 @@
-name: 更新进出口、价格和新闻数据
+name: 更新进出口、价格和新闻数据（橡胶、大豆）
 
 on:
   schedule:
@@ -43,9 +43,29 @@ jobs:
             python rubber-map/scripts/update_news.py --backfill 2024-12
           fi
 
+      - name: 大豆：UN Comtrade 进出口
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+        continue-on-error: true
+        run: python soy-map/scripts/update_trade.py
+
+      - name: 大豆：CBOT、大商所价格和汇率
+        continue-on-error: true
+        run: python soy-map/scripts/update_prices.py
+
+      - name: 大豆：新闻汇总
+        continue-on-error: true
+        run: |
+          if grep -q '^  \[' soy-map/data/news_auto.js; then
+            python soy-map/scripts/update_news.py
+          else
+            python soy-map/scripts/update_news.py --backfill 2024-12
+          fi
+
       - name: 有实际变化时提交
         run: |
           git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv rubber-map/data/prices.js rubber-map/data/news_auto.js
+          git add soy-map/data/
           # 只改了生成日期不算变化，避免每天空提交
           if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"'; then
             git config user.name "github-actions[bot]"

@@ -2,11 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0; url=rubber-map/">
-<title>Chain</title>
+<title>Chain · 大宗商品供需图谱</title>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<p>正在跳转到 <a href="rubber-map/">天然橡胶供需图谱</a>…</p>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <h1>大宗商品供需图谱</h1>
+      <p class="sub">每个品种一张卡片：粗线是该品种成交量最大的主力合约，统一换算成 美元/吨（周均价）。点击卡片进入该品种的产业链图谱、供需平衡表和行情新闻。</p>
+    </div>
+    <div class="seg" id="range" role="group" aria-label="时间范围">
+      <button data-y="1">1 年</button><button data-y="2">2 年</button><button data-y="5">5 年</button><button data-y="0">全部</button>
+    </div>
+  </div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer class="foot">
+  价格每天北京时间早上 6 点自动更新（GitHub Actions）。品种列表在 <code>commodities.js</code>，加一个品种只需加一行。仅供个人投资研究，行情版权归各交易所所有。
+</footer>
+
+<script src="lib/echarts.min.js"></script>
+<script src="commodities.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
