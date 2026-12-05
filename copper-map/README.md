@@ -17,8 +17,8 @@
 |---|---|---|
 | `data/metrics.js`、`data/flows.js` | 矿产量、精炼消费；流向 | 改 `scripts/build_balance.py` 顶部表格（USGS 每年 1 月、ICSG 每年 4 月和 10 月发布），运行 `python scripts/build_balance.py` |
 | `data/prices.js` | LME、COMEX、沪铜价格和汇率；价差设置 | `scripts/update_prices.py`，每日自动；价差在脚本开头 `SPREAD` 里改 |
-| `data/trade.js` | UN Comtrade 铜精矿（2603，按 25% 折含铜量）、粗铜（7402）、精炼铜（7403） | `scripts/update_trade.py`，每日自动 |
+| `data/trade.js` | UN Comtrade 铜精矿（2603）、粗铜（7402）、精炼铜（7403），按金额 ÷ LME 年均价折含铜量 | `scripts/update_trade.py`，每日自动 |
 | `data/news_auto.js` | 自动汇总新闻 | `scripts/update_news.py`，每日自动；关键词在脚本开头 |
 | `data/news.js`、`alerts.js`、`capacity.js`、`exits.js`、`companies.js` | 人工新闻、预警、在建产能、产能退出、主要企业 | 手动；标【估】的是估算 |
 
-贸易口径（页面「贸易数据」）：各矿山的出口量用平衡表，去向按出口国向 Comtrade 报告的分目的地含铜量比例分配。精矿品位各矿不同，统一按 25% 折算只是近似；废铜贸易（7404）未计入。
+贸易口径（页面「贸易数据」）：各矿山的出口量用平衡表，去向按出口国向 Comtrade 报告的分目的地含铜量比例分配。各国报告的精矿重量口径不一（智利报金属量、多数报毛重），所以用贸易金额 ÷ LME 年均价折算含铜量，是近似；废铜贸易（7404）未计入。
