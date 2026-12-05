@@ -25,6 +25,8 @@
 - [`sugar-map/`](sugar-map/)：白糖（产区 → 出口/本国使用 → 消费地，原糖值）。粗线为 ICE 11 号原糖，价差为糖厂利润、郑糖−ICE。
 - [`beef-map/`](beef-map/)：牛肉（全球，产区 → 出口/本国使用 → 消费地，胴体重）。粗线为芝商所活牛，价差为育肥场利润。
 - [`pork-map/`](pork-map/)：猪肉（中国，龙头猪企和中小养殖户 + 进口 → 生产大区 → 七大区消费）。粗线为大商所生猪，价差为生猪−6×玉米（猪粮比 6:1 盈亏线）。
+- [`chicken-map/`](chicken-map/)：鸡肉（中国，白羽、黄羽龙头和其他养殖户 + 进口 → 生产大区 → 七大区消费）。价格来源待接入。
+- 猪肉、鸡肉的平衡表共用引擎 `shared/py/chainkit/livestock.py`。
 
 ## 自动更新
 - **价格、新闻、进出口**（全部品种）：GitHub Actions（[`.github/workflows/update-trade.yml`](.github/workflows/update-trade.yml)）每天北京时间早上 6 点运行 [`scripts/update_all.py`](scripts/update_all.py)，从新浪财经、雅虎财经、欧洲央行、Google 新闻、UN Comtrade 下载，品种之间并行；进出口是年度数据，7 天内更新过就跳过。有实际变化才提交，网站随之更新。新增品种不用改工作流：有 `xxx-map/scripts/` 就会被自动发现。想立刻更新：仓库 **Actions** →「更新进出口数据」→ **Run workflow**。可选在仓库 Secrets 添加 `COMTRADE_KEY`，额度更大。
