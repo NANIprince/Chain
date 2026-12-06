@@ -15,6 +15,7 @@
 - [`oil-map/`](oil-map/)：原油供需图谱（万桶/日，液体燃料口径）。粗线为 ICE 布伦特，价差为 3-2-1、柴油、汽油裂解价差；周度面板为 EIA 周度库存和炼厂开工率。说明见 [oil-map/README.md](oil-map/README.md)。
 - [`soy-map/`](soy-map/)：大豆供需图谱，和橡胶同一模板。粗线为 CBOT 大豆，价差为大商所盘面压榨毛利。说明见 [soy-map/README.md](soy-map/README.md)。
 - [`rubber-map/`](rubber-map/)：天然橡胶供需图谱。产业链 Sankey 图谱、供需平衡表、周度面板、预警、在建产能和产能退出（净变化）。使用和改数据的方法见 [rubber-map/README.md](rubber-map/README.md)，数据来源见 [rubber-map/data/来源说明.md](rubber-map/data/来源说明.md)。
+- [`gas-map/`](gas-map/)：天然气（产区 → 管道出口 / LNG 出口 / 本国使用 → 消费地，十亿立方米）。粗线为荷兰 TTF，另有美国 Henry Hub、日本 LNG 进口均价，价差为 TTF−Henry Hub（美国 LNG 出口套利）、亚洲−欧洲。
 - [`coal-map/`](coal-map/)：动力煤（产区 → 出口/本国使用 → 电厂）。粗线为国家统计局旬度山西优混 5500 大卡（数据不足时用纽卡斯尔月度），价差为煤电价差、国内−进口到岸估算。平衡表：`scripts/build_balance.py`（IEA、REQ）。
 - [`cokingcoal-map/`](cokingcoal-map/)：焦煤（产区 → 出口/本国使用 → 焦化厂）。粗线为大商所焦煤，价差为焦化盘面利润。
 - [`aluminium-map/`](aluminium-map/)：铝（铝土矿 → 氧化铝厂 → 电解铝厂 → 消费地，原铝当量）。粗线为 LME 三个月期铝，价差为沪伦、沪铝−1.93×氧化铝。

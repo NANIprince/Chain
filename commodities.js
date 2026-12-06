@@ -21,7 +21,8 @@ window.CHAIN_COMMODITIES = [
     chain: "智利、秘鲁、刚果（金）矿山 + 再生铜 → 精矿/阴极铜出口 → 中国等精炼消费地 → 电网、建筑、家电、交通", accent: "#b06a3b" },
   { id: "oil", name: "原油", category: "能源", en: "Crude oil", unit: "美元/桶", path: "oil-map/", ns: "OIL", prices: "oil-map/data/prices.js", news: ["oil-map/data/news.js", "oil-map/data/news_auto.js"],
     chain: "美国、沙特、俄罗斯等产区 → 出口/本国使用 → 中美欧等消费地 → 汽油、柴油、航煤、石化原料", accent: "#1b2733" },
-  // ---- 建设中 ----
+  { id: "gas", name: "天然气", category: "能源", en: "Natural gas", unit: "美元/百万英热", path: "gas-map/", ns: "GAS", prices: "gas-map/data/prices.js", news: ["gas-map/data/news.js", "gas-map/data/news_auto.js"],
+    chain: "美国、俄罗斯、卡塔尔、澳大利亚产区 → 管道出口 / LNG 出口 / 本国使用 → 欧盟、中国、日韩等消费地", accent: "#2f4a5c" },
   { id: "coal", name: "动力煤", en: "Thermal coal", category: "能源", path: "coal-map/", ns: "COAL", prices: "coal-map/data/prices.js", news: ["coal-map/data/news.js", "coal-map/data/news_auto.js"],
     chain: "印尼、澳大利亚、俄罗斯、中国、印度矿区 → 出口/本国使用 → 电厂、工业锅炉", accent: "#33302b" },
   { id: "cokingcoal", name: "焦煤", en: "Coking coal", category: "能源", path: "cokingcoal-map/", ns: "CKC", prices: "cokingcoal-map/data/prices.js", news: ["cokingcoal-map/data/news.js", "cokingcoal-map/data/news_auto.js"],
@@ -49,7 +50,7 @@ window.CHAIN_COMMODITIES = [
 ];
 // 首页分类的顺序和一句话说明
 window.CHAIN_CATEGORIES = [
-  ["能源", "原油、煤炭"],
+  ["能源", "原油、天然气、煤炭"],
   ["金属", "有色、黑色和电池金属"],
   ["谷物油籽", "饲料、口粮和油脂原料"],
   ["软商品", "热带作物和纤维"],
