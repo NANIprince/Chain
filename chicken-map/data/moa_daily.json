@@ -1,6 +1,6 @@
 {
 "note": "农业农村部《农产品批发价格 200 指数》全国农产品批发市场日均价，元/公斤；由 scripts/update_prices.py 维护",
-"next_page": 0,
+"next_page": 31,
 "backfill_done": false,
 "prices": {
 "2026-12-04": {
