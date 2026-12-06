@@ -41,11 +41,11 @@ window.CHAIN_COMMODITIES = [
   { id: "sugar", name: "白糖", en: "Sugar", category: "软商品", path: "sugar-map/", ns: "SUGAR", prices: "sugar-map/data/prices.js", news: ["sugar-map/data/news.js", "sugar-map/data/news_auto.js"],
     chain: "巴西、印度、泰国甘蔗 + 欧洲甜菜 → 糖厂 → 出口原糖/白糖 → 精炼厂、消费地", accent: "#6b4a5a" },
   { id: "pork", name: "猪肉", en: "Pork", category: "畜产品", path: "pork-map/", ns: "PORK", prices: "pork-map/data/prices.js", news: ["pork-map/data/news.js", "pork-map/data/news_auto.js"],
-    chain: "牧原、温氏等龙头猪企和中小养殖户 + 进口 → 生产大区 → 七大区消费（屠宰加工为止）", accent: "#7a4a4a" },
+    chain: "牧原、温氏等龙头猪企和中小养殖户 + 进口 → 七大区消费（屠宰加工为止）", accent: "#7a4a4a" },
   { id: "beef", name: "牛肉", en: "Beef", category: "畜产品", path: "beef-map/", ns: "BEEF", prices: "beef-map/data/prices.js", news: ["beef-map/data/news.js", "beef-map/data/news_auto.js"],
     chain: "巴西、美国、澳大利亚、印度产区 → 出口/本国使用 → 中国、美国等消费地（屠宰加工为止）", accent: "#6b3030" },
   { id: "chicken", name: "鸡肉", en: "Chicken", category: "畜产品", path: "chicken-map/", ns: "CHICKEN", prices: "chicken-map/data/prices.js", news: ["chicken-map/data/news.js", "chicken-map/data/news_auto.js"],
-    chain: "圣农、温氏、立华等肉鸡龙头和中小养殖户 + 进口 → 生产大区 → 七大区消费（屠宰加工为止）", accent: "#8a6a3a" },
+    chain: "圣农、温氏、立华等肉鸡龙头和中小养殖户 + 进口 → 七大区消费（屠宰加工为止）", accent: "#8a6a3a" },
 ];
 // 首页分类的顺序和一句话说明
 window.CHAIN_CATEGORIES = [

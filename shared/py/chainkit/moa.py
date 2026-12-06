@@ -33,6 +33,9 @@ def list_page(page):
         if u not in seen:
             seen.add(u)
             items.append((u, d))
+    if page in (0, 1, 5):   # 诊断：列出这一页所有公告标题（确认每日 200 指数公告的标题写法）
+        titles = [re.sub(r"<[^>]+>|\s", "", html[m.end():m.end() + 200])[:40] for m in re.finditer(r"/t\d{8}_\d+\.html?[\"']", html)]
+        print(f"    诊断：第 {page} 页 {len(titles)} 条：" + " | ".join(titles))
     if page == 0 and dates and not items:   # 网页结构变了：打印一段原文，方便修正
         i = html.find("/t" + dates[0])
         print("    ⚠ 农业农村部最新发布列表没认出 200 指数公告，原文片段：", re.sub(r"\s+", " ", html[max(0, i - 300):i + 400]))
@@ -67,14 +70,17 @@ def daily(cache_path, since, budget=600):
             if d in px or d < since or time.time() - t0 > budget:
                 continue
             try:
-                v = parse(_get(u))
+                html = _get(u)
             except SystemExit:
                 continue
+            v = parse(html)
             if v:
                 px[d] = v
             elif not shown[0]:
                 shown[0] = True
-                print(f"    ⚠ {u} 没认出价格")
+                text = re.sub(r"\s+", "", re.sub(r"<[^>]+>|&nbsp;", "", html))
+                i = text.find("白条鸡")
+                print(f"    ⚠ {u} 没认出价格，原文片段：", text[max(0, i - 200):i + 200] if i >= 0 else text[:400])
             time.sleep(0.2)
 
     page = 0

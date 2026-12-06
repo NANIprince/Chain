@@ -1,4 +1,5 @@
-"""中国畜禽平衡表引擎（猪肉、鸡肉）：养殖主体（龙头企业、中小养殖户）和进口 → 生产大区 → 消费大区。
+"""中国畜禽平衡表引擎（猪肉、鸡肉）：养殖主体（龙头企业、中小养殖户）和进口 → 消费大区。
+内部先按「养殖主体 → 生产大区 → 消费大区」推算跨区调运，输出时合并掉生产大区这一层。
 换算成图谱用的 data/metrics.js 和 data/flows.js（万吨胴体重）。
 
 品种脚本 scripts/build_balance.py 里的设置（大写变量）：
@@ -71,6 +72,22 @@ def main(g):
                 if surplus[r] > 0 and deficit[d] > 0:
                     add(r + "P", d, k, surplus[r] * deficit[d] / tot_d)
 
+    small = [sum(flows.get((sid, r + "P"), [0] * len(K))[k] for r in R) for k in K]
+    # 不画生产大区这一层：把「养殖主体 → 生产大区 → 消费大区」按各生产大区的去向比例合并成「养殖主体 → 消费大区」
+    direct = {}
+    for (a, b), v in flows.items():
+        if b.endswith("P") and b[:-1] in R:
+            outs = {c: w for (x, c), w in flows.items() if x == b}
+            for k in K:
+                tot = sum(w[k] for w in outs.values())
+                for c, w in outs.items():
+                    if tot > 0:
+                        direct.setdefault((a, c), [0.0] * len(K))[k] += v[k] * w[k] / tot
+        elif not (a.endswith("P") and a[:-1] in R):
+            direct.setdefault((a, b), [0.0] * len(K))
+            direct[(a, b)] = [x + y for x, y in zip(direct[(a, b)], v)]
+    flows = direct
+
     R1 = lambda v: round(v, 1)
     today = datetime.date.today().isoformat()
     data = os.path.join(C.ROOT, "data")
@@ -81,7 +98,7 @@ def main(g):
         f.write(f"{C.NS}.flows = [\n" + "".join("  " + json.dumps(r, ensure_ascii=False) + ",\n" for r in rows) + "];\n")
     for fm, t in firms.items():
         metrics.append([fm, "产量", *[R1(x) for x in t], C.FIRMS[fm][3]])
-    metrics.append([sid, "产量", *[R1(sum(flows.get((sid, r + "P"), [0] * len(K))[k] for r in R)) for k in K], snote])
+    metrics.append([sid, "产量", *[R1(v) for v in small], snote])
     for i, (_, sh, note) in C.IMPORTS.items():
         metrics.append([i, "产量", *[R1(N["进口"][k] * sh[k]) for k in K], "进口量，来源国比例见说明；" + note])
     for r, (name, provs) in R.items():
@@ -90,7 +107,6 @@ def main(g):
         metrics.append([eid, "需求", *[R1(v) for v in N["出口"]], enote])
     with open(os.path.join(data, "metrics.js"), "w", encoding="utf-8") as f:
         f.write("// 指标表：一行 = 某节点某指标在各期的数值（单位：万吨胴体重）。列：节点id, 指标, " + ", ".join(C.PERIODS) + ", 来源/备注\n" + "\n".join(head) + "\n")
-        f.write("// 养殖主体和进口的「产量」放在第一层，生产大区不重复计产量。\n")
         f.write(f"{C.NS}.metrics = [\n" + "".join("  " + json.dumps(r, ensure_ascii=False) + ",\n" for r in metrics) + "];\n")
     print(f"完成：data/flows.js（{len(rows)} 条）、data/metrics.js（{len(metrics)} 条）")
     for k, p in enumerate(C.PERIODS):
