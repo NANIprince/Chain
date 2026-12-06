@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-ns="OIL" data-key="oil" style="--top:#1b2733">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>原油供需图谱</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../shared/style.css">
 </head>
 <body>
 <header class="top">
@@ -54,7 +54,7 @@
 </main>
 
 <footer class="foot">
-  数据文件在 <code>data/</code> 文件夹：<code>meta.js</code> 设置 · <code>nodes.js</code> 节点 · <code>flows.js</code> 流向 · <code>metrics.js</code> 产量/库存等 · <code>companies.js</code> 主要企业 · <code>calendar.js</code> 农时 · <code>capacity.js</code> 在建产能 · <code>exits.js</code> 产能退出 · <code>alerts.js</code> 供给/需求/政策预警 · <code>weekly.js</code> 周度面板 · <code>trade.js</code> 进出口（由 <code>scripts/update_trade.py</code> 生成）· <code>prices.js</code> 价格 · <code>news.js</code> 人工新闻 · <code>news_auto.js</code> 自动汇总新闻。改完保存后刷新页面。
+  数据文件在 <code>data/</code> 文件夹：<code>meta.js</code> 设置 · <code>nodes.js</code> 节点 · <code>flows.js</code> 流向 · <code>metrics.js</code> 产量/库存等 · <code>companies.js</code> 主要企业 · <code>calendar.js</code> 农时 · <code>capacity.js</code> 在建产能 · <code>exits.js</code> 产能退出 · <code>alerts.js</code> 供给/需求/政策预警 · <code>weekly.js</code> 周度面板 · <code>trade.js</code> 进出口（由 <code>scripts/update_trade.py</code> 生成）· <code>prices.js</code> 价格 · <code>news.js</code> 人工新闻 · <code>news_auto.js</code> 自动汇总新闻。改完保存后刷新页面。页面程序和样式是所有品种共用的，在仓库根目录的 <code>shared/</code> 文件夹。
 </footer>
 
 <script src="../lib/echarts.min.js"></script>
@@ -72,7 +72,8 @@
 <script src="data/prices.js"></script>
 <script src="data/news.js"></script>
 <script src="data/news_auto.js"></script>
-<script src="price.js"></script>
-<script src="app.js"></script>
+<script src="../shared/units.js"></script>
+<script src="../shared/price.js"></script>
+<script src="../shared/app.js"></script>
 </body>
 </html>

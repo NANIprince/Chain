@@ -9,6 +9,9 @@ RUBBER.priceSeries = [
   ["BR", "上期所 BR 丁二烯橡胶主力（去税）", "元/吨", "cny_vat", "价差", "上海期货交易所，新浪财经主力连续日线；2023-07 上市"],
   ["NR", "INE 20号胶 NR 主力", "元/吨", "cny", "隐藏", "上海国际能源交易中心，新浪财经主力连续日线；2019-08 上市，保税不含税价"],
 ];
+RUBBER.priceSpread = [{"id": "RU−BR", "name": "RU − BR（天然胶 − 丁二烯橡胶）", "legs": [["RU", 1], ["BR", -1]], "kpiLabel": "RU − BR 价差", "kpiNote": "天然胶减丁二烯橡胶", "note": "BR（顺丁橡胶）是轮胎配方里替代天然胶最多的合成胶，成本跟着丁二烯和原油走；RU − BR 价差走阔时轮胎厂会多用合成胶，压制天然胶需求，收窄时相反。"}];
+RUBBER.priceSpreadAxis = "RU − BR 价差 美元/吨（天然胶减合成胶，价差越大，轮胎厂越倾向多用合成胶）";
+RUBBER.priceText = {"mainLabel": "成交量最大的上期所 RU", "kpiLabel": "RU 主力", "taxToggle": true};
 RUBBER.priceFx = ["CNY"];
 RUBBER.prices = [
   ["2015-01-05", 13365, null, null, 6.22],

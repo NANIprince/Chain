@@ -1,9 +1,16 @@
-name: 更新进出口、价格和新闻数据（橡胶、大豆、铜、原油）
+name: 更新进出口、价格和新闻数据（全部品种）
 
+# 每天自动运行 scripts/update_all.py：各品种的价格、新闻每天更新；进出口（UN Comtrade 年度数据）7 天内更新过就跳过。
+# 品种之间并行，一个品种或一个来源失败不影响其他。新增品种不需要改这个文件：有 xxx-map/scripts/ 就会被自动发现。
 on:
   schedule:
     - cron: "0 22 * * *"   # 每天 UTC 22:00（北京时间早上 6 点）
   workflow_dispatch:        # 也可以在 Actions 页面手动运行
+    inputs:
+      only:
+        description: "只更新这些品种（空格分隔，如 corn wheat；留空 = 全部）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -15,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -23,98 +30,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 从 UN Comtrade 下载数据
+      - name: 更新全部品种（价格、进出口、周度数据、新闻）并重建首页摘要
         env:
           COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}   # 可选：在仓库 Secrets 里添加后自动使用
-        continue-on-error: true   # 一个来源失败不影响另一个
-        run: python rubber-map/scripts/update_trade.py
-
-      - name: 下载橡胶期货价格和汇率（新浪财经、欧洲央行）
-        continue-on-error: true
-        run: python rubber-map/scripts/update_prices.py
-
-      - name: 汇总橡胶新闻（Google 新闻 / 必应新闻 RSS）
-        continue-on-error: true
-        run: |
-          # 还没有自动新闻时，先从 2024-12 起按月回补一次
-          if grep -q '^  \[' rubber-map/data/news_auto.js; then
-            python rubber-map/scripts/update_news.py
-          else
-            python rubber-map/scripts/update_news.py --backfill 2024-12
-          fi
-
-      - name: 大豆：UN Comtrade 进出口
-        env:
-          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
-        continue-on-error: true
-        run: python soy-map/scripts/update_trade.py
-
-      - name: 大豆：CBOT、大商所价格和汇率
-        continue-on-error: true
-        run: python soy-map/scripts/update_prices.py
-
-      - name: 大豆：新闻汇总
-        continue-on-error: true
-        run: |
-          if grep -q '^  \[' soy-map/data/news_auto.js; then
-            python soy-map/scripts/update_news.py
-          else
-            python soy-map/scripts/update_news.py --backfill 2024-12
-          fi
-
-      - name: 铜：UN Comtrade 进出口
-        env:
-          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
-        continue-on-error: true
-        run: python copper-map/scripts/update_trade.py
-
-      - name: 铜：LME、COMEX、沪铜价格和汇率
-        continue-on-error: true
-        run: python copper-map/scripts/update_prices.py
-
-      - name: 铜：新闻汇总
-        continue-on-error: true
-        run: |
-          if grep -q '^  \[' copper-map/data/news_auto.js; then
-            python copper-map/scripts/update_news.py
-          else
-            python copper-map/scripts/update_news.py --backfill 2024-12
-          fi
-
-      - name: 原油：UN Comtrade 进出口
-        env:
-          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
-        continue-on-error: true
-        run: python oil-map/scripts/update_trade.py
-
-      - name: 原油：布伦特、WTI、上海原油价格和汇率
-        continue-on-error: true
-        run: python oil-map/scripts/update_prices.py
-
-      - name: 原油：EIA 周度库存和炼厂开工率
-        env:
           EIA_KEY: ${{ secrets.EIA_KEY }}
-        continue-on-error: true
-        run: python oil-map/scripts/update_weekly.py
-
-      - name: 原油：新闻汇总
-        continue-on-error: true
-        run: |
-          if grep -q '^  \[' oil-map/data/news_auto.js; then
-            python oil-map/scripts/update_news.py
-          else
-            python oil-map/scripts/update_news.py --backfill 2024-12
-          fi
+          ONLY: ${{ github.event.inputs.only }}
+        run: python scripts/update_all.py ${ONLY:+--only $ONLY}
 
       - name: 有实际变化时提交
         run: |
-          git add rubber-map/data/trade.js rubber-map/data/trade_raw.csv rubber-map/data/prices.js rubber-map/data/news_auto.js
-          git add soy-map/data/ copper-map/data/ oil-map/data/
+          git add -- *-map/data/ home-data.js
           # 只改了生成日期不算变化，避免每天空提交
-          if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"'; then
+          if git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -vqE '生成日期|"fetched"|"generated"'; then
             git config user.name "github-actions[bot]"
             git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
             git commit -m "自动更新数据 $(date -u +%F)"
+            # 运行期间分支上有新提交时：数据文件以这次抓到的为准（-X theirs），再按合并后的数据重建首页摘要
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+            python scripts/build_home.py
+            git add home-data.js
+            git diff --cached --quiet || git commit -m "重建首页摘要"
             git push
           else
             echo "数据没有变化，不提交。"

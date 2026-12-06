@@ -12,8 +12,9 @@
   <div class="top-in">
     <div>
       <h1>大宗商品供需图谱</h1>
-      <p class="sub">每个品种一张卡片：粗线是该品种成交量最大的主力合约，统一换算成美元（周均价，按吨计；原油按桶计）。点击卡片进入该品种的产业链图谱、供需平衡表和行情新闻。</p>
+      <p class="sub">按能源、金属、谷物油籽、软商品、畜产品分类，每个品种一张卡片：粗线是该品种的基准合约，统一换算成美元（周均价，按吨计；原油按桶计）。点击卡片进入该品种的产业链图谱、供需平衡表和行情新闻。红框卡片表示价格异动：某个价格最近一天涨跌超过三个月常态波动的 2.5 倍，或最近 5 天的波动率超过常态的 2 倍（国内主力合约须有同品种其他价格同向确认，排除换月跳空）。</p>
     </div>
+    <div class="seg" id="cats" role="group" aria-label="分类"></div>
     <div class="seg" id="range" role="group" aria-label="时间范围">
       <button data-y="1">1 年</button><button data-y="2">2 年</button><button data-y="5">5 年</button><button data-y="0">全部</button>
     </div>
@@ -28,6 +29,8 @@
 
 <script src="lib/echarts.min.js"></script>
 <script src="commodities.js"></script>
+<script src="home-data.js"></script>
+<script src="shared/units.js"></script>
 <script src="home.js"></script>
 </body>
 </html>
