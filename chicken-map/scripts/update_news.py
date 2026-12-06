@@ -34,7 +34,7 @@ NODES = [  # 关键词 → 图谱节点
     (r"圣农|Sunner", "SN"), (r"温氏|Wens", "WSJ"), (r"立华", "LHG"), (r"新希望|六和|New Hope", "XXWL"), (r"正大|CP Group|Charoen", "ZDJ"),
     (r"仙坛", "XT"), (r"凤祥", "FX"), (r"益客|春雪|民和|益生|大成", "SM"),
     (r"巴西|Brazil", "IBR"), (r"俄罗斯|Russia", "IRU"), (r"泰国|Thailand|Thai", "ITH"), (r"美国|U\.?S\.?\b|American", "IUS"),
-    (r"山东|福建|江苏", "HDP"), (r"辽宁|吉林|黑龙江|东北", "DBP"), (r"广东|广西", "HN"), (r"出口|export", "EXO"),
+    (r"山东|福建|江苏", "HD"), (r"辽宁|吉林|黑龙江|东北", "DB"), (r"广东|广西", "HN"), (r"出口|export", "EXO"),
 ]
 
 if __name__ == "__main__":
