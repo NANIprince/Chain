@@ -28,7 +28,7 @@ window.CHAIN_COMMODITIES = [
   { id: "cokingcoal", name: "焦煤", en: "Coking coal", category: "能源", path: "cokingcoal-map/", ns: "CKC", prices: "cokingcoal-map/data/prices.js", news: ["cokingcoal-map/data/news.js", "cokingcoal-map/data/news_auto.js"],
     chain: "中国、澳大利亚、蒙古、俄罗斯、美国矿区 → 出口/本国使用 → 焦化厂", accent: "#3b3340" },
   { id: "aluminium", name: "铝", en: "Aluminium", category: "金属", path: "aluminium-map/", ns: "AL", prices: "aluminium-map/data/prices.js", news: ["aluminium-map/data/news.js", "aluminium-map/data/news_auto.js"],
-    chain: "中国、印度、海湾、俄罗斯等电解铝产区 → 出口 / 本国使用 → 原铝消费地（铝加工厂）", accent: "#4a5560" },
+    chain: "几内亚、澳大利亚、中国等铝原料（铝土矿+氧化铝，折原铝）→ 各地电解铝 → 出口 / 本国使用 → 原铝消费地（铝加工厂）", accent: "#4a5560" },
   { id: "ironore", name: "铁矿石", en: "Iron ore", category: "金属", path: "ironore-map/", ns: "FE", prices: "ironore-map/data/prices.js", news: ["ironore-map/data/news.js", "ironore-map/data/news_auto.js"],
     chain: "澳大利亚、巴西矿山 → 海运出口 → 中国等港口库存 → 钢厂高炉", accent: "#5a2e24" },
   { id: "lithium", name: "锂", en: "Lithium", category: "金属", path: "lithium-map/", ns: "LI", prices: "lithium-map/data/prices.js", news: ["lithium-map/data/news.js", "lithium-map/data/news_auto.js"],

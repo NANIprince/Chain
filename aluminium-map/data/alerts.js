@@ -4,7 +4,7 @@ AL.alerts = [
   ["供给", "航运", "高", "GCS", "海湾", "霍尔木兹海峡间歇关闭，海湾国家电解铝减产超 140 万吨", "2026-03-01", "2027-03-31",
    "S&P Global：1-9 月全球原铝产量同比 −1%，2026 年短缺约 100 万吨；LME 库存 23.8 万吨为 1990 年以来最低，鹿特丹升水 560-600 美元/吨。EGA 预计 2027 年一季度恢复满产",
    "https://www.spglobal.com/energy/en/news-research/latest-news/metals/102126-lme-week-aluminum-sector-sees-power-costs-key-to-riding-electrification-trends"],
-  ["供给", "政策", "高", "CNS", "几内亚", "几内亚收紧铝土矿开采：吊销阿联酋 EGA 子公司 GAC 等采矿证", "2025-08-01", null,
+  ["供给", "政策", "高", "GNB,CNB", "几内亚", "几内亚收紧铝土矿开采：吊销阿联酋 EGA 子公司 GAC 等采矿证", "2025-08-01", null,
    "中国 2025 年进口铝土矿 2.005 亿吨，74% 来自几内亚。推断：几内亚政策变化直接影响中国氧化铝原料成本",
    "https://www.alcircle.com/news/gacc-china-s-bauxite-imports-jump-26-yoy-in-2025-117034"],
   ["供给", "政策", "中", "CNS", "中国", "中国电解铝产能上限 4500 万吨/年，已基本满产", "2017-01-01", null,

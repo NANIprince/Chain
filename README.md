@@ -18,7 +18,7 @@
 - [`gas-map/`](gas-map/)：天然气（产区 → 管道出口 / LNG 出口 / 本国使用 → 消费地，十亿立方米）。粗线为荷兰 TTF，另有美国 Henry Hub、日本 LNG 进口均价，价差为 TTF−Henry Hub（美国 LNG 出口套利）、亚洲−欧洲。
 - [`coal-map/`](coal-map/)：动力煤（产区 → 出口/本国使用 → 电厂）。粗线为国家统计局旬度山西优混 5500 大卡（数据不足时用纽卡斯尔月度），价差为煤电价差、国内−进口到岸估算。平衡表：`scripts/build_balance.py`（IEA、REQ）。
 - [`cokingcoal-map/`](cokingcoal-map/)：焦煤（产区 → 出口/本国使用 → 焦化厂）。粗线为大商所焦煤，价差为焦化盘面利润。
-- [`aluminium-map/`](aluminium-map/)：铝（电解铝产区 → 出口/本国使用 → 原铝消费地）。粗线为 LME 三个月期铝，价差为沪伦、沪铝−1.93×氧化铝。
+- [`aluminium-map/`](aluminium-map/)：铝（铝：铝土矿+氧化铝合并 → 电解铝 → 出口/本国使用 → 原铝消费地）。粗线为 LME 三个月期铝，价差为沪伦、沪铝−1.93×氧化铝。
 - [`ironore-map/`](ironore-map/)：铁矿石（产区 → 出口/本国使用 → 钢厂）。粗线为 SGX 62% 铁矿石（备用芝商所同指数合约），价差为大连−新加坡、螺纹钢盘面利润。
 - [`lithium-map/`](lithium-map/)：锂（资源产区 → 出口/本国使用 → 消费地，碳酸锂当量）。粗线为广期所碳酸锂。
 - [`corn-map/`](corn-map/)、[`wheat-map/`](wheat-map/)：玉米、小麦（WASDE 平衡表，产区 → 出口/本国使用 → 消费地 → 饲用/食用/工业）。粗线为 CBOT 玉米、CBOT 小麦。
