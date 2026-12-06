@@ -2,8 +2,7 @@
 从农业农村部官网「最新发布」栏目（www.moa.gov.cn/xw/zxfb/）逐页找这条每日公告，打开正文取价格。
 结果缓存在调用方给的 json 文件里：{"prices": {日期: {品名: 元/公斤}}}。这个栏目只保留最近的公告，没法回补历史，靠每天运行往后累积。
 
-另有 weekly()：农业农村部畜牧兽医局每周《畜产品和饲料集贸市场价格情况》（全国 500 个县集贸市场，生猪专题「监测数据」栏目，
-按年月分目录，可以回补历史），取鸡肉、活鸡、白条鸡、猪肉、生猪、仔猪、玉米、豆粕等周均价（元/公斤）。
+另有 weekly()：农业农村部畜牧兽医局每周《畜产品和饲料集贸市场价格情况》（全国 500 个县集贸市场，畜牧兽医局网站「监测预警」栏目，逐页回补历史），取鸡肉、活鸡、白条鸡、猪肉、生猪、仔猪、玉米、豆粕等周均价（元/公斤）。
 官网在境外偶尔打不开；本机抓不到时在 GitHub Actions 上运行。"""
 import json, re, time
 from .common import get
@@ -95,8 +94,9 @@ def daily(cache_path, since, budget=600):
     return px
 
 
-WEEKLY = "https://www.moa.gov.cn/ztzl/szcpxx/jdsj/{y}/{y}{m:02d}/"
+WEEKLY_LISTS = ["http://www.xmsyj.moa.gov.cn/jcyj/index{page}.htm", "http://www.xmsyj.moa.gov.cn/jcyj/index{page}.html"]
 WEEKLY_ITEMS = ["鸡肉", "活鸡", "白条鸡", "猪肉", "生猪", "仔猪", "玉米", "豆粕", "鸡蛋", "牛肉", "羊肉"]
+WEEKLY_TITLE = re.compile(r"集贸市场价格|价格情况|生猪和猪肉价格|生猪产品价格")
 
 
 def parse_weekly(html):
@@ -110,66 +110,82 @@ def parse_weekly(html):
 
 
 def weekly(cache_path, since, budget=400):
-    """按月目录抓每周集贸市场价格。缓存 {"prices": {发布日期: {品名: 元/公斤}}, "months": [已抓完的月份]}；当月和上月每次重抓。"""
+    """农业农村部畜牧兽医局「监测预警」栏目逐页抓每周集贸市场价格。缓存 {"prices": {发布日期: {品名: 元/公斤}}, "next_page", "backfill_done"}。"""
     t0 = time.time()
     try:
         cache = json.load(open(cache_path, encoding="utf-8"))
     except (OSError, ValueError):
         cache = {}
-    px, months = cache.get("prices", {}), set(cache.get("months", []))
+    px, nxt, done = cache.get("prices", {}), cache.get("next_page", 0), cache.get("backfill_done", False)
+    if not px:
+        nxt, done = 0, False
     before, shown = len(px), [False]
-    import datetime
-    today = datetime.date.today()
-    y, m = int(since[:4]), int(since[5:7])
-    todo = []
-    while (y, m) <= (today.year, today.month):
-        todo.append((y, m))
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-    recent = {f"{a}-{b:02d}" for a, b in todo[-2:]}
-    for y, m in reversed(todo):   # 新的月份先抓
-        key = f"{y}-{m:02d}"
-        if (key in months and key not in recent) or time.time() - t0 > budget:
-            continue
-        url = WEEKLY.format(y=y, m=m)
-        try:
-            html = _get(url)
-        except SystemExit as e:
-            print(f"    农业农村部监测数据 {key} 目录打不开：{e}")
-            continue
-        links = []
-        for mm in re.finditer(r"""href=["']([^"']*?t(\d{8})_(\d+)\.html?)["']""", html):
-            near = re.sub(r"<[^>]+>|\s", "", html[mm.end():mm.end() + 200])[:60]
-            u = mm.group(1)
-            if u.startswith("./"):
-                u = url + u[2:]
-            elif not u.startswith("http"):
-                u = url + u.lstrip("/") if not u.startswith("/") else "https://www.moa.gov.cn" + u
-            links.append((u, mm.group(2), near))
-        if not shown[0]:
-            shown[0] = True
-            print(f"    诊断：{key} 目录 {len(links)} 条：" + " | ".join(n for _, _, n in links[:12]))
-        ok = True
-        for u, d8, near in links:
-            d = f"{d8[:4]}-{d8[4:6]}-{d8[6:]}"
-            if d in px or time.time() - t0 > budget:
-                ok = ok and d in px
+    base = [None]
+
+    def page_items(page):
+        urls = [base[0]] if base[0] else WEEKLY_LISTS
+        for tpl in urls:
+            url = tpl.format(page="" if page == 0 else f"_{page}")
+            try:
+                html = _get(url)
+            except SystemExit as e:
+                if page == 0:
+                    print(f"    畜牧兽医局监测预警 {url} 打不开：{e}")
                 continue
-            if not re.search(r"集贸市场|价格情况|价格监测", near):
+            base[0] = tpl
+            root = url.rsplit("/", 1)[0] + "/"
+            out, dates = [], []
+            for mm in re.finditer(r"""href=["']([^"']*?t(\d{8})_(\d+)\.html?)["']""", html):
+                near = re.sub(r"<[^>]+>|\s", "", html[mm.end():mm.end() + 200])[:60]
+                u = mm.group(1)
+                u = u if u.startswith("http") else ("http://www.xmsyj.moa.gov.cn" + u if u.startswith("/") else root + u.lstrip("./"))
+                d = f"{mm.group(2)[:4]}-{mm.group(2)[4:6]}-{mm.group(2)[6:]}"
+                dates.append(d)
+                if WEEKLY_TITLE.search(near):
+                    out.append((u, d, near))
+            if page == 0 and not shown[0]:
+                shown[0] = True
+                titles = [re.sub(r"<[^>]+>|\s", "", html[m.end():m.end() + 200])[:40] for m in re.finditer(r"t\d{8}_\d+\.html?[\"']", html)]
+                print(f"    诊断：{url} {len(titles)} 条：" + " | ".join(titles[:25]))
+            return dates, out
+        return [], []
+
+    def grab(items):
+        for u, d, near in items:
+            if d in px or d < since or time.time() - t0 > budget:
                 continue
             try:
-                v = parse_weekly(_get(u))
+                html = _get(u)
             except SystemExit:
-                ok = False
                 continue
+            v = parse_weekly(html)
             if v:
                 px[d] = v
             elif len(px) == before:
-                print(f"    ⚠ {u} 没认出周度价格（标题：{near}）")
+                text = re.sub(r"\s+", "", re.sub(r"<[^>]+>|&nbsp;", "", html))
+                i = text.find("鸡")
+                print(f"    ⚠ {u}（{near}）没认出周度价格，原文片段：", text[max(0, i - 150):i + 250] if i >= 0 else text[:300])
             time.sleep(0.2)
-        if ok:
-            months.add(key)
+
+    page = 0
+    while page < 10 and time.time() - t0 < budget:
+        dates, items = page_items(page)
+        grab(items)
+        if not dates or (px and any(d in px for _, d, _ in items)):
+            break
+        page += 1
+    if not done and px and time.time() - t0 < budget:
+        page = max(nxt, page)
+        while time.time() - t0 < budget:
+            dates, items = page_items(page)
+            grab(items)
+            if not dates or min(dates) < since:
+                done = True
+                break
+            page += 1
+        nxt = page
     json.dump({"note": "农业农村部畜牧兽医局《畜产品和饲料集贸市场价格情况》全国 500 个县集贸市场周均价，元/公斤，日期为发布日；由 scripts/update_prices.py 维护",
-               "months": sorted(months), "prices": dict(sorted(px.items()))},
+               "next_page": nxt, "backfill_done": done, "prices": dict(sorted(px.items()))},
               open(cache_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    print(f"    农业农村部周度集贸市场价格：已有 {before} 周，新增 {len(px) - before} 周，用时 {time.time() - t0:.0f} 秒")
+    print(f"    农业农村部周度集贸市场价格：已有 {before} 周，新增 {len(px) - before} 周，回补{'完成' if done else f'到第 {nxt} 页'}，用时 {time.time() - t0:.0f} 秒")
     return px
