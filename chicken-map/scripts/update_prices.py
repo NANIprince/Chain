@@ -4,7 +4,6 @@
 
 作用：中国没有肉鸡期货。主线用农业农村部每周全国 500 个县集贸市场鸡肉价格（可回补历史，缓存在 data/moa_weekly.json），
       另有每日《农产品批发价格 200 指数》白条鸡批发价（缓存在 data/moa_daily.json，只能逐日累积），和大商所玉米、豆粕主力（算饲料毛利），写入 data/prices.js。
-      农业农村部数据从官网逐页抓取并缓存在 data/moa_daily.json，第一次运行只能回补一部分，之后每次接着往前补。
 
 用法（在 chicken-map 文件夹里打开终端）：
     python scripts/update_prices.py
