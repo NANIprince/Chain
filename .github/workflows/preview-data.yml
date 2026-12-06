@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PREVIEW: "pork chicken"
+  PREVIEW: "gas"
 
 jobs:
   update:

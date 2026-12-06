@@ -21,17 +21,18 @@ window.CHAIN_COMMODITIES = [
     chain: "智利、秘鲁、刚果（金）矿山 + 再生铜 → 精矿/阴极铜出口 → 中国等精炼消费地 → 电网、建筑、家电、交通", accent: "#b06a3b" },
   { id: "oil", name: "原油", category: "能源", en: "Crude oil", unit: "美元/桶", path: "oil-map/", ns: "OIL", prices: "oil-map/data/prices.js", news: ["oil-map/data/news.js", "oil-map/data/news_auto.js"],
     chain: "美国、沙特、俄罗斯等产区 → 出口/本国使用 → 中美欧等消费地 → 汽油、柴油、航煤、石化原料", accent: "#1b2733" },
-  // ---- 建设中 ----
+  { id: "gas", name: "天然气", category: "能源", en: "Natural gas", unit: "美元/百万英热", path: "gas-map/", ns: "GAS", prices: "gas-map/data/prices.js", news: ["gas-map/data/news.js", "gas-map/data/news_auto.js"],
+    chain: "美国、俄罗斯、卡塔尔、澳大利亚产区 → 管道出口 / LNG 出口 / 本国使用 → 欧盟、中国、日韩等消费地", accent: "#2f4a5c" },
   { id: "coal", name: "动力煤", en: "Thermal coal", category: "能源", path: "coal-map/", ns: "COAL", prices: "coal-map/data/prices.js", news: ["coal-map/data/news.js", "coal-map/data/news_auto.js"],
     chain: "印尼、澳大利亚、俄罗斯、中国、印度矿区 → 出口/本国使用 → 电厂、工业锅炉", accent: "#33302b" },
   { id: "cokingcoal", name: "焦煤", en: "Coking coal", category: "能源", path: "cokingcoal-map/", ns: "CKC", prices: "cokingcoal-map/data/prices.js", news: ["cokingcoal-map/data/news.js", "cokingcoal-map/data/news_auto.js"],
     chain: "中国、澳大利亚、蒙古、俄罗斯、美国矿区 → 出口/本国使用 → 焦化厂", accent: "#3b3340" },
   { id: "aluminium", name: "铝", en: "Aluminium", category: "金属", path: "aluminium-map/", ns: "AL", prices: "aluminium-map/data/prices.js", news: ["aluminium-map/data/news.js", "aluminium-map/data/news_auto.js"],
-    chain: "几内亚、澳大利亚铝土矿 → 氧化铝厂 → 电解铝厂 → 原铝消费地（铝加工厂）", accent: "#4a5560" },
+    chain: "几内亚、澳大利亚、中国等铝原料（铝土矿+氧化铝，折原铝）→ 各地电解铝 → 出口 / 本国使用 → 原铝消费地（铝加工厂）", accent: "#4a5560" },
   { id: "ironore", name: "铁矿石", en: "Iron ore", category: "金属", path: "ironore-map/", ns: "FE", prices: "ironore-map/data/prices.js", news: ["ironore-map/data/news.js", "ironore-map/data/news_auto.js"],
     chain: "澳大利亚、巴西矿山 → 海运出口 → 中国等港口库存 → 钢厂高炉", accent: "#5a2e24" },
   { id: "lithium", name: "锂", en: "Lithium", category: "金属", path: "lithium-map/", ns: "LI", prices: "lithium-map/data/prices.js", news: ["lithium-map/data/news.js", "lithium-map/data/news_auto.js"],
-    chain: "澳大利亚锂辉石、智利/阿根廷盐湖、中国锂云母 → 锂盐厂（碳酸锂、氢氧化锂）", accent: "#2f4f5a" },
+    chain: "澳大利亚锂辉石、智利/阿根廷盐湖、中国锂云母等产区 → 出口 / 本国使用 → 锂盐消费地（正极材料厂）", accent: "#2f4f5a" },
   { id: "corn", name: "玉米", en: "Corn", category: "谷物油籽", path: "corn-map/", ns: "CORN", prices: "corn-map/data/prices.js", news: ["corn-map/data/news.js", "corn-map/data/news_auto.js"],
     chain: "美国、巴西、阿根廷、乌克兰产区 → 出口/本国使用 → 饲料厂、淀粉厂、乙醇厂", accent: "#8a6d12" },
   { id: "wheat", name: "小麦", en: "Wheat", category: "谷物油籽", path: "wheat-map/", ns: "WHEAT", prices: "wheat-map/data/prices.js", news: ["wheat-map/data/news.js", "wheat-map/data/news_auto.js"],
@@ -49,7 +50,7 @@ window.CHAIN_COMMODITIES = [
 ];
 // 首页分类的顺序和一句话说明
 window.CHAIN_CATEGORIES = [
-  ["能源", "原油、煤炭"],
+  ["能源", "原油、天然气、煤炭"],
   ["金属", "有色、黑色和电池金属"],
   ["谷物油籽", "饲料、口粮和油脂原料"],
   ["软商品", "热带作物和纤维"],

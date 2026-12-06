@@ -1,6 +1,6 @@
 // 指标表：一行 = 某节点某指标在各期的数值（单位：万吨碳酸锂当量 LCE）
 // 列：节点id, 指标, 2024, 2025, 2026F, 来源/备注
-// 由 scripts/build_balance.py 生成（2026-12-05）。消费地缺口约等于该地库存变化（含产业链各环节库存）和统计差。
+// 由 scripts/build_balance.py 生成（2026-12-06）。消费地缺口约等于该地库存变化（含产业链各环节库存）和统计差。
 // USGS 锂：https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf
 // S&P Global 2026-10：https://www.spglobal.com/energy/en/news-research/latest-news/metals/102926-china-lithium-market-braces-for-2027-surplus-as-demand-growth-slows
 LI.metrics = [

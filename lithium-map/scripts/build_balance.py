@@ -8,7 +8,8 @@
     python scripts/build_balance.py
 
 只用 Python 自带库。单位：表格是千吨锂金属量（t Li ÷ 1000），图谱用万吨碳酸锂当量（LCE，1 吨锂 = 5.323 吨碳酸锂）。
-链条：矿山和盐湖 → 锂盐厂（碳酸锂、氢氧化锂）→ 锂盐消费地（正极材料、电池厂等）为止；电池和整车算下游。
+链条：资源产区（矿山和盐湖）→ 出口 / 本国使用 → 锂盐消费地（正极材料、电池厂等）为止；电池和整车算下游。
+      内部按「资源 → 锂盐厂 → 消费地」的比例推算，图上合并成出口和本国使用（锂精矿运到中国加工后再卖给中国以外客户的，算出口）。
 数据来源：
   矿产量：USGS《Mineral Commodity Summaries 2026》锂（2024 实际、2025 估计）；
           2026F 世界合计按 S&P Global CERA「2027 年供应约 250 万吨 LCE、同比 +26.8%」倒推约 197 万吨 LCE（≈ 37 万吨锂），分国为估算【估】
@@ -66,6 +67,8 @@ TO_USE = {
     "AUR": {"KR": 0.40, "JP": 0.30, "US": 0.20, "ROW": 0.10},
     "OTR": {"KR": 0.25, "JP": 0.15, "US": 0.30, "EU": 0.30},
 }
+# 资源产区 → 本国消费地（到这里的算「本国使用」，其余算「出口」）
+HOME = {"CNP": "CN", "OTP": "ROW"}
 # 锂消费（千吨锂）；「其他地区」= 世界 − 列出各地
 WORLD_USE = [220.0, 263.0, 372.0]
 USE = {
@@ -101,6 +104,20 @@ def main():
         for c, f in TO_USE[r].items():
             for k in K:
                 agg.setdefault((r, c), [0.0] * 3)[k] += vals[k] * f
+    # 合并成「资源产区 → 出口 / 本国使用 → 消费地」：资源经锂盐厂最终到各消费地的量，到本国消费地的算本国使用，其余算出口
+    direct = {}
+    for (m, r), v in agg.items():
+        if m in mine:
+            for c, f in TO_USE[r].items():
+                for k in K:
+                    direct.setdefault((m, c), [0.0] * 3)[k] += v[k] * f
+    out = {}
+    for (m, c), v in direct.items():
+        mid = "HOM" if HOME.get(m) == c else "EXP"
+        for a, b in ((m, mid), (mid, c)):
+            out.setdefault((a, b), [0.0] * 3)
+            out[(a, b)] = [x + y for x, y in zip(out[(a, b)], v)]
+    agg = {(a, b): v for (a, b), v in out.items() if b in use or a in mine}
     flows = [[a, b, *[W(x) for x in v]] for (a, b), v in agg.items() if max(v) > 0]
 
     today = datetime.date.today().isoformat()

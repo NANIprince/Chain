@@ -33,7 +33,7 @@ CATS = {
 TOPIC = re.compile(r"电解铝|氧化铝|铝土矿|铝锭|铝价|沪铝|铝业|铝厂|alumin|bauxite", re.I)
 NOISE = re.compile(news.BASE_NOISE + r"|铝合金门窗|铝箔纸|阿尔茨海默|aluminum foil recipe|aluminium-free|deodorant", re.I)
 NODES = [  # 关键词 → 图谱节点
-    (r"几内亚|Guinea|Boké|博凯|Simandou", "GNB"), (r"澳大利亚|Australia|Queensland|Western Australia", "AUA"), (r"巴西|Brazil|Alunorte|Hydro", "BRA"),
+    (r"几内亚|Guinea|Boké|博凯|Simandou", "GNB"), (r"澳大利亚|Australia|Queensland|Western Australia", "AUB"), (r"巴西|Brazil|Alunorte|Hydro", "BRB"),
     (r"云南|内蒙古|新疆|山东|宏桥|中铝|Chalco|Hongqiao", "CNS"), (r"中国|China|Chinese|沪铝|上期所", "CN"), (r"印度|India|Hindalco|Vedanta|NALCO", "INS"),
     (r"俄铝|俄罗斯|Rusal|Russia", "RUS"), (r"阿联酋|巴林|沙特|卡塔尔|阿曼|海湾|EGA|Alba|Ma'aden|Qatalum|Hormuz|霍尔木兹|Gulf|UAE|Bahrain|Saudi", "GCS"),
     (r"加拿大|Canada|Quebec|魁北克", "CAS"), (r"挪威|冰岛|Norway|Iceland|Europe|欧洲|欧盟|EU\b|Spain|西班牙", "EU"),

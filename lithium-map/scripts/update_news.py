@@ -36,7 +36,7 @@ NODES = [  # 关键词 → 图谱节点
     (r"澳大利亚|Australia|Pilbara|Greenbushes|Mineral Resources|Liontown|IGO", "AUP"), (r"智利|Chile|SQM|Codelco|Atacama|阿塔卡马", "CLP"),
     (r"阿根廷|Argentina|Salar|Rio Tinto lithium|Arcadium", "ARP"), (r"津巴布韦|Zimbabwe|Bikita|Arcadia", "ZWP"), (r"巴西|Brazil|Sigma", "BRP"),
     (r"马里|Mali|Goulamina|尼日利亚|Nigeria|纳米比亚|Namibia", "AFP"), (r"加拿大|Canada|Quebec", "CAP"),
-    (r"宜春|枧下窝|江西|青海|西藏|四川|Jiangxi|Qinghai|Sichuan|Yichun", "CNP"), (r"赣锋|天齐|Ganfeng|Tianqi|锂盐|碳酸锂|lithium carbonate|hydroxide|氢氧化锂", "CNR"),
+    (r"宜春|枧下窝|江西|青海|西藏|四川|Jiangxi|Qinghai|Sichuan|Yichun", "CNP"), (r"赣锋|天齐|Ganfeng|Tianqi|锂盐|碳酸锂|lithium carbonate|hydroxide|氢氧化锂", "CN"),
     (r"宁德时代|CATL|比亚迪|BYD|中国|China|Chinese|储能", "CN"), (r"韩国|Korea|LG Energy|POSCO|EcoPro|SK On|Samsung SDI", "KR"), (r"日本|Japan|Panasonic|Sumitomo", "JP"),
     (r"美国|U\.?S\.?\b|United States|Albemarle|雅保|Thacker Pass", "US"), (r"欧盟|Europe|EU\b|Germany|德国", "EU"),
 ]
