@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-06。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 OIL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 OIL.newsAuto = [
@@ -213,4 +213,5 @@ OIL.newsAuto = [
   ["2026-11-25", "供应", "Forget OPEC+ Output Hike – Duration of Hormuz Disruption is What Matters", "", "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTTJ1MTdibjFKMmhEUjlCWWl3cVNoejJBMjJMNjA2c0FvT19lOTRUZEFkWHY5T1JrS2ZjMEthRmdnUXdkd09oeXQ4UUtSbTQ5SE4wSW9UVGVjU0p1UFNhLS1FYzVPbUxDakNfUHcwY0U5b0xObXBaLTl6bElGZHptbzRUX0lkNGVKcVBXMnp0U1pIQ1hTVmNGeE42X1ExSzBVd3c?oc=5", "", "EnergyNow.com", 8],
   ["2026-12-01", "供应", "Pemex Halts All Salina Cruz Refinery Plants After Chiapas Earthquake; Past Restarts Slipped", "", "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVkFSRFc2NVBHR2xzTUZ1c05CaWZWT0JSUFhKeVJnQWg0N195aEItUVNIcTUyc0ttdEx1T3hCdjh0QnpLWE50eWQ1S21lbEFWNE43MldlOU80OEJNVG4za0N1ZXU4OXBfQ2M5ZWFsVmpqcGktTnBVQldjZnN3dHB0RWEzVl9KdFQzcWJVQ1VzOEQ4TU8xbFBEWjZmYWxFcF9ReW52RjMtb3BGQi1IZWFvUkUwQ19tRjlpU1RuTWZqalktUEF4UDV6SkhWUl9TMERXNFJ3cDJsajhxN2h1SlE?oc=5", "CN", "Tech Times", 7],
   ["2026-12-01", "供应", "法兴银行：2026年霍尔木兹中断后海湾油流恢复至55%，原油韧性凸显", "", "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1fNktabFFwdVBBU3pfTDZMdHFHX1VwQWJOS2Z1OUg1Sk8xQmIySzZHVHk2QUU4UzRXWExfY2FSZXRfMDFHbHBES3VZUFAtLTV1OEZCci10TmRjekpLVnFoUWgwOGc?oc=5", "", "证券之星", 6],
+  ["2026-12-07", "宏观", "伊朗终战期间出口约60亿美元原油，“大部分或运往中国”", "", "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdFlVNzZoRkdEOS1uQkJjb2tsc0U0U1ZNVEZXaWVLLW9JWTh2VEgwSHJlRFRITUZXUTRkaU9EX0FId0N2emdDdnB0Z2E4VVNFcHNKX0Fld1pJUHo2VDdYdDhMSVhpY2ZHN1BSY3VJTVJpNHhYZXFaM05mSjFtbzloM2tVcVE3MWN4OWVLeUR1U1lsTF9NZmo1T09yY0N1UElo?oc=5", "CN,IRP", "朝鮮日報中文版", 5],
 ];
