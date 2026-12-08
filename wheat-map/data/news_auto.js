@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 WHEAT.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 WHEAT.newsAuto = [
@@ -209,4 +209,5 @@ WHEAT.newsAuto = [
   ["2026-12-04", "供应", "GrainCorp (ASX:GNC): Wheat Tenders, Russian Exports and the Australian Harvest", "", "https://news.google.com/rss/articles/CBMiswFBVV95cUxNLVJCNkxBdjZTZFZMWFlQb3Z5NllMTlFyUktqNGNCalB5XzRud3I5LTNhS1FGZjRRUnpFUVRfaE1SNERlaUoxekhVcVJaZ05RN1JpOFNWazVfUzBpR0tsc1BLbTlkX3dhVlRxTjI2U3M4N3N5NWV6LWNWeExoS0pYSF90YnVxMWkxOFdQcS02S3AtUl83WTJaeUZDNjdpMXUzVzdUY1lkVFhJYi01RlFOZ29Qaw?oc=5", "AUP,RUP", "Kalkine", 9],
   ["2026-12-04", "供应", "Drier Weather Speeds Up Kansas Wheat Harvest Progress Amid Drought-Driven Yield Challenges", "", "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdEZXb2FYRFV5VzBwSFlfUFRHX18zemdYTkNvZklxazlhWjVyWUs1RW05VnoxS1V5elQtREE0OFktZHhseG5ma25iUVFsalVReXJ6ZlFtQlZLUnpLMEk4bXVyX0otbTY5Q3BRaUF4M2ZBLXVMSW94Y3k0ZS1WVmZQUGsya0t5ZzhTbGg2SGJpNWc2M283ci1iQThfT1FQa1lla2VVdDEtMkV6dDd3N0pwQWF2czl5UE9QYklGTUZjSU9uZ1lwcksycmZldlFOQQ?oc=5", "USP", "Oklahoma Farm Report", 8],
   ["2026-12-07", "供应", "Strong El Niño may boost wheat, cut global food supply", "", "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWkwxcHdiSDNRSzBiT2E3bVFWalpKcU40UEZyZm1rZDhNLVFoZ3lvQllrb0dkU0MzQ0MzTHcwTG80ajdmRVJhYnBCQzJqTDJza1EwZnNCbHhHX01tcHFQVkJCbkdHcVVxVVgxSHk2TVpkdHZfWk0xVDNORnd4cVE3WHBHUURNWFFSVW5Kc1BqRXl6aUo2YkJvckhvOA?oc=5", "", "Farm Progress", 7],
+  ["2026-12-07", "供应", "Afghanistan will need nearly 2 mln tons of wheat imports despite a larger harvest", "", "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeHhaT0VYNHduREZQQm16bEc5a1c2QnlOZGFMSzBRVkpnc3Jqb2pXczBVVzlnajJ3WktIc2N1a3E0Qm40SDgtZFF4MXJNUUl6NWxzRGdtNWFHV1B5a3U0aVBxY0ZJVkh5ekpfa0lyRWFBS2ViWjh5VDd1NURJZlJublZmSVY5eGs0MWVBQnpraVhldnZSbWEyUFZLNWJ2VTRmNm15YVBBRm9CYWltNkpWU1pLZE5LSHlR?oc=5", "", "УкрАгроКонсалт", 9],
 ];

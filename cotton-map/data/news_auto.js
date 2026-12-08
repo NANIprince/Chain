@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 COTTON.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 COTTON.newsAuto = [
@@ -122,4 +122,6 @@ COTTON.newsAuto = [
   ["2026-11-25", "需求", "Cotton Market Outlook: Global Mill Demand and Australia’s Smaller Crop in Focus", "", "https://news.google.com/rss/articles/CBMiuwFBVV95cUxONTh3LW40QmVnREMxX2RQUk1WX0lPSUwweWZiQWdiX2dmZFRSeW50WGRRVGJ6ZmxRNFZycS1BUXpIY2o1Ykp1SVZPR09fV3FFS3ltdmtoODkzU1FYNHV1YjFjV2tuM1FBdjl0aDVCWDd3WFJTMGdxdEdkYXdnNlVHZGRkYk9wbnozM3N6cnBqX1dYV1hkRnd0RUI0aUM2OG5aR3diTllFV1daSXBHTWtZM3JLNC1QcERoam93?oc=5", "AUP,USP", "Kalkine", 3],
   ["2026-11-30", "需求", "Cotton Prices India, 30 Nov 2026: Mixed on Weak Mill Demand", "", "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTHRnZlR3aWYyZnhBQ0RuNEFmWlRCZHdNcXg2UVF5b3RSUWZWXzRpN2NuMUhFRWc3UVpDdzMwYVNwTldEcEpFbVlDY01LWFQydnFHVzR4anJFdi1Uc3pNOENiY09QdzhkczRvdjVkTUttcW9fR2d1QUdiUTh1UEpLZGRVVXhHcDFfMVBNamZGZw?oc=5", "INP", "CMB News", 3],
   ["2026-12-05", "市场", "Weekly Market Review: Cotton and Hogs Rally as Wheat Hits a 13-Month Low Ahead of USDA Report", "", "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRnpwYVd1NDdsT2JtS0pVS0xDQ3kxYlByaFRjQzJvVHRyOEgteXRiLUZYd0dpTUZlaVZiR29OX0tfQy0tVk1zWnZ5VjB3YUdFQ3VGeWs3RTNZQnBhU1lBbTZrOUYzNHpWLVo0MVZHb1c2T3JDdHJaOENzV2lfOHA1M1MtbkgtRWN4Tkc2QmdxSlR0OGQyUlJHV1d1S05GU3dDNUtKUEJTNTg2SVBIM1BNTUJwNWdNQjg?oc=5", "", "Ag Bull Trading", 5],
+  ["2026-12-07", "供应", "India's cotton imports set to hit record as El Niño slashes output", "", "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdGNyQUVmMVQzNktGQzhWeU1TWGRhcXZEV1Uybm5SSXc2N1FqcWxkV253aUhUR2o1dFVMaFg0OVFlM3Flek5jSExtdFhkSXRZenlKUkpBaTJQNUhfWmNWeUxHOEZhUUtvTHo4dV9ma2FXV0lsYzhHUTBzVVNpeDRIcXQ5WjJyd1prUG9wSGYwUmU4N19pSUFiQXJjMmNLQmZXdGw1eTUtUmF5QQ?oc=5", "INP", "Reuters", 5],
+  ["2026-12-07", "需求", "India’s Cotton Imports May Hit Record 9.5 Million Tonnes As Domestic Output Falls", "", "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaWNXcnh1clRPalM3M3phcjVCVDBxbThBUXlMQ2wzZUppWlIxcl91MFNOSVR2SjRMa0VsMkZNODRkV2NTOW9tUWwwNjVtd2YtUjZsMU1ra3NQeHhZdTg2ZEpWUV9kMWVkNTRLX283UHA0YUQ0dVlGbF9GZEkxcFhVMXB3eU44VWdqS0NVVllQNktiaGhDTzZIM0ZJLXlSQWF1Yi1OS1RTcEtXY1pPdXZDN2E4NmxEaDNpWDJGaW5QNGNwTm5CcVE?oc=5", "INP", "KNN India", 3],
 ];

@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 RUBBER.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 RUBBER.newsAuto = [
@@ -54,4 +54,5 @@ RUBBER.newsAuto = [
   ["2026-11-27", "宏观", "Over 2,000 Thai products on US tariff exemption list, including durian, rubber and electronics", "", "https://news.google.com/rss/articles/CBMikgJBVV95cUxQcHFsd0x2RjN1S0FJaDV5d3F5TXg4QWQ3V25CekpLTDllMW5kQzNEcUc1VXU5QzQ0X05mNU5HOERfc2Z1QXRSQUNaUXpheFAzNzdWTkxiUEVVVGtRMW5ZOEFkLTB6WXJMVWJSb3Y5eDlSRUdpbGUzNHZlTS1YeUFhSElFMnFucW1rZlNjdGc3d2tkZWdJN0FoQW44ZXVYR2Q1MnlJejhtMU9WaEZQX3gwSnJSOWQ0RDNUbGY1M29EX0ZyUXU1YWIyeGVrbFJza2tZSEJtVV8xb0l6TmxRSmVfWWo5by1fZFFPWXFfbHFKRlVkdTRNOWhvOXBTUzRtUWQtN3BmMzNFdEV3U0pMZkZjZzZB?oc=5", "TH,US", "The Star", 3],
   ["2026-12-02", "政策", "Rubber Traders Demand Review of 10-Year Raw Rubber Export Ban", "", "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XMzhCUmhPZ3J1NE1xUGlRbnc1NG56eGpXOVhnbk9vTGk3RmM0Q2d5TmtrVG14X21VUmFYVklhTUlzQWhLc1BHdk9sUnB6WEh2UDFNUi1KM2VLaVJ50gFcQVVfeXFMTlczOEJSaE9ncnU0TXFQaVFudzU0bnp4alc5WGduT29MaTdGYzRDZ3lOa2tUbXhfbVVSYVhWSWFNSXNBaEtzUEd2T2xScHpYSHZQMU1SLUozZUtpUnk?oc=5", "", "Modern Ghana", 6],
   ["2026-12-02", "政策", "Rubber actors petition Prez Mahama to suspend raw rubber export ban", "", "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU21sYUd1VHlDYzM3LUpfZmJRN1VHOHItelBzdHk4X0N5eXAtRVkxcklOeU45bEY3eU5SNkFSRTFxSXBldDY5X3lwM29Ha1NrR21Mek1KaTQ1ekk4dThvMnBsMGFXbm9CMUdpUGhxMm95RVJvTWpfMGdBclNVVDdyV2Z5Qmt4QnNXOXZSbGRoc2dRZk1ndE5B?oc=5", "", "3News", 6],
+  ["2026-12-08", "政策", "印度对涉华丁基橡胶，作出反倾销终裁", "", "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBtYTRVc2IwZ2FtT0xHUWdqdEg4YmpxUTRHenZtbnl3d0lRYzBObzNiWF9mOVFmMXpSNUI5NTFJYXdJeUg5OXhGaXNIOHVSUQ?oc=5", "IN", "中国轮胎商务网", 5],
 ];

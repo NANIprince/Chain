@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 GAS.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 GAS.newsAuto = [
@@ -192,4 +192,6 @@ GAS.newsAuto = [
   ["2026-11-24", "政策", "能源危机：随着欧盟更严格的制裁即将生效，俄罗斯天然气的大门真的关闭了吗？", "", "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcUIweTktZ2VCcUNXRE1QZlFCNC1SLWNLQ3g1WENqTW1jUlAxSkMtU0xiS3d1QnR5Q2MtQnlhU1JEdllJTXRfay1lc2dSRGRYN0VaYXJYYm9oUWFPdUlhRnBzenZoUTlPNkhHOW9qRmQyZ3BPNmgzQnJKeUgxTmlkR2xVbXRGNS14NmJvX2VLLVdSRE1kcUVBMk5MODB3cVBpSGNjRmZuNmdXOC0tdnhRQzdPb2MxZW04cElLNFFYMi1GcWNnQTBGaVc3eV8tOThlRERz?oc=5", "EU,RUP", "Vietnam.vn", 4],
   ["2026-11-30", "政策", "Russia's LNG Giant Pivots to Asia Ahead of EU Import Ban", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxQR3hNVk5IcW1GZ1NQUFhLdVgxajV6c2NHaDFKYUNXQVB0a2RNNDNOWnBOelU4bVZGRkMzNndfTFF1b2hzaTFrWkJJS3lpSEN3MDE3Z0ZqYS1VWVRLcE5yTnVlOElmdVBCeVpOZ3FiOGxTZXJ3OVhTV0pzajYtT2oyazZTQ1g4VmJIeHBtakpfeF9Hb1F0T3NGbkJycy1WckxmMHpEVGp3WlBCZEQ0MXZfetIBtgFBVV95cUxOZ2ljLVRDS1ZLWl9BUTZTaDB1QzVpRUtPR3IxbWJnakE3aTR2WVNlMHU1NnNzcWZQekQ3d0pudmdHMUhsWkpBaGROZ2RoTTI3Qm5KcHdVbHZ3RXp0by0wdnNOVDJQZVF3azZ4U0hwdks5MUxibzhfd3hiWjFpU280aVgwRnVWQTVkaVlIRWxiYzY3ejg0emJ2ZkZhN21wNkozSHF2NHBFNFNpa0pDYjdWUnR1eGdmZw?oc=5", "EU,RUP", "Crude Oil Prices Today | OilPrice.com", 4],
   ["2026-12-03", "需求", "“EU demand destruction inevitable if cold persists to secure gas”", "", "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYmJmLUdDcDJ4S1VLNGN0WHhROXJxbUFEZDVSQ2wzVlNuRVI0VC1XZTNLM3pHZU9zZlkwbDJvRnp5UnJ5cmVFeW5hZWtWM0l2cUNodVF1NDRuYkowRlZ4LWZEWmxnLVRzZ2xSMmwzRUpWUV9wY0lUaDRXMXdpd213Q092bHpVdUY3cVIyLUNDS1dzLUFvYzJvOUVPZ1YwbjljcFJTa0pB?oc=5", "EU", "montelnews", 5],
+  ["2026-12-07", "政策", "The EU is about to impose new sanctions, Russia is losing its LNG 'gold mine' in Europe, and can Asia fill the void?", "", "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdUROQndWWWREeldIbGJuXzE2NmxGSUFwNDA4aVk1WE1BdW40TXV4TWVvWUMtc04yZVQyUXlQNzRzNVlqNzBBSUZoU1p5MGw0Rzlubm9QS1JCZmZWS3pFMWdZVzB2RkltbWN5bWxIelJ6bmdSQjFwNFNTQ3loRWZxTXl5OEsxMWdtWElOeXJLNnFKX2EwUl9JVVdTUXB3ZnFNUnA4SW96VG5jb2VDSV94bm5nalBpTS1kZXc?oc=5", "EU,RUP", "Vietnam.vn", 4],
+  ["2026-12-07", "供应", "Qatar Brings LNG Tankers Into Hormuz Despite Shipping Slowdown", "", "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSVFmSDFRemJEREhkQVBYZzN6VUhYeEh3QUUtY1A0VVQzcS12RVhDb2pXYnp1dVMwdnFOVEhiVUw4QUVIalhLc1pQeXl4em5RTTJ1NHlfbnFtQlByTUtPc0xra0gxbUhjd0MxRGxSS25KejdoN1R4Y3JsRm9FRnhqSGQ2Tnhyc3Nsc21YNFdiRC1SOUpXa2c0Ug?oc=5", "QAP", "EnergyNow.com", 4],
 ];

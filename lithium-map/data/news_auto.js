@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 LI.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 LI.newsAuto = [
@@ -158,4 +158,6 @@ LI.newsAuto = [
   ["2026-11-26", "政策", "Zimbabwe raw lithium export ban hits processing roadblock", "", "https://news.google.com/rss/articles/CBMiogFBVV95cUxPb3hqaWdmbGpVOExvMUgxcV82T005bzM2OGhQSTNyeFRLRVMtSjJLVnRVTklsSi1jV1pZMnc2Vm9ldFF4X09FcE9wZDdIV20tTkh6dE1CdlNtY2owNEFkQ29weFNqNHJodG1qV0t2WXhERTY3TTJtSGFjTWdvbjFhV2cxSE5HbFg4UG5Lc1p5NWxCb2NySjdDamtqc1RhclkxNXc?oc=5", "ZWP", "African Business", 4],
   ["2026-12-02", "需求", "三星SDI在美首次出货磷酸铁锂储能系统“SBB 2.0”，加速开拓北美市场- 阿视亚经济", "", "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0b1NaU3puR3h3bXZfN0ZOckxaNEtfaUhWOTU1WGU5Nkl1cHJ2ME0zZTJzLWFhekdVdDZDX0w0a2p0bENfN3ZSa1FaOFE4QlBoRk9QWVFXcUVOSDFpVl9VeEgtZWtFUQ?oc=5", "CN", "아시아경제", 5],
   ["2026-12-02", "供应", "Core Lithium’s production restart points to leaner path for ASX lithium developers", "", "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQ0ZCeXVfLWhjaFNPOTJUNUlMNEdra3RsVV9URmR1WjZ3R1BKOHlBQ1ZCcHloQ01nZXN0ZU1UMlRGeUFvRzk3dUJnVUVxZ1VjTXFzQ1FBV0ZWS0ZGdXNyZHdGd29RVkg2bWNVTGJsQjBLeG9QU3NfWHhUSE9tbHhBMnlZU2FVTHN5WEl2YVFrU1AyMzUwRW44Y2s0RmFleW5sbkVyYUwwdEtvYzlwRGNGV29FbHhEeUEy?oc=5", "", "Stockhead", 5],
+  ["2026-12-07", "供应", "Lithium refinery owner to book $3.5b loss on shutdown", "", "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRWtzdjRVeko4SzRXZ0o0S1NIM1BJZDc4ckVZNlNFZnJ4SUZ5WGRldktxdlVOM0NtOERjMWJwOGlNblVuZy1pQl9FRE1FU294c2RFbTMyT0xYSlU3U0ZaT0k1ekdpVHA0U1JJMFVLUlIxLTZmUnRPY0JfQ1cwenNTeURxWmZCb3p2emEtTHpRZkl6bUpwc2NDalhSeENJSVFFX1ZoV1paSzBtR1ZqNXFqTmV2b0tDUXd1b01lSEZWXzZfY1VyYnhYR1k1QnhIMGNweDZ2RVFKYlplY1BtX2w2dWVpLTF1LVpwdDRJ?oc=5", "", "The West Australian", 4],
+  ["2026-12-07", "供应", "Albemarle Announces It Will Not Restart Kemerton Lithium Processing Operations", "", "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMXNwakh3OHZnSXhUcy15VHI0VVZKQ0ZEeU9UdGVHYWRmWXlldmdpYkE4dHZiSDc0Z2hVXzZXNzZydEc5amItVGJTc2JtbklqWmxKRXJBYzhKamZab2RrSjluTHVNWm5oUFJBV0RZMjh2WXdhV1B5LXBacXN0T3lGNE9zRE1HM1BIVWtPTzg2UGlka2R4anNqTURqLUVpTW1GajhRT01OVElQTTV5UzJCNnRNRTdyU1VpZWpfRS1ualh0UFRBUmNKdUxrWWpSSGM?oc=5", "US", "PR Newswire", 3],
 ];

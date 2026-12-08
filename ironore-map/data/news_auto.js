@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-07。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 FE.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 FE.newsAuto = [
@@ -105,4 +105,6 @@ FE.newsAuto = [
   ["2026-11-29", "供应", "里程碑！西芒杜首船矿石发运欧洲", "", "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5vNHRSUmFYa0tyY0d4b1ZXRTlkVWlyUHhVQkZJZmxVTFRXUXFHaHdTMUhabDJfSU1uVHVNZ0ZFN0FXMHJIeFZJVURGUGpXMDVGZkxr?oc=5", "AFP", "Sohu", 5],
   ["2026-11-30", "供应", "Mysteel晚餐：山西仍有48座煤矿停产，全球铁矿石发运量减少", "", "https://news.google.com/rss/articles/CBMiaEFVX3lxTE41NkhSRUtCVXJRa1BQbGRuTHR4eC00NHhFRmhId20tcGxsVE9oLTlOcmpJdUtiaExQUEtRalpQNG51OW8yYlpSdS1NMm5xbXJyOFFuMklqblhPRWNWZ3hZcmxKX2tFaVdr?oc=5", "", "我的钢铁", 6],
   ["2026-12-04", "需求", "Mysteel晚餐：钢厂高炉铁水产量减少，进口铁矿石港库增加", "", "https://news.google.com/rss/articles/CBMiakFVX3lxTFBnTkNFZVBzbVhiVHk4eEl4bkVBTV93LUU0LXJpV1pHRVJGcXJidnF4WVpQYjZwM0ZTaWExT0xwcC01dm43VmcyUm9OM0dYZ1FabjJkRlJFR1BZUC1kWURZZ2Fud3p6RkJGY2c?oc=5", "", "我的钢铁", 4],
+  ["2026-12-07", "供应", "Fortescue (ASX:FMG): What Do Pilbara Shipments, C1 Costs and Iron Bridge Ramp-Up Show?", "", "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb0dtSnBwQjhDN0VNUWJaQWhMTlg3TDdlTzQyMi1VWlZhbWQ4N0JISGFmOC14Mkc2VTBRazZWNFpBY1FjODJoa21rc0I1WVRIa3piRURKRWZCelh3MXZMRFZ0eDAtMkdxblc4U0wtUUR2b25zMTBTRmxEa1o1TWJpTE1CX0FwQWJ6dEk1SmJmTUdEVEFkaWpPZEx5ZWpPd3g4UGJaOUREckczdk9lSElkN3d5Sldrdw?oc=5", "AUP", "Kalkine", 5],
+  ["2026-12-07", "政策", "Fortescue (ASX:FMG): ASX 20 Iron Ore Major Sets a Year-End Deadline for CMRG Talks", "", "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPT3FZSC03YUx6bzdBVWtFX0xCMFVDR0NDdzBudG1fVU5VdnJaOEQ3WFZqUVM3U1RyWElZQ2VHTmJUMENwVFVFZW5xLVJDeFlYaWxGWUZoYl93YXpWUjJuTnREWmxCSldfLVlpeml0c0JZTmlaNGY0T25qYnp4R1V6MU9rYVZNcHExejQ4UGdPRjh0U3ZUUzYteGZadXJKeXhHUThYdjloemtIZmdUOXEtdEEtSmJFdTlJdF9nYTdIdmxWNHM?oc=5", "AUP", "Kalkine Media", 3],
 ];
