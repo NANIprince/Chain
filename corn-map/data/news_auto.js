@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-09。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 CORN.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 CORN.newsAuto = [
@@ -140,4 +140,5 @@ CORN.newsAuto = [
   ["2026-11-30", "供应", "USDA's Final Crop Progress Report to Focus on Corn Harvest and Winter Wheat", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSFZpd2ZHLVFzUlhJSEFoTU9FcXMyaVlJNmFMcUd5R3N5bDRqbktNRXZOVHUwRHhrMjlCcFV5TkVGNGN2dXMwZDBBUC1WZ2NBdHpMdF9tc2tFcWNZTERMMFRSTkJFNGRnbF81UlNGeHZWUGRKUzBUWDJZUGh3RW9MQlRzTFBRQVNhYWdFNS1nZjJVVjE4TnNVWGVIRTV3R3hrMHp3TVo2blBmUXlHd3pEVQ?oc=5", "USP", "AgroLatam", 10],
   ["2026-12-04", "供应", "December WASDE Report: Corn and Wheat Stocks Could Rise as Soybean Demand Strengthens", "", "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeVVWRDk1SThvZmpIQS14TEd5V3YtOFFpU2NRc0F4enV4VlJwbGd0blg2QlowM1ZyTW9TaUt0Z1RUb2xNMFFITTJNQW16ODlwRlU2STlVcFpJUHpqWWYzdWpWTFlYMjNXc2hxSGV5c2Q5ekVKcEZLb09YTDZYb1V4ZXZzeWpLV1JpVFlQWG9Jc194T2tVbnJ0b1hPeDM4MHBQaTdLLVNTR0hORFVlNmZwenBGU05kT1lKLXNTelZB?oc=5", "", "AgroLatam", 6],
   ["2026-12-07", "需求", "Mexico’s Corn Imports Rise as Livestock Demand Expands", "", "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVmtJNVIwVl8tblVzU2ZQWjVvRFl0MmtNSy1HNGJxM0hobWlyM3pQcHJidVdhV21ZWE55bDhQc2J4SDB1eGhoY3RTem5kdEZ0N1RVT0VHUlFTUGdMTnhVZDNKRXAzUmx6V3RYdTJicldkY3lNaFdRbzM2X0txOEJsdVNKbkRSUTByNlNWYk04dHlMOFUwcV9xeVJtR1o?oc=5", "MX", "Mexico Business News", 3],
+  ["2026-12-07", "供应", "Soybeans, corn, wheat all lower to start the week", "", "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcXkxZ2xCODRwSEdwTllfaXZXUjZsUlQ4NXIyci1TOEdiaGtLSm9zLU5CQ0FIUTlaTHZPalZORWZ4VDJiTlVCOHVxeUJsSFVHbHJOU051eG1MZnBTZDFxRVNtT0JyeGhva3hIUnVSRHpWS3J3UEM4b3JNbDZ5UzJxbUhWWWE5WGlZS1E?oc=5", "", "Brownfield Ag News", 4],
 ];

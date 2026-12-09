@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-08。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-09。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 FE.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 FE.newsAuto = [
@@ -102,6 +102,7 @@ FE.newsAuto = [
   ["2026-11-12", "供应", "Simandou’s 120Mt export push: rail and port constraints unpacked for mine planners", "", "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWV9JSVlmY3RTR1pBcVdyNWg1Rk91R3VJOGFMaW5YYlpzLU55dkNOeFJGb0FfRTFjS1owTl9MM0lXQ3hxQVFCVDJpWmFxMWRwVVYwQjVUVGlEekNWWHhoWFVCMDltWUI3cktHQThkMXRoZTFQeTV5cjNCakZDRGZBWm9XZ3I3UjJTbnpPdGNEUG5FV0hCenRPR1lOZUdSam50SFgxb0FLSy1EWmFLaERoMWstUWpidUtMS0FNenpR?oc=5", "AFP", "Geomechanics.io", 4],
   ["2026-11-17", "供应", "Brazil-China freight rates soar up to 65%, forcing Minas Gerais iron ore miners to halt operations", "", "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaE93bHpjZnpoOWk0SGZEUE9Fdy1OYlVhME5YS2w3R0FVUmlwSEV1b09md0JRbXowaDlDUElXT2lFYVNiNWxKMS03bUZBeEdsaV81Y1BrMzRNQnZxTy11a1lCdExEeEVaM0JiQ2k5UVVNZENIRE9xRTFORmNBbkxfbndmdnYzTUZIdS01WUVkUmlESFNnUDgzUkRuSENNM0J1QkJTX0hCaHRHOEYtLTNqeFJrVndPbmZwQW1MeENySHdaR01hU1RRekJxRW9TWGhZ?oc=5", "BRP,CN", "BNamericas", 4],
   ["2026-11-17", "供应", "China's Export Coil Slips to $478.50 as Winter Lull Meets a Flood of Iron Ore", "", "https://news.google.com/rss/articles/CBMitAFBVV95cUxPekRYSjBPcW44V3dkZTk0TmlfZWFGUm0xeDBQQTh1Qk55SGF6Q0dydFpVZkVPR2NRS3RoQ1lRalpNQzNjWnJlLUxmR3l5ZEEyT3A3MDd6bHFleXpyNkJmRUptZTJoTmtPQnJDRGNsZU9BSF96aXJnWFdLVTBCQXRZN05FMkdHN2g2N1g1dUdWbnNjNU1Da3hxZll6LVExWDFrRk5fRS1fZTRxbll5eWZnbFl3RFU?oc=5", "CN", "Kalkine", 4],
+  ["2026-11-24", "需求", "Iron ore and steel demand: Fortescue (ASX:FMG), BHP (ASX:BHP) and Rio Tinto (ASX:RIO)", "", "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZHBrZ3BjNVVzSWRJM0EyaWp1UlNlTjQ5Yzc4c2hVb1NkdGVLaUY2ZmlaelhQT3dWNmtpbl9ENEg1eThmOFJ0ankzRzREOEthOEdENU9KbEp2WlpRblJUR1dBbFJpajk3bGtCQ3IwTzVXYl9ZWjJFVWJCYVk4QmZ3dlJzcXhZUUFCWEp2LWx4amdCTl9ZZXBMdXNuZ0hhaTBNLW03ckVvamV6aEFBLUE?oc=5", "AUP", "Kalkine", 3],
   ["2026-11-29", "供应", "里程碑！西芒杜首船矿石发运欧洲", "", "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5vNHRSUmFYa0tyY0d4b1ZXRTlkVWlyUHhVQkZJZmxVTFRXUXFHaHdTMUhabDJfSU1uVHVNZ0ZFN0FXMHJIeFZJVURGUGpXMDVGZkxr?oc=5", "AFP", "Sohu", 5],
   ["2026-11-30", "供应", "Mysteel晚餐：山西仍有48座煤矿停产，全球铁矿石发运量减少", "", "https://news.google.com/rss/articles/CBMiaEFVX3lxTE41NkhSRUtCVXJRa1BQbGRuTHR4eC00NHhFRmhId20tcGxsVE9oLTlOcmpJdUtiaExQUEtRalpQNG51OW8yYlpSdS1NMm5xbXJyOFFuMklqblhPRWNWZ3hZcmxKX2tFaVdr?oc=5", "", "我的钢铁", 6],
   ["2026-12-04", "需求", "Mysteel晚餐：钢厂高炉铁水产量减少，进口铁矿石港库增加", "", "https://news.google.com/rss/articles/CBMiakFVX3lxTFBnTkNFZVBzbVhiVHk4eEl4bkVBTV93LUU0LXJpV1pHRVJGcXJidnF4WVpQYjZwM0ZTaWExT0xwcC01dm43VmcyUm9OM0dYZ1FabjJkRlJFR1BZUC1kWURZZ2Fud3p6RkJGY2c?oc=5", "", "我的钢铁", 4],
