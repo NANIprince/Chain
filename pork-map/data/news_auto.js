@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-09。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-10。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 PORK.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 PORK.newsAuto = [
@@ -115,5 +115,6 @@ PORK.newsAuto = [
   ["2026-11-27", "供应", "原粮价格向饲料养殖传导，生猪产能出清或于2027年二季度迎盈利拐点", "", "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KVnU2LVBzZmsxRzNQVHQxSy15VXUxX3Njd01WWXU5T1VWYWxjNWZZMTJua29IYWpNV3RoVk5iUkotdTVTaGdJbXB4Wk9uZnJxSmFiSWRn?oc=5", "", "Sohu", 3],
   ["2026-12-01", "政策", "新希望：明年公司能繁母猪存栏目标和生猪出栏量会进一步调减", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9BOGMzWkhtX2xqSHo4bDVQallxOVU5TjBkLTJ0ajlqNVZMZU9aUjk1YmhPX1JEYTNpSmJqQmhxS2VBc2pGTm5sbDN3RlBuNHdTamJycjl0Q2xXdlJSeEtvQg?oc=5", "XXW", "ThePaper.cn", 4],
   ["2026-12-01", "供应", "新希望(000876.SZ)：在养猪业务上，今年自入冬以来到目前为止，疫情形势较为稳定_公司新闻_财经", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1OZHgxUlJ4X0tYWkdiYlpXUnhLMThFckdXNFFrS0VTbXJweTdyd25SUFFtbHoycTNBUTM5bkt0MVZGcmlJWmlka09BV25iOUN4RERpcnYwWmR1V2xPcWZKXw?oc=5", "XXW", "证券之星", 4],
+  ["2026-12-07", "供应", "母猪少了猪价还在9块多，这轮去产能和当年不是一回事", "", "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4zWkRVY0c5Q0c4T1ZLZ3pSRlVZMTBrRVgzSm40aGFlaEtZWFN5Nlg2Ylk1TVBodV82M21lbXctYTJRZjE1a2VhdTlrZ0FFcXB1d293XzVn?oc=5", "", "腾讯新闻", 3],
   ["2026-12-08", "供应", "生猪价格旬度出现回升，养殖端出栏节奏加快调整_公司新闻_财经", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB0SFYxb2VTWTNKcWxCdmhnSnJGVGY2bFhVSDdMUElqUGdMS3dybm0tYlA5V1JYVnVhM19pMGRhMTFGaTZCb1dfLU5VRDI0V3hKTlQwbklub25xeF9SNnZHTg?oc=5", "", "证券之星", 3],
 ];
