@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-10。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-11。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 RUBBER.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 RUBBER.newsAuto = [
@@ -55,4 +55,5 @@ RUBBER.newsAuto = [
   ["2026-12-02", "政策", "Rubber Traders Demand Review of 10-Year Raw Rubber Export Ban", "", "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XMzhCUmhPZ3J1NE1xUGlRbnc1NG56eGpXOVhnbk9vTGk3RmM0Q2d5TmtrVG14X21VUmFYVklhTUlzQWhLc1BHdk9sUnB6WEh2UDFNUi1KM2VLaVJ50gFcQVVfeXFMTlczOEJSaE9ncnU0TXFQaVFudzU0bnp4alc5WGduT29MaTdGYzRDZ3lOa2tUbXhfbVVSYVhWSWFNSXNBaEtzUEd2T2xScHpYSHZQMU1SLUozZUtpUnk?oc=5", "", "Modern Ghana", 6],
   ["2026-12-02", "政策", "Rubber actors petition Prez Mahama to suspend raw rubber export ban", "", "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU21sYUd1VHlDYzM3LUpfZmJRN1VHOHItelBzdHk4X0N5eXAtRVkxcklOeU45bEY3eU5SNkFSRTFxSXBldDY5X3lwM29Ha1NrR21Mek1KaTQ1ekk4dThvMnBsMGFXbm9CMUdpUGhxMm95RVJvTWpfMGdBclNVVDdyV2Z5Qmt4QnNXOXZSbGRoc2dRZk1ndE5B?oc=5", "", "3News", 6],
   ["2026-12-08", "政策", "印度对涉华丁基橡胶，作出反倾销终裁", "", "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBtYTRVc2IwZ2FtT0xHUWdqdEg4YmpxUTRHenZtbnl3d0lRYzBObzNiWF9mOVFmMXpSNUI5NTFJYXdJeUg5OXhGaXNIOHVSUQ?oc=5", "IN", "中国轮胎商务网", 5],
+  ["2026-12-11", "政策", "哈萨克斯坦或获准免征反倾销税进口部分卡车轮胎", "", "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB3WDBGQ1BnOE51bkRZbVBRR3h4V043NGxfLWpRai1QZm1nOFVYMzZyNnMzeC1XVVdsSm5KS1RISEtsc3F2clo2NzA2Y01lMjVoZmtSOHhDRdIBVkFVX3lxTE9RMW5sSGVYc2poc0Q1eUNQVGF5VjV5T2RrUmhiMFF4aHRudlMwSFRlS0FYT0FfU2thT3UxbTR6aERYMVVsLVc4cHRPVkRhZEFETUVmSUNn?oc=5", "", "哈通社", 3],
 ];
