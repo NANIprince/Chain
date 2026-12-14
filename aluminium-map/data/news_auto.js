@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-13。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 AL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 AL.newsAuto = [
@@ -160,4 +160,5 @@ AL.newsAuto = [
   ["2026-12-03", "供应", "Saudi Arabia's PIF takes 25% stake in Red Sea Aluminium project, targeting production in 2027", "", "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQzNuOXBMN3ZTNm80bHFVT3JFbmM2cmhMLTlpTkV2SEMzY3Y0dG02MTN1b0tCWUxpdDZHc1dPQU1jY3BHd0dHbVBCRG51dlE5Z09ENlhuTHBGTWpvbHo0VnUtcnV3czhJNml1WDVSSmJEN09USEVOQlp6b0tYbU9NSDgxZ2ZSSTBRY0wzemhlY0c5QjU2bjhuNkpPS1JVMTFWcXJWbnpfYnNPaGxvZlh6UHJqNUlPeEhhZjNUZGUtWkFiYlFVNFF3?oc=5", "GCS", "AL Circle", 6],
   ["2026-12-07", "供应", "HCC secures ₹2.045 billion Hindalco order for Odisha aluminium smelter expansion", "", "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbUQwTlV0Y1djalQxaGhjZmV4cS0tZEFnR0Vvb1JpMFAwaXJUYjJQRjhDUXRiVV9qQlFLWWlXdzZiYUc3Y3dZRGt6ZGhCU0xBQ2pZZFRZM0xkdVF3NklteUdOSG5sYmdxSUwxeTA3aGlFaktwQUt4RGtLb25TU01BNEN2ZlNsbjZjM1llTDhZSUlJd3B6allLcDdYS0kxY05BT0JaNXNpdjRndzVsMkY4MjRFbzhEd1U?oc=5", "INS", "AL Circle", 3],
   ["2026-12-07", "供应", "EGA fully restarts first potline at Al Taweelah aluminium smelter", "", "https://news.google.com/rss/articles/CBMib0FVX3lxTE1TSElVOEw4VC1SVWZrMkUyUUt3ZVAzVzVMaDljVTNVd1ZhRFNVRkIxLTRzdVFZei1hVkItblFKbEhCMG40TmZkZExBZ2wta042WlZhWDJSTVgwUV9WbDFmT1E5cjFpODBnOXBzWGh5SQ?oc=5", "GCS", "Utilities Middle East", 3],
+  ["2026-12-14", "供应", "Global Aluminium Expansion Projects in 2026: Key Smelter Developments", "", "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR3Z5anRSVjdmTFA3VUlqYU12bE56LU5WaTV1QjdvTjd4WHpJdnVmWDZnT2ZkZ3IyamZZZU1ZaTN0eDJPREhfeVVxSEc1NXZKR2pKSmhIeVBWbkEzMFlkQ2xQTUhlaVZxU016ZEhJbG9xeFhBcnprczcyZHNRVWhsMWtUYVBnVGl3ZDFlRWZ0SGl5ZVBfbEIycm5OYURFUkhCQTRpZHRhYnUwcDdpcXBpNVFFTVpGY3RYMXpGZmxhdTczZVI0R01nXzlrdjFlYThqV0kwdVZ4dUZpRmxrWnJmWDZTR2JKOTRkSExVc0k1M0hrQQ?oc=5", "", "AL Circle", 3],
 ];

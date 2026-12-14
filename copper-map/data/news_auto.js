@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-13。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 CU.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 CU.newsAuto = [
@@ -173,4 +173,6 @@ CU.newsAuto = [
   ["2026-12-02", "市场", "Inventory hits record low, spot premiums surge significantly [SMM South China spot copper]", "", "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPdmFhYXBuRWV5bHlrQ2xSNl81UmthdFpldjlnR3pyM0dVRW9WYWY1VThwTVlVeXE3MGc5S0haT0VocUlVWWwyN2V4Wi1hYXp5Y0wxZXY4OUNLSkgxMUYyWTFjbFc4ZlBxcmhJQnZsaEx4WEZHLVpmdTFDWWV1ckFuREJhWTBISFRiWGw5WE1GSHFQdFRTUWYyR25ucE1wdmRiS2dwMVNyUXVYbU1kWW5HLWROS3ptTlpXOUViQUFPc1JqZ3RpcldQcldtbU9MUzRNMFhZQVA1c2tWX2lnekhvdDFCaWhoTjRidGIzTUNSOW5WajVt?oc=5", "CN", "Shanghai Metals Market", 5],
   ["2026-12-07", "市场", "纽铜库存再刷历史新高", "", "https://news.google.com/rss/articles/CBMickFVX3lxTFBfTkZSZmQwLU01a242VW0tM3kxUGpLSFhNdzNFOHR0X043d1k5RzZwREZ4Z3ZxQ3l5eEtUYVlYQjVNX3Q2a3RwSncyQ2J6dW9Vdkw4aTRnYzd2c3FJU3YwMUJ5UUVGcDQ3UU1iQlRkVWdHUQ?oc=5", "", "上海有色金属网", 5],
   ["2026-12-07", "政策", "Copper’s wild swings: AI bets, US tariffs and supply shortages", "", "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb0p2amo1TWpGQjk1SkN0TzJhQXl5UTh3WEhHS0Z3Q0ZENWZXX1JRVWcxNUx1aDFKRF9LYUNDaUdYNUItWHhhZFozV09rM1l0azFPOU5jeUNsT0QyNjdwSXYzQmF2SzFiNk5iY0J5enBNdEJ5VFZDWHlXMC1CdWtOR3FEX1BtbVFweVhVOVVaSnBXdktDOUZQc3dBUlJOU3hzREloa2RMZ9IBrgFBVV95cUxPdTZhcDlORUdxazNrV3NlUTZyQW9LNXhQcklTM282OVZDRFNVY1VacC01ZHBJTndyRXdycjdPSFNPTXhNTC0tZDVZVllPYW9fM2FjZ0JrVGVLMExfX0NseXdlSEU5Um92WktQRFp4UFNxQjQzZlVCV19tZUhncVRTQWRIVGFmOEEtbUg0ZGpuekQ4ZldUQkY4Nnp2Qm9FWl9LNm5nY0RONEJBU2xRa2c?oc=5", "US", "The Indian Express", 3],
+  ["2026-12-14", "市场", "COMEX铜库存超80万短吨 回流亚洲为何慢半拍", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTE81dVhzOXBZNzhRLTdodURTVVpFeWNoeU10aFBpVG45U3ZSYTJQWUd5UXAxVlA0RmFYU1dGbE5jZEVjWmdhdkgxVlhnNVNJaGV1QS1mMm0zMWd1ZHZUaDY5UA?oc=5", "US", "同花顺财经", 3],
+  ["2026-12-14", "供应", "中国主流铜冶炼企业倡议联合减产10%以上", "", "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LREdMb3p2V3JBRmdGamNiTWQ0TU5fTHRuRTNMSS1SYWR1QktlUmxJQ19iZUh4NGFlLWNkZmRGZzhHZlVOYVU5UER6eTlBN19fczRtXzlwNy1oZ0paTkJzNVg4OFNZckhGVUItUDJmNA?oc=5", "CN", "AAstocks", 3],
 ];

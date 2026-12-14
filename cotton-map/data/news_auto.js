@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-13。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 COTTON.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 COTTON.newsAuto = [
@@ -125,4 +125,5 @@ COTTON.newsAuto = [
   ["2026-12-05", "市场", "Weekly Market Review: Cotton and Hogs Rally as Wheat Hits a 13-Month Low Ahead of USDA Report", "", "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRnpwYVd1NDdsT2JtS0pVS0xDQ3kxYlByaFRjQzJvVHRyOEgteXRiLUZYd0dpTUZlaVZiR29OX0tfQy0tVk1zWnZ5VjB3YUdFQ3VGeWs3RTNZQnBhU1lBbTZrOUYzNHpWLVo0MVZHb1c2T3JDdHJaOENzV2lfOHA1M1MtbkgtRWN4Tkc2QmdxSlR0OGQyUlJHV1d1S05GU3dDNUtKUEJTNTg2SVBIM1BNTUJwNWdNQjg?oc=5", "", "Ag Bull Trading", 5],
   ["2026-12-07", "供应", "India's cotton imports set to hit record as El Niño slashes output", "", "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdGNyQUVmMVQzNktGQzhWeU1TWGRhcXZEV1Uybm5SSXc2N1FqcWxkV253aUhUR2o1dFVMaFg0OVFlM3Flek5jSExtdFhkSXRZenlKUkpBaTJQNUhfWmNWeUxHOEZhUUtvTHo4dV9ma2FXV0lsYzhHUTBzVVNpeDRIcXQ5WjJyd1prUG9wSGYwUmU4N19pSUFiQXJjMmNLQmZXdGw1eTUtUmF5QQ?oc=5", "INP", "Reuters", 5],
   ["2026-12-07", "需求", "India’s Cotton Imports May Hit Record 9.5 Million Tonnes As Domestic Output Falls", "", "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaWNXcnh1clRPalM3M3phcjVCVDBxbThBUXlMQ2wzZUppWlIxcl91MFNOSVR2SjRMa0VsMkZNODRkV2NTOW9tUWwwNjVtd2YtUjZsMU1ra3NQeHhZdTg2ZEpWUV9kMWVkNTRLX283UHA0YUQ0dVlGbF9GZEkxcFhVMXB3eU44VWdqS0NVVllQNktiaGhDTzZIM0ZJLXlSQWF1Yi1OS1RTcEtXY1pPdXZDN2E4NmxEaDNpWDJGaW5QNGNwTm5CcVE?oc=5", "INP", "KNN India", 3],
+  ["2026-12-14", "市场", "ACSA, USDA peg Australian cotton crop at 3.5Mb plus", "", "https://news.google.com/rss/articles/CBMijgFBVV95cUxPN241cUtVTlNXMkgwN2ptdS1kWEJqNm9RZzdPTzRqVzZFNWhSVFpEYWJ2VldDWndEV284VjVpTTJEZlBWaHZwQlJpU1hlc2xKLWlYZzU4YXBkTnVUNEdQTWtVWjlSc1d0bnJFWHA3NV8zeWFTMjdkV3Y5UkFnQkw1eGt3QlVmMHM3ZTFFSkNR?oc=5", "AUP,USP", "Grain Central", 3],
 ];
