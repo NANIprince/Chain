@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-15。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 SUGAR.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 SUGAR.newsAuto = [
@@ -148,4 +148,5 @@ SUGAR.newsAuto = [
   ["2026-12-07", "政策", "Centre allots additional 1 LMT December sugar quota to Uttar Pradesh mills", "", "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaEg0dnhwVnJuMlZoeHo5cmY3ZlExeTVtTUFGQVdTUVZOWURWb3dlZm9RNUwzbFV6Wjh5Z2piQlJrMUk3YUFRMEp6VWwtUFBoY0RsWk9MUDlEV1M5MlItZUlEa0gyTVZ5OUZqQURzZk41aFhydTktRDZCckY2R1lITkc3OXRFX01lWkhsMGVnZzBVS0pFRmRnV0NjSm40bFhwNjNpMg?oc=5", "INP", "ChiniMandi", 4],
   ["2026-12-07", "政策", "Sugar Cane Prices Brazil, 7 Dec 2026: EUR 0.511/kg FOB", "", "https://news.google.com/rss/articles/CBMimgFBVV95cUxOd0Rpb0JLQWhJbS1UV0tmYnFPZW4tN0U2VDNPWFRSWDRqc3Q2T3B3TFVDay1DZnBnSnhGQWVCUUUtRmVRNnUwTUFYb1FKT0YwbVV2cjBQcEduQVlOMWFCeUg3bXFvMW1Wbnk0dHV0OXItNU52Z3Y0NEVpNXRBQTBTUzJxLTRyM2dCS0gxWkdTb3VlM1o1THRFRlF3?oc=5", "BRP", "CMB News", 3],
   ["2026-12-14", "政策", "ISMA's Ballani warns of mounting financial stress as sugar industry faces tough year amid ethanol diversion curbs", "", "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVXkzZ1lKYno3bDltNWY4OGxDZEpZUmFvbnpJT3FUY2NfUGZZcVhsTDdMZFFrdXYxNm5paGdTaUZUTkVOODRXZGJlQWRwUFl0a2h4d3A2eGE5TXhzUWtKaDZDeTJHUWdFSy1aQ3M0aGxVZ09GYkF5ZmJfSm5FQXVQdEYzMm5IalE4UlZlcmluZGJoNGRHTDR2S3lIQU5NLW5maHhoa0VfTHNGMmhxR0M3bkRVN2xNYVdMUjFQcjJKQ2s1QkRZZDBOQ04tRVFuWG12NFBnZVk4cw?oc=5", "INP", "ChiniMandi", 3],
+  ["2026-12-15", "供应", "Sugar output hits 9.77 mn tonnes amid early crushing, no ethanol diversion", "", "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVHMyUlFIRTQtbUxmZTVzYkdPY25EeHlDZlVJRm9zNFV0ZGJNQS03Q2RzalBzVVVZVk1OVFU1SVBBR0l4cWhtQm1ENkktd2dNcWl4UGQ1ZlpEUmgyY1c5OFNzRmktdVZJOGw3akw4NTcxZDZfMk5LcUZ5NXhnbVVmY1A5b0luZ293VTV4NFZNU2dTbXJxQ1RqUEI5UFlMNkJzSlRMakRlV3ZFYUp5RURfZ3VkdEUyY0N3Qm8wb1ljVXJoS1VicDJOd0ZrR2hqNEJGaGhxVNIB2gFBVV95cUxQdUhqLTEzTEoxOTJyaFRUaG5iZnBhUUlldWhMTjZEcU92SUY4V0JnQXB4d2k0Z2Nwd0xsUXJKZkxpbGZWQkU4aUEyYkdOMkVNaXBDbm9NVS03dld3aWZrX1BfZWo0ck9FTlpLT2l6eXpublEtS3dVaUxXVGhCZnlhTDhsUDkzSjN6eXgxbTMweUEwSzVNaHBud1Jua0E3N1RQcDJfQ0w1bDJTd1l2dDlOeXVNeUlKWEYtSDVfMEJPU1N4WHBYb0QzUGZhME41Ukp0MkRvNks1VnJHZw?oc=5", "", "Business Standard", 5],
 ];

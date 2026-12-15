@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-15。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 BEEF.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 BEEF.newsAuto = [
@@ -176,4 +176,6 @@ BEEF.newsAuto = [
   ["2026-12-01", "供应", "Free Beef Cattle Dashboards Put Real-Time Market, Drought and Trade Data at Producers’ Fingertips", "", "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZktfN0dhRlhncGIzX1A1cGlPZWJudFpnNExveGVBX3hVUWlNanVxRmtYMVhYSEpPNHM4dDI3V0V4MUtQTkdlM19vcnZpNWsxd29ERVktanA5NXg2THVRQWRvRldncThmR1pjLTlIT2c2R1MxNXhROERjMDhBOUk4czIxY0NXYjNhRGhQWVNFWF9tSUZULV9JMUEwR1owbmNnVUhZN2RMOGpFRmFCUUlwRXBrYm5sRUg3V3BIZ3lB?oc=5", "", "Drovers Magazine", 3],
   ["2026-12-09", "政策", "Mexico Suspends Cattle Exports to US Through Agua Prieta Station After Suspect Animal Test", "", "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzJDcTFtN1ZFZUxJb3NqS2dsY0x5Ul9wS1JCNkFhVHFfMWtjTFdKc2NQMnFWajZsenN6bGRRTXJxRmN2cXVhenBZLXlDX3NjTUt1SFVIaXNWRmtORDJHVGQ1VFdKdWp5QmJVMFhiRXJqb3pNeEpETExBLWxEQ2NkWk5nS1pSTEV5?oc=5", "MXP,US", "Wisevoter", 4],
   ["2026-12-09", "供应", "FMD scare disrupts Mexican cattle imports to US as rebuild tightens numbers", "", "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZU9WZ2Jpb1ltY3pDZGRUY3VTRWp3NmxxNmxLdUk2Y2xfbk5LQUVVanFha0pmRGpialpBaFpWdkI1Vnh5NUhEeWxWanRtNU5tMG1hdmxJbnlXSEdFMTFneU9qVlNuQkh3T1lyejRxNFNicFQ0OWtqaUhWa1JXMjhRSnQ3b3ZoTmR5NGZybktpT0ZhRDd0dHBaRW1tdW5tRlNmaUZiMXU4dEc?oc=5", "US", "Farm Weekly", 4],
+  ["2026-12-14", "供应", "USDA Plans to Reopen Del Rio to Mexican Cattle Jan. 25, the First Texas Port Since Screwworm Closures", "", "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVjVLWVZ3RERWazRWYVJEcEJ4TXZMZ3VmUXkzdXM4NUEyTDl6Y1plQzVSLU1FVlZRYUZLWWVSbC0za2JWQlNPYlJBRG00czcwcXBUajhuQ1F4Zkt5cXNTa2laTVEtdXJkU3A5LUdsakNXSFVIYzdsYkltTmx4UjlDTUdIX0FTRUF0RlNxVTJ3?oc=5", "MXP", "The Texas Dispatch", 4],
+  ["2026-12-14", "供应", "U.S. is reopening a Texas port to Mexican cattle despite screwworm surge", "", "https://news.google.com/rss/articles/CBMie0FVX3lxTE5uY3VTWmR3aEZmTmthdjNObDhOUkRCTzFURl9mMmxTY3JaQ2dRWVp4ZC1VYTVzbjEzNzRHbVFKSWljNktFbFQ1cnNYQWl1NGM0ejA2eVQ0cWRDQmMxSmlTYW9NNzl5a3ZuNnZnXzdhMFAwdGZ6WXpkUlZKSQ?oc=5", "MXP,US", "Quartz", 4],
 ];

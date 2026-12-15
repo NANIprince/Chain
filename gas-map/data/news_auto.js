@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-15。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 GAS.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 GAS.newsAuto = [
@@ -195,4 +195,5 @@ GAS.newsAuto = [
   ["2026-12-07", "政策", "The EU is about to impose new sanctions, Russia is losing its LNG 'gold mine' in Europe, and can Asia fill the void?", "", "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdUROQndWWWREeldIbGJuXzE2NmxGSUFwNDA4aVk1WE1BdW40TXV4TWVvWUMtc04yZVQyUXlQNzRzNVlqNzBBSUZoU1p5MGw0Rzlubm9QS1JCZmZWS3pFMWdZVzB2RkltbWN5bWxIelJ6bmdSQjFwNFNTQ3loRWZxTXl5OEsxMWdtWElOeXJLNnFKX2EwUl9JVVdTUXB3ZnFNUnA4SW96VG5jb2VDSV94bm5nalBpTS1kZXc?oc=5", "EU,RUP", "Vietnam.vn", 4],
   ["2026-12-07", "供应", "Qatar Brings LNG Tankers Into Hormuz Despite Shipping Slowdown", "", "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSVFmSDFRemJEREhkQVBYZzN6VUhYeEh3QUUtY1A0VVQzcS12RVhDb2pXYnp1dVMwdnFOVEhiVUw4QUVIalhLc1pQeXl4em5RTTJ1NHlfbnFtQlByTUtPc0xra0gxbUhjd0MxRGxSS25KejdoN1R4Y3JsRm9FRnhqSGQ2Tnhyc3Nsc21YNFdiRC1SOUpXa2c0Ug?oc=5", "QAP", "EnergyNow.com", 4],
   ["2026-12-14", "供应", "FID imminent for ExxonMobil-led Papua LNG project", "", "https://news.google.com/rss/articles/CBMirwFBVV95cUxPLXdVT0JLQXlxbG5lNFI0YkRGNGlfVmxWbG9YLXNlN2xBaWRlZ3EtenBLNDB5UEo0TEk5MHRMVnBmWnh2WnpxVFotdzJTQzBMbWZYel85a2Q2UkFUT2hUUTk0QldwSzM1cnlDRk9odFpZT1dib3kzRU9od3Raa2Ffczd1OElFVWNDa3Y2M1gzY0Jrc0VsQVpjMEhwd0UtOC04aWlZcU13ODJIMlZhS0NZ?oc=5", "", "Upstream Online", 3],
+  ["2026-12-14", "供应", "Adnoc Keeps Loading LNG on Tankers Despite Hormuz Disruption", "", "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeDN1dG5rTzdCM2JxazN6eEtHc1pRR1VJVmF4MXF2TXVfcGNmSzVsTVRQQXhXeWE4bC1HTTJhb3Awc0kzWnQ3blVwLW5Ub0VDSFpLMDkwSVp5bF9SRlliOFlUenpyMHRaNWFQT2x5eVlQZmE2aTBLOS00a2pVVk9WOGY5Z1NiUkwwOWZsQUpHc2NMN0hfeFE?oc=5", "AEP,QAP", "EnergyNow.com", 4],
 ];

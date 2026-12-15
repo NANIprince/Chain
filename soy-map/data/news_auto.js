@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-14。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-15。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 SOY.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 SOY.newsAuto = [
@@ -163,4 +163,6 @@ SOY.newsAuto = [
   ["2026-11-30", "供应", "Daily Weather Briefing: December Rains Could Ease U.S. Drought as Heat Tests Brazil’s Soybeans", "", "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdndWanR2WmNuQUg1N2pBNzU0T1BpaF9fRFlzM2R2MnMwQ0JwckFsSDdJR2NFcFZnbHFxaU1GUWRNMlRlVWtzT3k1NFNCWWlnYTJpTklqcm15WlI0dUlyMjRJSDZsME9HTkNiMTB4aHhRdTk1RW1UNk5iR3c2Qy1ocTU3d2Zvc2dqVzlhSTBRV2x2LThWcTdfU0xkUDVHN0FnOU94Mk5IU0pTeTFtQTJrdUpCQlhGUQ?oc=5", "BRP,USP", "Ag Bull Trading", 4],
   ["2026-12-07", "需求", "Soybeans Fall as China Nears Purchase Target and Brazil Clouds 2027 Outlook", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcHp1dV9QdGY4bEN3OHZsVV9ZRDFMREdUNW9rSXBzLTljaERoYXVGcFM3djVJUzJvaG1YQi1BR2ZZNFhpZ0VLWmlsQmtQQU5CTjFDUmFyZFNLZFBxUm8taVdCang3TDFVQW15cnBCaG96a2FER3NBekNHWDhwbHZGckd4N053U0RBZ25GV3pCYmJscVNYX0k1Y3hyN0dOQmp4ODQzSDAxUnFmZkpFRnpCRA?oc=5", "BRP,CN", "AgroLatam", 3],
   ["2026-12-07", "需求", "Soybean Export Sales Rise 89% to China Purchases", "", "https://news.google.com/rss/articles/CBMiigFBVV95cUxOam9CSVZ1Wlp2TERiOS04NTlJNjc1cFk3ZFM1anQtMFk0R0pLRkszLVo3cUpEV0RCNGtXZmJheGZ3Z3hNV1pVRXdJbENoY0t2eVJmR0hwWFZMWVh0VGxKaWZoVTd3bF9WWkJHNm1fRXEyVVVDSXczM1Z1S0pQdDBLcE43YzVMWDQ5ZVE?oc=5", "CN", "Wisevoter", 3],
+  ["2026-12-14", "宏观", "Soy growers seek tariff, port fee relief ahead of Trump-Xi talks", "", "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYzdGTmduQ1hlZ29yVFRPMDlCX296c2FyTW9XVnNIaHpwQjVrNkRpMVhVQjNmWExmTnA0d3ppWHNBWEhWYzE0T3h2b3RESy1ZTGlDS2xvaDB2M19vOVhfR2ZoQ3YtUmREMkxRZDlfc05qamxLQy1tQ2w0eUhPZVpkcTV2TWpmRXlvY01FVmRTSDJLd1JKR2xYTFdoeWRHUEhKUUJxTTAxdXo?oc=5", "", "Agri-Pulse Communications, Inc.", 5],
+  ["2026-12-15", "宏观", "Dairy, poultry excluded from India-US trade deal: 17% tariff on Indian goods; US liquor & soybean oil may get cheaper", "", "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMVlUN2plaVpOUGJIcUJaeUl6eTBmMWdUaVFuMFJuUm9aM0ZGX2dzTHVsbGZ4bGZBai05dGM1T29tTzVfUkFrb2VONkJjQUp0eldyc3FaVHhtQjgtU1g1X1VxNXNVQWh0TEdFaTJhNHBsYlZhRlE5ejAwTjJ2aGNnekw3OUNZdWVoRGpGR2NIanFGY09qQ2RsUWgtNWpQbVBSU2lmbnBZYjYwZjZqc28yUTZ0dWpHUnlMWVhFYm5mQk9VU21UeFN6RFNic18?oc=5", "USP", "Bhaskar English", 5],
 ];
