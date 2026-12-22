@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-21。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 CU.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 CU.newsAuto = [
@@ -175,4 +175,6 @@ CU.newsAuto = [
   ["2026-12-07", "政策", "Copper’s wild swings: AI bets, US tariffs and supply shortages", "", "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb0p2amo1TWpGQjk1SkN0TzJhQXl5UTh3WEhHS0Z3Q0ZENWZXX1JRVWcxNUx1aDFKRF9LYUNDaUdYNUItWHhhZFozV09rM1l0azFPOU5jeUNsT0QyNjdwSXYzQmF2SzFiNk5iY0J5enBNdEJ5VFZDWHlXMC1CdWtOR3FEX1BtbVFweVhVOVVaSnBXdktDOUZQc3dBUlJOU3hzREloa2RMZ9IBrgFBVV95cUxPdTZhcDlORUdxazNrV3NlUTZyQW9LNXhQcklTM282OVZDRFNVY1VacC01ZHBJTndyRXdycjdPSFNPTXhNTC0tZDVZVllPYW9fM2FjZ0JrVGVLMExfX0NseXdlSEU5Um92WktQRFp4UFNxQjQzZlVCV19tZUhncVRTQWRIVGFmOEEtbUg0ZGpuekQ4ZldUQkY4Nnp2Qm9FWl9LNm5nY0RONEJBU2xRa2c?oc=5", "US", "The Indian Express", 3],
   ["2026-12-14", "市场", "COMEX铜库存超80万短吨 回流亚洲为何慢半拍", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTE81dVhzOXBZNzhRLTdodURTVVpFeWNoeU10aFBpVG45U3ZSYTJQWUd5UXAxVlA0RmFYU1dGbE5jZEVjWmdhdkgxVlhnNVNJaGV1QS1mMm0zMWd1ZHZUaDY5UA?oc=5", "US", "同花顺财经", 3],
   ["2026-12-14", "供应", "中国主流铜冶炼企业倡议联合减产10%以上", "", "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LREdMb3p2V3JBRmdGamNiTWQ0TU5fTHRuRTNMSS1SYWR1QktlUmxJQ19iZUh4NGFlLWNkZmRGZzhHZlVOYVU5UER6eTlBN19fczRtXzlwNy1oZ0paTkJzNVg4OFNZckhGVUItUDJmNA?oc=5", "CN", "AAstocks", 3],
+  ["2026-12-21", "供应", "[正点财经]智利法院批准英美资源集团旗下铜矿停产10天", "", "https://news.google.com/rss/articles/CBMidkFVX3lxTFBVcEdYWEtfcHc1ZHNYMjRUUHA3ZkpIZFB2dm53ODNjR1otVy11Q1plSnRVbjdGR0FyRW14M2c0ZVZEZmpKbjJ6M2VLaWJyMEw2djRwQ0I2RlhKOTdicEhvU1lYajBSaGk3WEVpbThoQXRlWjhMMXc?oc=5", "CL", "CCTV节目官网", 3],
+  ["2026-12-21", "供应", "Government puts cost of Los Bronces halt at US$80mn: Chile´s copper and Codelco joint plan at risk", "", "https://news.google.com/rss/articles/CBMizwFBVV95cUxPd1JfTHZ1MVFGbEp6Tm5hSDlGbjV2NGRnVDZBaDQ4WUg5bG8zMzVtZGtYZ2RsSUhKZHVFYWlMYnNBOGZEd2tKQk80R1FGa2dGckY3TGNJeW5WZ1d2d1JRUmhXOVQzVmdMZVJ4S0VyajNKaDd0NkRvN3AwYmh3TlVEMFNWWkplWXRPdlBzT1Q5eGdUbmRYV2pOa3B2TzNCSUJ3MEtnNXdNR3pNN1cxSjhlUUN3bjFXT1NJR1VwMlp6eW83T0dmTUpMcDdyZHl6NTA?oc=5", "CL,US", "BNamericas", 3],
 ];

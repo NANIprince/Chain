@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-21。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 COAL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 COAL.newsAuto = [
@@ -109,4 +109,6 @@ COAL.newsAuto = [
   ["2026-12-08", "宏观", "Asia Pivots to Coal as Middle East Conflict Chokes LNG Supply", "", "https://news.google.com/rss/articles/CBMilwFBVV95cUxOamczazBVQWd3UXkyWGdFMkp5U1lCd3gxRlB2ZGlTUXI5OUxsMkhkLThEcVhlSDMzcU1OdlgyQzNITlIteDFsNXd5NmEtdkFxVlVEOVB0RVotRmhfYm9INV9aeW1HanNNc2g3OUozdktwTzQzWFliQzBLNjVkUTZxUjNCREJvYkVhdTByT3Q0cTVYQXcxTWtB?oc=5", "", "EnergyNow.com", 3],
   ["2026-12-14", "政策", "Indonesia to approve about 650-700 mln t in 2027 coal quotas", "", "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMXRDalBpZklCRDFuTmo3Y3pUcWVIX2pUZHl2eWtZRWRyYW1ySVNQYzZ0eXJLcGJrMlRQS200bk9aQUJYVFdZSHFHZnJMVUJkNE40ekliaWlHLVdPQ21TeG5MbURyVHh2MElxeGlVeGJaY0dIVHVVVE9wV0ZLQUxwUGpfQ1o0eGNvSHllMFBnVzVIRHRoOUxCZDY3OA?oc=5", "IDP", "Mysteel", 4],
   ["2026-12-14", "需求", "EIA sees US coal output falling in 2026 and 2027 on weaker power demand", "", "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeV9iU0Rua1JPQUNaaVlURktnbFZKWjk3QnBZZGFYWFRtbmpyb0lWQzhwOWVxQVd5dGJzVGJDbU9XQ01HRG9wWERNUmg3QzBWTzZaNGxYU2VHenJJbW9yU1RJUjkwV2s2c1BqVEVvNmxMazBXU3lubWJTVmFzU3c3V3l4R0ctT05qSUNyU1hmc2pBUTNIdW1OR2dOVV9fdHc?oc=5", "US", "The Coal Trader", 4],
+  ["2026-12-21", "市场", "IEA：全球煤炭需求2026年创新高，2031年前温和回落", "", "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nN3hkMDJPUlpkMGRNdFlqMmhJclRvR3RhWmRSdHppb2QzRkJxWEVkWFlQbkpuZlg4M19mMkRhR0x6Y2VHWWRNSTB6UnFOaFl5SHU2QmNTekRMTWRw?oc=5", "", "中国能源网", 4],
+  ["2026-12-22", "需求", "中电联：寒潮持续需求主导 煤价偏强运行", "", "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1DaUVGRnZYX1k5a0k0VDJlUEZMUy04a0p6aW8zZ3lvcm5Sc2ZicUxwMUhxaXpnbEYwc3lYY0pJdF9sUkhkMVVyZVN2aWN2eHgwN1c2V1diVDRvZUpDVjhUc1BTblA?oc=5", "", "中国煤炭资源网", 4],
 ];

@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-21。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 CORN.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 CORN.newsAuto = [
@@ -143,4 +143,6 @@ CORN.newsAuto = [
   ["2026-12-07", "供应", "Soybeans, corn, wheat all lower to start the week", "", "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcXkxZ2xCODRwSEdwTllfaXZXUjZsUlQ4NXIyci1TOEdiaGtLSm9zLU5CQ0FIUTlaTHZPalZORWZ4VDJiTlVCOHVxeUJsSFVHbHJOU051eG1MZnBTZDFxRVNtT0JyeGhva3hIUnVSRHpWS3J3UEM4b3JNbDZ5UzJxbUhWWWE5WGlZS1E?oc=5", "", "Brownfield Ag News", 4],
   ["2026-12-14", "供应", "Record Ontario corn crop shifts focus to exports", "", "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYlhlSE4tOERjLUlIOFg4Sld2QlpvYWZiM3BhQmxabFJoOE9lRGJqanlUSjNVbTJHR25wMzlYcGFGVFhpdktOTHVfaGRPNnB4dzlkYnU1Z29oekJrUGFvemZXZGdFb1ZGa3dxcVJCV1g4SzN1aDBrbEU4ZkJxSFRsc3BZOA?oc=5", "USP", "Farmtario", 4],
   ["2026-12-15", "供应", "长期秸秆还田降低半干旱东北滴灌春玉米矿物钾需求并维持表观钾平衡提高产量", "", "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBZWdHSm5yTTZLaUhFQUlHb0tERWNLNG1zeXAxR3hKMXRqUjI0OTN4WmZZbmwyNTBpR0VFOExZUkpwdzlydnZ0Y0l2MGFKWmZvTFF0dnNibFRkTzExejhNajVTLWZGeWdlNGZFX1NR?oc=5", "CN", "生物通", 6],
+  ["2026-12-21", "供应", "硅与乙酸联合施用缓解玉米干旱胁迫：生理、转录组与植物激素谱的综合解析", "", "https://news.google.com/rss/articles/CBMibkFVX3lxTFBXZWw1anZ3MGtBVkNEd0gycjRmX252VW51Qk01YzVZdGE5V0VmZ1pNLWpENXlRN1JYZUR0bU1LSDdUTmo0NWNJSGlkY2RTZkpvbldSTzZtSHdPcDNQQkt3Zlk0dmUtRmw4SnZzdnFB?oc=5", "", "生物通", 4],
+  ["2026-12-21", "政策", "E15 Ethanol Expansion Could Boost U.S. Corn Demand", "", "https://news.google.com/rss/articles/CBMingFBVV95cUxQUUk4Wjl1RExBengtZWVZVEtVYmhKNnNNOF9aMW54TldMODN3SU9FMlpMQmxaT1g5RVl0LTJtaW9wUVZzb0FCWHJmbmo3U2IxN0xFTlFEcVJ1eU5rRVM0VlQ2eWR1YUpnOUtTbVpvdUJFUkFvSm9Lc1VUN1F3LTd3S0dUUHBqMXRRY2s2SVJvb2hJcW9DMUdWVDc5cHppdw?oc=5", "ETH,USP", "Farms.com", 3],
 ];

@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-21。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 OIL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 OIL.newsAuto = [
@@ -217,4 +217,6 @@ OIL.newsAuto = [
   ["2026-12-08", "市场", "Global Oil Supply to Plunge Below Demand This Year Due to Iran War, IEA says", "", "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaVBlWG5DSkFCVzhjMTZxbjlfMkxvZXZwdmJrUlZEUkx2Nm8xRnJRZC0zZFhna0p6VHJ3WTFpSEpCbjN4UHBOQ25lTVNaTFh3RmtRNXl4cWpFZzVLNXJhQ0d3MHg4RHNqSWN6V1g0Q2Nhem16ZkhubU1oVjJyME1hakxRUF8xRVJuZHNGQU5NYk0zeWgzNkt4ZlFnR2hoVEVSV0VabXBNcmdBZw?oc=5", "IRP", "EnergyNow.com", 6],
   ["2026-12-14", "供应", "Iran says 3 oil tankers caught fire after striking mines in Strait of Hormuz", "", "https://news.google.com/rss/articles/CBMivgFBVV95cUxORW43OVNfVU5nR3VWN1poRUR0TG5TdjE5cnJwbW9tNi1DNHFlV29EUHJzQUZJeWJtYXphejNnWmZaLWt3WlhLV2ZZUmI4Q2RSWVFWNTdvMGFoWF9Db3Q2QlRoZUk0V2p1dWlWOGxXWWg3dzJiT3BFYTE5R1RzWGtPSlhKTWpHZ3pnRGxzU054M1R2YzlrVC1DejFZajlwMWNHQ0pmaDFWUHI3YXJ6TG5QR19YZzUxQUNReHhoMFNB?oc=5", "CN,IRP", "Anadolu Ajansı", 6],
   ["2026-12-14", "供应", "Citi Raises Brent Forecast for 2026; Sees $150 Oil if Hormuz Disruption Persists", "", "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdk5UVWpBQWFNVy1reG1ZeFlEdlQxcWlxWkMzTFNfUmFKdVFZaWRqNm4zTFo5V05Pd2o5b3hpOXNLeWJ3Tm9XdzR1aEk1VWd1S29vaW1GUVZ1OTU5c0hsUE5fWnhUV1RoakRubVlGcW14cHBhaER0VzZmeDVFNGZkeEVUb2l6WGhtTVlBUXBMTFFYNkMwalRYZmYzQUItWEhDLUhiVkdaOFBoU0Q4Vnc?oc=5", "", "EnergyNow.com", 6],
+  ["2026-12-21", "供应", "Pakistan Refinery halts crude unit after fire at plant", "", "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOTNYT19jYzEzVmk4d2JrSlU1Uk5vLVlZNXdhMnRYVTVaV1RIUXFlbTZsb2tLZmNlMkhnNFM5ZWFMRFlPdmZFUWFGdHc5NFE0VzNSQWU4RHdZRHZrTnI2OW4zRHNiZkwzSjJlZlNXNGtNT0YxdDEtdTg5NDlxbUU4ZUl6NHhqWTNpTHlwN2hIM3pNUjRqWExzUzZR0gFWQVVfeXFMTWx3VndQQ0ZKSVQzRjdsX1FTbklGVWRSUUNLRU9LQWJzSG9IYWVPSE5BNHhHd0JZcmRWSy10NEFyaVBYQ0kxZXNfSEdCcEUtVGszQlVIMHc?oc=5", "CN", "Business Recorder", 8],
+  ["2026-12-21", "宏观", "布伦特跌超30美元后，高盛提醒：市场或过早定价伊朗和平", "", "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FcnhvNzg1WXNWNnNQb1N2REZMdkg5S1RqcXhJVUNIQkNaNVpIQ1l5Z09nTndrUDRYYXJaX19lZU5MOW1qb3l6VUtIWi1LLWdGMnZFS0h2dUdla3M?oc=5", "IRP", "汇通财经", 5],
 ];

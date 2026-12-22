@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-21。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 WHEAT.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 WHEAT.newsAuto = [
@@ -212,4 +212,6 @@ WHEAT.newsAuto = [
   ["2026-12-07", "供应", "Afghanistan will need nearly 2 mln tons of wheat imports despite a larger harvest", "", "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeHhaT0VYNHduREZQQm16bEc5a1c2QnlOZGFMSzBRVkpnc3Jqb2pXczBVVzlnajJ3WktIc2N1a3E0Qm40SDgtZFF4MXJNUUl6NWxzRGdtNWFHV1B5a3U0aVBxY0ZJVkh5ekpfa0lyRWFBS2ViWjh5VDd1NURJZlJublZmSVY5eGs0MWVBQnpraVhldnZSbWEyUFZLNWJ2VTRmNm15YVBBRm9CYWltNkpWU1pLZE5LSHlR?oc=5", "", "УкрАгроКонсалт", 9],
   ["2026-12-14", "供应", "Wheat Prices Fall in Black Sea and EU, 14 Dec 2026", "", "https://news.google.com/rss/articles/CBMijAFBVV95cUxOeXVocUtBaWdlMHo5WmxRY3B6U1AtdmlGREZ1WGhTcjEyY0Q3QWx4aVlNaDlxTmRaVmlZb29Ta3pCSnJJNGktdU5kOFVRNUJJdnh3Z212ZWF4eFJmb0FCTkFIaU9VTG82NjhqU21DRFZEVVpHQkMwOXhfbzJoc2tOOHUtdTNlWWpZMnVuNA?oc=5", "EUP", "CMB News", 7],
   ["2026-12-14", "供应", "Wheat hovers around 10-month lows as ample supply spurs fund selling", "", "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcDVZeTR2ajdYcUlBTk5jSkExTDdSbGl2RU4yVUw5UEpsTnlWLW9mM1ZlN3BDeV9jMVdCbFo0MWVkTUxsLWZjQ3NPVURuQ1RpVEVVYk9wOF83bTB3cmJuWXFTS3dOYlU1QXNOWTBUd3dWUTJmRFpBbzZ1Y0IycEJFU1kzZUdOT2dYdEQ1TEdYRFlTd3pkeXZ3SHZuMmQ3d0hBdFVrOHBWNTVmSVhI0gFWQVVfeXFMTy02aW9pNFpEWHQ1N2xjU1dES2xiRG4xdVBiRFNzUFQ3eTRCUGVMa1JjQlQweDdVNjdPcy1ZWi1NOE1yTHZTclZhakhZTF9ibVhDamdyNkE?oc=5", "", "Business Recorder", 4],
+  ["2026-12-21", "供应", "Wheat Prices Rise in Black Sea Region, 21 Dec 2026", "", "https://news.google.com/rss/articles/CBMikgFBVV95cUxPR3Z6UWotZ0V2bmFCdXFJUmEwLTlpZE1Rc1pQanV6VXFsTm5fZzlySHRORzgxV1JNVUsyYzJhMUVGT0lCdDRhNGlmV0Rad3Bta2NtamRIMEZIc1dqRllfZDFIVkVhZEpSZkhTVFNXYS1LX2tpQ2RoUjFJT1p5Nks2TTFNZDZrVW1XaG14cjlZQ09kZw?oc=5", "", "CMB News", 7],
+  ["2026-12-21", "供应", "Argentine wheat exports to Asia drive demand for Panamax bulkers", "", "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSmpneW54WDk5MGZqaXE4ZjROMWh5OE1TWGtBT1YyeG5jRF9ZZmVBTHZ3U2gwamZJZXFVbE1nUjN6ZnNSWndsdFJ5VmlUOTdvVUpZWHRDWFlMbXNONXNLZ0dyMkJEcHJqbkdxZGthRTZjLVcwZTlIRko2U292bjMzZHJEWlZIYy11MzVkdVRIdi1QTVlmWFM5TzRfdS1rd1E?oc=5", "ARP", "DatamarNews", 7],
 ];
