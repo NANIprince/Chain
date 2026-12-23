@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-23。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 FE.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 FE.newsAuto = [
@@ -110,4 +110,6 @@ FE.newsAuto = [
   ["2026-12-07", "政策", "Fortescue (ASX:FMG): ASX 20 Iron Ore Major Sets a Year-End Deadline for CMRG Talks", "", "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPT3FZSC03YUx6bzdBVWtFX0xCMFVDR0NDdzBudG1fVU5VdnJaOEQ3WFZqUVM3U1RyWElZQ2VHTmJUMENwVFVFZW5xLVJDeFlYaWxGWUZoYl93YXpWUjJuTnREWmxCSldfLVlpeml0c0JZTmlaNGY0T25qYnp4R1V6MU9rYVZNcHExejQ4UGdPRjh0U3ZUUzYteGZadXJKeXhHUThYdjloemtIZmdUOXEtdEEtSmJFdTlJdF9nYTdIdmxWNHM?oc=5", "AUP", "Kalkine Media", 3],
   ["2026-12-15", "供应", "Simandou iron-ore ramp-up outpaces expectations, weighs on prices", "", "https://news.google.com/rss/articles/CBMisgFBVV95cUxQY3Q2aWNNR3FJN3hpU0N2NlhyWTVYRGdhandqdFhlUWlSUkV4eTFGVm1JXzhCUEJmNVIyZkZnR0pYVjV5OE0tRG9FYU4zWElZZW81MHZKNi1hdGJsVGl4SUR2aGZ4NnNKLVZCVy1VVm5SZ0FUX01mcnlFMEtoSV8yVDNMMHNNYUt4VHJ6dTkxZ3g1bzhFcXFOMUlQa2lldU9CM1hFVi1LYVV1eWd6dEQwT0JR?oc=5", "AFP", "Mining Weekly", 3],
   ["2026-12-15", "需求", "Fortescue (ASX:FMG): What Do Fresh Iron Ore Lows and Winter Blast Furnace Cuts Mean for Pilbara Shipments?", "", "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbjdXLTVibms5b1pRLUNzVm1UVjh0N3RSTmljRGp2QTJEejk3Qkp6UTl3MXpfRGYza3hkdlpaMF9ZLWhIbER0SFFKTThLeWdPbzFjcnNtajlEbF94bDZQZVptWDRvbHBoaXJiWDRpbngybU1vSFluSUU2VUJMRUxpT2JhQ1Vxb1dINl84WkhUMmltZEs4Wkx3OGpqX29pQ09MaVNGZEdxQ19jdHpuTmE2VzBWZnJrY1NseDdPN2JNXzVyN2ZkSzNWR0ZOMWFvSHU2aEN0NzRzMHY?oc=5", "AUP", "Kalkine", 3],
+  ["2026-12-22", "市场", "Iron Ore Slumps to Four-Year Low as China Port Stocks Swell and Miners Accelerate Shipments", "", "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWnBsSnFlb1pBN1pkQ0owVS1OVWJPZzdxQjNZdDlOdmRFbmM0b1NsODhiazB4T0ZUY3ZHRlVYb1hpUjJOMnU4SzVxOVlkM2NfU3RkTV9jcklSbW9VdGZfdDRRcFYxeTRNU1EtbkVZYWp3bGFrSVFWQkVieDZiWEJCZ0xsWnJkSEtxMGxocEZMcEFlTlczVjRZUXN0V0ZsdHdmOEg3V000NjFIMGRjUXhQeEN1RTFGTXl6OThZNE9qQ0JQUQ?oc=5", "CN", "NAI500", 4],
+  ["2026-12-22", "供应", "Simandou Ramp-Up Raises Long-Term Iron Ore Competition", "", "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYnJRTVgwVTJGUklOYXFkb2NhREFZSkpsZEtRZkRLaUlZUGc0bkhpVXN5cDBEUGNfUUlhVGloZmN4X2tSbFpfWHZSWTFZeXFQZXpmT2dhOWNjTjBoMm1jSHVzVHdLbjJDODU3R2ZDUER3TlNORmlUT00zYk5sYmRadVhjTFNPSGFYY1BnVFpUTTgxZ0RSVHc?oc=5", "AFP", "kalkine.ca", 3],
 ];

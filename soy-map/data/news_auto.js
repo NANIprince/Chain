@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-23。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 SOY.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 SOY.newsAuto = [
@@ -166,4 +166,5 @@ SOY.newsAuto = [
   ["2026-12-14", "宏观", "Soy growers seek tariff, port fee relief ahead of Trump-Xi talks", "", "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYzdGTmduQ1hlZ29yVFRPMDlCX296c2FyTW9XVnNIaHpwQjVrNkRpMVhVQjNmWExmTnA0d3ppWHNBWEhWYzE0T3h2b3RESy1ZTGlDS2xvaDB2M19vOVhfR2ZoQ3YtUmREMkxRZDlfc05qamxLQy1tQ2w0eUhPZVpkcTV2TWpmRXlvY01FVmRTSDJLd1JKR2xYTFdoeWRHUEhKUUJxTTAxdXo?oc=5", "", "Agri-Pulse Communications, Inc.", 5],
   ["2026-12-15", "宏观", "Dairy, poultry excluded from India-US trade deal: 17% tariff on Indian goods; US liquor & soybean oil may get cheaper", "", "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMVlUN2plaVpOUGJIcUJaeUl6eTBmMWdUaVFuMFJuUm9aM0ZGX2dzTHVsbGZ4bGZBai05dGM1T29tTzVfUkFrb2VONkJjQUp0eldyc3FaVHhtQjgtU1g1X1VxNXNVQWh0TEdFaTJhNHBsYlZhRlE5ejAwTjJ2aGNnekw3OUNZdWVoRGpGR2NIanFGY09qQ2RsUWgtNWpQbVBSU2lmbnBZYjYwZjZqc28yUTZ0dWpHUnlMWVhFYm5mQk9VU21UeFN6RFNic18?oc=5", "USP", "Bhaskar English", 5],
   ["2026-12-22", "供应", "厄尔尼诺峰值致巴西天气“南涝北旱”，马托皮巴大豆产区面临缺水威胁", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGNkUmZSel9JbTBiLW1MNnNhNlNUT2JzYVg3Zy1UVGxlV0ZnSlQzaC1Ea2ZkZ2VYaUtrQl9Sa1FSZVRHRUR2eTI2T1RlRjZIM3lSS3J6RFowRmpFYThiVXBDM1gtRHJRMDFtZzlxVi1TMjNob0ZWX29fOEprNUw4N3pQd3dzcnVqVHJHanpLZGlhRDlCMV9LNlY4WFpIZTUxMDBRd0ZneFZ0ekxBeFVSTQ?oc=5", "BRP", "新浪财经_金融信息服务商", 3],
+  ["2026-12-22", "政策", "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变", "", "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9paU9uYV8zZkxfdTEtTEZHeXlrS0ttS29RM0c3dk5fbWx2REZ3R014dktqU1Ewb0x6R09iYzFrU1UwdDhIZ2hoRzItZF83WENpRG1Ic3g4N3FRNkE?oc=5", "BIO,BRP,FEED", "汇通财经", 3],
 ];

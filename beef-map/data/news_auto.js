@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-23。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 BEEF.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 BEEF.newsAuto = [
@@ -179,4 +179,5 @@ BEEF.newsAuto = [
   ["2026-12-14", "供应", "USDA Plans to Reopen Del Rio to Mexican Cattle Jan. 25, the First Texas Port Since Screwworm Closures", "", "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVjVLWVZ3RERWazRWYVJEcEJ4TXZMZ3VmUXkzdXM4NUEyTDl6Y1plQzVSLU1FVlZRYUZLWWVSbC0za2JWQlNPYlJBRG00czcwcXBUajhuQ1F4Zkt5cXNTa2laTVEtdXJkU3A5LUdsakNXSFVIYzdsYkltTmx4UjlDTUdIX0FTRUF0RlNxVTJ3?oc=5", "MXP", "The Texas Dispatch", 4],
   ["2026-12-14", "供应", "U.S. is reopening a Texas port to Mexican cattle despite screwworm surge", "", "https://news.google.com/rss/articles/CBMie0FVX3lxTE5uY3VTWmR3aEZmTmthdjNObDhOUkRCTzFURl9mMmxTY3JaQ2dRWVp4ZC1VYTVzbjEzNzRHbVFKSWljNktFbFQ1cnNYQWl1NGM0ejA2eVQ0cWRDQmMxSmlTYW9NNzl5a3ZuNnZnXzdhMFAwdGZ6WXpkUlZKSQ?oc=5", "MXP,US", "Quartz", 4],
   ["2026-12-21", "政策", "自阿根廷进口牛肉数量已达今年配额九成，满额后第3日起将加征55%关税", "", "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52YTMtU1l5TWtQQWE3cnctTG0yb05MMUxMbGNnZHBpLUNlVzVvYzZNOF9MUXlpQUoxWFdodVNiSF9aazhUOUFjYWhyRWh0VXY1WmI3SVBDeHRNNW5ZRE1FUDFqbGYydw?oc=5", "ARP", "东方财富", 7],
+  ["2026-12-21", "政策", "Confidence in cattle: market swings, tariffs and record offloads set up 2027", "", "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRXNoTjhtbmNFakkwVUdPNUVBMFZSc3RMTXY0U29wU015YTc2Q0FMdEVWREJLOHZ3cHQzdmZlLXFaM1lGakpwRFdfb2pjMmRNcWpFLWNpRS1YbjQ3T0ZMdlBBbWhvUXZycld1UEFjRHV0SU81SF9lcDh3T1NMSVRiYmZremdOMk5YWWszQWREdTh5MmZnaEVac0tualIyc0dCOTdkWjFya2xtTDQ?oc=5", "", "Farm Online", 3],
 ];

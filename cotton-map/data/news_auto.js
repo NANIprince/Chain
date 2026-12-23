@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-23。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 COTTON.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 COTTON.newsAuto = [
@@ -128,4 +128,5 @@ COTTON.newsAuto = [
   ["2026-12-14", "市场", "ACSA, USDA peg Australian cotton crop at 3.5Mb plus", "", "https://news.google.com/rss/articles/CBMijgFBVV95cUxPN241cUtVTlNXMkgwN2ptdS1kWEJqNm9RZzdPTzRqVzZFNWhSVFpEYWJ2VldDWndEV284VjVpTTJEZlBWaHZwQlJpU1hlc2xKLWlYZzU4YXBkTnVUNEdQTWtVWjlSc1d0bnJFWHA3NV8zeWFTMjdkV3Y5UkFnQkw1eGt3QlVmMHM3ZTFFSkNR?oc=5", "AUP,USP", "Grain Central", 3],
   ["2026-12-14", "市场", "Global cotton stocks-to-use ratio hits 16-year low: USDA", "", "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWlVPWXhhYzdjdGx3VzkxbUVBRlZuYnZKOXhWVHRtWjBMeXo4elF0bFBOMVhwX1hHd2lMQWI5YnNlclVTMEpDUGRUX2g1dGgxalRBbzlVbzVVTlhIVWVtbTVCZWg5VzZlbl9RcGhJc091ZHl4Y1VvcFlyMUhMVmhsa09xNF9najV0QWpfX3o0Q3Y5YlFDZDRqRWhISEZuMmpRYXVEQXlZdjVDbEhvU0FfR3Y4SmVYandtemtPeW1FRmt6ZVk?oc=5", "", "Fibre2Fashion", 5],
   ["2026-12-21", "政策", "Giriraj Singh reaffirms push to transform India’s cotton sector at CCI’s 56th Foundation Day", "", "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMmE2UkVoa19zWHJXZjFORXZNTnAwWkdIeW93SnpTdERlWVZSOFQ5V3hCbV8yY2YzcXFfY2w5M0xjWjJPaU1fZG16Sk5UUlFVdnlLbmhxc2FvSHYybWNId29Ga2tuZEx5UjJ6cVduUGhxUXhXUGJDYXhDd0NkYWY1ank1S0doeW1zSzJHZlFaY2U5dkI0ZHNneHRVcUNKdTVGOHBJbzJfalhNUmtxTzNvcGxud2ViYmc?oc=5", "INP", "DD News", 3],
+  ["2026-12-22", "需求", "Cotton Slips Below 90 Cents as US Export Sales and Crop Forecasts Shift", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTDR2aXJFbGtWbEwyX1RZUmx4b3hPNDktYVNJSktyc3pPN2JuT3lrWWd5RUthU21PRTdtTWN6M25KT19Sa2JxS3Q1MW0wQmtGSWJYalgwZkNUdW8zRE5LYTAyX0ZEZDViTVh2Rk9GdHJ0TElRSEcxaml2NDdleTE5YVo3MEt3Rjd5UDVWZUdSS0pCRU5YbnpwbWlVTkNSaFZOa1NrUC1sQnBxZXB3TF8tXw?oc=5", "USP", "Kalkine", 3],
 ];

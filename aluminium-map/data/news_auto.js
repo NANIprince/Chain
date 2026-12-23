@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-22。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-23。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 AL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 AL.newsAuto = [
@@ -163,4 +163,5 @@ AL.newsAuto = [
   ["2026-12-14", "供应", "Global Aluminium Expansion Projects in 2026: Key Smelter Developments", "", "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR3Z5anRSVjdmTFA3VUlqYU12bE56LU5WaTV1QjdvTjd4WHpJdnVmWDZnT2ZkZ3IyamZZZU1ZaTN0eDJPREhfeVVxSEc1NXZKR2pKSmhIeVBWbkEzMFlkQ2xQTUhlaVZxU016ZEhJbG9xeFhBcnprczcyZHNRVWhsMWtUYVBnVGl3ZDFlRWZ0SGl5ZVBfbEIycm5OYURFUkhCQTRpZHRhYnUwcDdpcXBpNVFFTVpGY3RYMXpGZmxhdTczZVI0R01nXzlrdjFlYThqV0kwdVZ4dUZpRmxrWnJmWDZTR2JKOTRkSExVc0k1M0hrQQ?oc=5", "", "AL Circle", 3],
   ["2026-12-14", "供应", "Here is why Africa's aluminium shutdown has the West on edge", "", "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUlRoWFlIdDZpT0hVR19qcU5WYWxRUU1pMkZxOUJQQjhPNUQtbjJpMElqQlFLTk1CSEFhZWpBN3Y3UmVQWU5VN29zUUpnNWEzVHRDdVdib1FpRTgyUTNxWFRsMFBvYmxubHllTEFwLUloRl9BWGVaRDBlV3oxTUVsUmRCb3JhOGhobUpEN2xjcFhudmQ3NTBlc1VlWmlmQlkzb1dFYzlPVDEwQ1ZTT0UxWGZsTTZkazFUR2c?oc=5", "", "www.standardmedia.co.ke", 4],
   ["2026-12-21", "供应", "Hormuz oil trade recovers to 17m BPD; can Middle East aluminium gain in 2027?", "", "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaEhBcWtJTVc3TGk0Uy02RDZaY0N1M1M1d0psMmZITGk2aGVZQlFuQWZUSHNrTExjcDhzYXY5azZkT3dOUEtKbzd2dnk1WWxHMG5uSnlZY01LN2NuMElxWkpfd3pnaTRZRkFFYVR6RlR4MENQSUwxSjNTTnZTVVA3cVZ3SFk0b2dhdmFlTW4tSkM5STNpdGxhXzNyb3RDaFVDWVFVS052YlNVZl9KRmR5Z0J3?oc=5", "GCS", "AL Circle", 4],
+  ["2026-12-22", "政策", "US tariff measures shift to four trade laws as Section 232 remains central to aluminium duties", "", "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRFlEaW0tcFh2WGxvUk1HQkRnZHN1N0wzc3daYURDQU1nUnpEaTlFR3ZHclZJLXQxQlZDamctczlIN2tpeHJTMHlSY1lkR04waVVnZzYtUy1nTUlwd29STl84cW9JZGw4WGNabk8wSF9iRE5UZGQxVEtsNWotbnA5Z0U4VHpjRmxfdDRRbm5FQ2pjSFhUR2lNVktTZ0FDUjZiaDRWV3FQQ2JpWndBbkk0UGc4MGRGMkx0RDNlMjM2dmw4cWMxZlhlWUo2WQ?oc=5", "US", "AL Circle", 4],
 ];
