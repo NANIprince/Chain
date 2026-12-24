@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-23。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-24。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 PORK.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 PORK.newsAuto = [
@@ -119,4 +119,5 @@ PORK.newsAuto = [
   ["2026-12-08", "供应", "生猪价格旬度出现回升，养殖端出栏节奏加快调整_公司新闻_财经", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB0SFYxb2VTWTNKcWxCdmhnSnJGVGY2bFhVSDdMUElqUGdMS3dybm0tYlA5V1JYVnVhM19pMGRhMTFGaTZCb1dfLU5VRDI0V3hKTlQwbklub25xeF9SNnZHTg?oc=5", "", "证券之星", 3],
   ["2026-12-14", "供应", "能繁母猪降到3602万头 豆粕需求为何还不见底", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBJaXNZTF94NERGdndmRW0yY2NNdk1McGhfOHFGanlKUjk0YU1XZmViWXN2MHJTaDRCOEhOOXNpTmYxbnlIMWFNTXQxWmFtRThnX2xDOThiVWZDRmRqU2hMXw?oc=5", "", "同花顺财经", 3],
   ["2026-12-14", "供应", "能繁母猪少了433万头 为何猪肉供应还没少", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLQzl5MGJON1JLZ191Z3hYR2pfZThhZVlhQzlUdjRpU0RjQU50cXVLd0V4LXFRMVpoLVVCaERmNW9SMDJjOXl0X0lVbVZDWjJvaFlnM3llcDBrdS05VGtvYg?oc=5", "", "同花顺财经", 3],
+  ["2026-12-23", "供应", "【券商聚焦】华泰证券：猪价旺季底部震荡产能去化延续_滚动新闻_财经", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5LVldweDFuZ0hEaWZ3M0xEakZUVk80VUc5TXhtbGxuTEo3M28zdHVvcFVBWm1sbWtCcVJ2eVpJUExMV1RZUUp4angzS0NZNVRyM09PV2QzUzhEd1V6dnNDTQ?oc=5", "", "证券之星", 3],
 ];
