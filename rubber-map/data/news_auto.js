@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-24。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-25。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 RUBBER.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 RUBBER.newsAuto = [
@@ -59,4 +59,6 @@ RUBBER.newsAuto = [
   ["2026-12-11", "政策", "哈萨克斯坦或获准免征反倾销税进口部分卡车轮胎", "", "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB3WDBGQ1BnOE51bkRZbVBRR3h4V043NGxfLWpRai1QZm1nOFVYMzZyNnMzeC1XVVdsSm5KS1RISEtsc3F2clo2NzA2Y01lMjVoZmtSOHhDRdIBVkFVX3lxTE9RMW5sSGVYc2poc0Q1eUNQVGF5VjV5T2RrUmhiMFF4aHRudlMwSFRlS0FYT0FfU2thT3UxbTR6aERYMVVsLVc4cHRPVkRhZEFETUVmSUNn?oc=5", "", "哈通社", 3],
   ["2026-12-14", "政策", "Ghana's Natural Rubber Industry at Crossroads: Discussing the Impact of the Export Ban | The Probe", "", "https://news.google.com/rss/articles/CBMiZEFVX3lxTE56cFpCMV9melhJVERrME1rS2c1Q25HbFhyWTRTUmlrZTdnZVpuckQyZHFBUFRDU2lLN3NmWktJSTdic3ViUkRydVVfMXRPeEUyY1ZtTWsxUjIwVEUxbzAxRnRYVE_SAVxBVV95cUxPMHdvVC1QQUl5ZHRVOWJjSldxcnRxQnZnU09HbkdvaUczR0xmdDVCOU1QSFFpX3YzaFVxWHZycnEyWFVDMEU2dktjazhjSjR6SE5RQXNKQUgyams3TQ?oc=5", "", "Modern Ghana", 6],
   ["2026-12-14", "政策", "Govt did not consult traders before rubber export ban – Solomon Donkor", "", "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMnplYmxXWW9lOFpPazltVUxFdDdiTHpUYU1ZSkdUZ2F0THJTUm53c2p6VEdLbnVKOXB3eGM2S28yWXl2UEl2V3F0ekRDdXl2LS14dlZGcl9VQkFuRzB2SFVrOWdYNWRLZ0FuWmxGWkxiNjRhQVNYYWZkdDRob0R1VVJzc1lkSEo2MTNCYW1kTlJQVWpZTGlkY2tR?oc=5", "", "MyNewsGh", 6],
+  ["2026-12-23", "政策", "商务部：对美韩欧橡胶反倾销措施延长5年", "", "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBIV0ZGLVFBQ2RiWEVENC1YcExmeDdkNHJoVmpON2Z2b1RkMFFIUGtGVzhuQU9xUERPZ3hiN2c3VUNwMjZxT2MyUW4xb2tlQQ?oc=5", "", "中国轮胎商务网", 3],
+  ["2026-12-24", "政策", "电商晚报：eBay欧盟路向调整EUDR数据提交12月24日起生效- 栏目", "", "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hTlFpM09hcWNMU0puZVJnM1RqNnpkdW9BZ2JlZWlld3RidVRkeDk3YXZqZ05VTFpzcXlhNFljazFtQklvZml3bzFEWEpfQXhsU2ZIVnR3?oc=5", "EU", "亿邦动力网", 4],
 ];
