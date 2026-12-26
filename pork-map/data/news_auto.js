@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-25。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-26。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 PORK.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 PORK.newsAuto = [
@@ -120,4 +120,5 @@ PORK.newsAuto = [
   ["2026-12-14", "供应", "能繁母猪降到3602万头 豆粕需求为何还不见底", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBJaXNZTF94NERGdndmRW0yY2NNdk1McGhfOHFGanlKUjk0YU1XZmViWXN2MHJTaDRCOEhOOXNpTmYxbnlIMWFNTXQxWmFtRThnX2xDOThiVWZDRmRqU2hMXw?oc=5", "", "同花顺财经", 3],
   ["2026-12-14", "供应", "能繁母猪少了433万头 为何猪肉供应还没少", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLQzl5MGJON1JLZ191Z3hYR2pfZThhZVlhQzlUdjRpU0RjQU50cXVLd0V4LXFRMVpoLVVCaERmNW9SMDJjOXl0X0lVbVZDWjJvaFlnM3llcDBrdS05VGtvYg?oc=5", "", "同花顺财经", 3],
   ["2026-12-23", "供应", "【券商聚焦】华泰证券：猪价旺季底部震荡产能去化延续_滚动新闻_财经", "", "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5LVldweDFuZ0hEaWZ3M0xEakZUVk80VUc5TXhtbGxuTEo3M28zdHVvcFVBWm1sbWtCcVJ2eVpJUExMV1RZUUp4angzS0NZNVRyM09PV2QzUzhEd1V6dnNDTQ?oc=5", "", "证券之星", 3],
+  ["2026-12-24", "市场", "2025猪价创十年新低 2027年猪价行情能否迎来反转深度解析", "", "https://news.google.com/rss/articles/CBMiU0FVX3lxTE50NDRvTFZzd1N6M3NZUDk2MThIMlRWZkpOOVhaVEVtSHZJZ2Q1dXlrcjVJWkJlTUVhYV9nUU1fQUJRRDVYZFVkOTZrZUNnYWUwOHBB?oc=5", "", "36Kr", 4],
 ];
