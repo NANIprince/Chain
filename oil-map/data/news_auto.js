@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-27。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 OIL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 OIL.newsAuto = [
@@ -219,4 +219,6 @@ OIL.newsAuto = [
   ["2026-12-14", "供应", "Citi Raises Brent Forecast for 2026; Sees $150 Oil if Hormuz Disruption Persists", "", "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdk5UVWpBQWFNVy1reG1ZeFlEdlQxcWlxWkMzTFNfUmFKdVFZaWRqNm4zTFo5V05Pd2o5b3hpOXNLeWJ3Tm9XdzR1aEk1VWd1S29vaW1GUVZ1OTU5c0hsUE5fWnhUV1RoakRubVlGcW14cHBhaER0VzZmeDVFNGZkeEVUb2l6WGhtTVlBUXBMTFFYNkMwalRYZmYzQUItWEhDLUhiVkdaOFBoU0Q4Vnc?oc=5", "", "EnergyNow.com", 6],
   ["2026-12-21", "供应", "Pakistan Refinery halts crude unit after fire at plant", "", "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOTNYT19jYzEzVmk4d2JrSlU1Uk5vLVlZNXdhMnRYVTVaV1RIUXFlbTZsb2tLZmNlMkhnNFM5ZWFMRFlPdmZFUWFGdHc5NFE0VzNSQWU4RHdZRHZrTnI2OW4zRHNiZkwzSjJlZlNXNGtNT0YxdDEtdTg5NDlxbUU4ZUl6NHhqWTNpTHlwN2hIM3pNUjRqWExzUzZR0gFWQVVfeXFMTWx3VndQQ0ZKSVQzRjdsX1FTbklGVWRSUUNLRU9LQWJzSG9IYWVPSE5BNHhHd0JZcmRWSy10NEFyaVBYQ0kxZXNfSEdCcEUtVGszQlVIMHc?oc=5", "CN", "Business Recorder", 8],
   ["2026-12-21", "宏观", "布伦特跌超30美元后，高盛提醒：市场或过早定价伊朗和平", "", "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FcnhvNzg1WXNWNnNQb1N2REZMdkg5S1RqcXhJVUNIQkNaNVpIQ1l5Z09nTndrUDRYYXJaX19lZU5MOW1qb3l6VUtIWi1LLWdGMnZFS0h2dUdla3M?oc=5", "IRP", "汇通财经", 5],
+  ["2026-12-28", "宏观", "油价跌破$90，伊朗拒绝谈判，霍尔木兹海峡袭击持续 提供者 Investing.com", "", "https://news.google.com/rss/articles/CBMib0FVX3lxTE9YdHE5YjN3UGw5TnUxb1NBSk41NDhmMGJHbmxnM0I5aGR6V2p1V2JxZEduOGNVS1dqX2lIVnF4MWVuaFlmaC1DOE5QeHByRXd1NktKbWVxeFZDRnAxWmVOLVNJVktDeEl2eEZaNFYtRQ?oc=5", "IRP", "英为财情 Investing.com", 3],
+  ["2026-12-28", "政策", "OPEC Sees Oil Demand Rebounding to 108.2 Million Barrels a Day in 2027, but Refining Is the Tight Spot", "", "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZ0xZVXllRktsRUhNeUJRaGh5Tm55aXZjQzh1M3NzMUE2aFZycWl0T0RJcUxJQTZzR2ZPQkJzQ3lvRVhKQzNnSjN2UXZsZ0RPSTZtSXI4V2VhN2NBQUZ3R0t3QURpTWZwdHM3TTZxaGMxdExxUmdBYnk0WkNUdkZIMkZjNEhVY0M1NUNsb1lTUnZBSFFZNGZYNkN4VWhXU0Z0U0g1aGRhcjlMV29nMTZQTk5YWG5hYkE2ZDJWeWJTQjg2cXJQWUE3TW9FUjdDeGZCNktVWQ?oc=5", "", "Energy News Beat", 3],
 ];
