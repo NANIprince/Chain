@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 WHEAT.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 WHEAT.newsAuto = [
@@ -214,4 +214,6 @@ WHEAT.newsAuto = [
   ["2026-12-14", "供应", "Wheat hovers around 10-month lows as ample supply spurs fund selling", "", "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcDVZeTR2ajdYcUlBTk5jSkExTDdSbGl2RU4yVUw5UEpsTnlWLW9mM1ZlN3BDeV9jMVdCbFo0MWVkTUxsLWZjQ3NPVURuQ1RpVEVVYk9wOF83bTB3cmJuWXFTS3dOYlU1QXNOWTBUd3dWUTJmRFpBbzZ1Y0IycEJFU1kzZUdOT2dYdEQ1TEdYRFlTd3pkeXZ3SHZuMmQ3d0hBdFVrOHBWNTVmSVhI0gFWQVVfeXFMTy02aW9pNFpEWHQ1N2xjU1dES2xiRG4xdVBiRFNzUFQ3eTRCUGVMa1JjQlQweDdVNjdPcy1ZWi1NOE1yTHZTclZhakhZTF9ibVhDamdyNkE?oc=5", "", "Business Recorder", 4],
   ["2026-12-21", "供应", "Wheat Prices Rise in Black Sea Region, 21 Dec 2026", "", "https://news.google.com/rss/articles/CBMikgFBVV95cUxPR3Z6UWotZ0V2bmFCdXFJUmEwLTlpZE1Rc1pQanV6VXFsTm5fZzlySHRORzgxV1JNVUsyYzJhMUVGT0lCdDRhNGlmV0Rad3Bta2NtamRIMEZIc1dqRllfZDFIVkVhZEpSZkhTVFNXYS1LX2tpQ2RoUjFJT1p5Nks2TTFNZDZrVW1XaG14cjlZQ09kZw?oc=5", "", "CMB News", 7],
   ["2026-12-21", "供应", "Argentine wheat exports to Asia drive demand for Panamax bulkers", "", "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSmpneW54WDk5MGZqaXE4ZjROMWh5OE1TWGtBT1YyeG5jRF9ZZmVBTHZ3U2gwamZJZXFVbE1nUjN6ZnNSWndsdFJ5VmlUOTdvVUpZWHRDWFlMbXNONXNLZ0dyMkJEcHJqbkdxZGthRTZjLVcwZTlIRko2U292bjMzZHJEWlZIYy11MzVkdVRIdi1QTVlmWFM5TzRfdS1rd1E?oc=5", "ARP", "DatamarNews", 7],
+  ["2026-12-28", "供应", "Wheat Prices Firm on Pakistan Import Tender, 28 Dec 2026", "", "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeXphdFZlejQyYzBGRUQ3YXpOYU4xS0FmWGdfSVpmMWw0TTJMc21nM2xVQWV1NlhyRmpYYXVwQjFtdlk5YnBXTkkyQ05EYkI1eFk4cXFDUHZZOXpqNi1ORFdsWlVqSHdkeGpYNXlLME9VTUNuTkhpSldhZld0Mk8wR2N6UGFxS01raVN6U0tuS3FBT2FjYUVQMGlBTmJnRlo2ajcwbThR?oc=5", "", "CMB News", 7],
+  ["2026-12-28", "供应", "Tunisia issues tender to buy 175,000 tonnes of wheat and 75,000 tonnes of barley", "", "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSk13X0FUd2FkT1hPR2h5RjlSYXFLNUM2NGpqRDFrN0JkUXp1em1Yc1JfM1RGdWRLYm1VeTdqQ3dfQXhXWmRlVkktV3hpQk13ckRpemhna3o5QkRkQzZ2dnJVdFRvVG94a0ZBTkdzYWpRVGVqUFhFT21sRW5GOVFTdTEwS3VZbm84RVRKbm9LeGRMOTNyakNjLW43aFl5MktUdnBFNG0zVkVwUnlMa2hQU2xuSTA?oc=5", "", "УкрАгроКонсалт", 4],
 ];

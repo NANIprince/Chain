@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 CU.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 CU.newsAuto = [
@@ -178,4 +178,5 @@ CU.newsAuto = [
   ["2026-12-21", "供应", "[正点财经]智利法院批准英美资源集团旗下铜矿停产10天", "", "https://news.google.com/rss/articles/CBMidkFVX3lxTFBVcEdYWEtfcHc1ZHNYMjRUUHA3ZkpIZFB2dm53ODNjR1otVy11Q1plSnRVbjdGR0FyRW14M2c0ZVZEZmpKbjJ6M2VLaWJyMEw2djRwQ0I2RlhKOTdicEhvU1lYajBSaGk3WEVpbThoQXRlWjhMMXc?oc=5", "CL", "CCTV节目官网", 3],
   ["2026-12-21", "供应", "Government puts cost of Los Bronces halt at US$80mn: Chile´s copper and Codelco joint plan at risk", "", "https://news.google.com/rss/articles/CBMizwFBVV95cUxPd1JfTHZ1MVFGbEp6Tm5hSDlGbjV2NGRnVDZBaDQ4WUg5bG8zMzVtZGtYZ2RsSUhKZHVFYWlMYnNBOGZEd2tKQk80R1FGa2dGckY3TGNJeW5WZ1d2d1JRUmhXOVQzVmdMZVJ4S0VyajNKaDd0NkRvN3AwYmh3TlVEMFNWWkplWXRPdlBzT1Q5eGdUbmRYV2pOa3B2TzNCSUJ3MEtnNXdNR3pNN1cxSjhlUUN3bjFXT1NJR1VwMlp6eW83T0dmTUpMcDdyZHl6NTA?oc=5", "CL,US", "BNamericas", 3],
   ["2026-12-28", "供应", "智利法院裁定延长英美资源铜矿停产期限至2027年1月15日", "", "https://news.google.com/rss/articles/CBMickFVX3lxTE44TDNud2tVcTE3SkFlaDZlOTdhaUtrYW9Ob1dKX1FjNFhkSTVrelV1SnZKTXNOclVaR3ZiLVhaN1dLc3EtOGlXdHdhZXJHbHdocENRUEtyQjRLUFNOdVZWQURiRXQxMDk5ZVFaUmRac0J4Zw?oc=5", "CL", "上海有色金属网", 3],
+  ["2026-12-28", "供应", "The big squeeze, train robberies and acid tests: Copper’s most popular stories of 2026", "", "https://news.google.com/rss/articles/CBMib0FVX3lxTE9TR3JiNnM1eHBVVUtQVkRuV2E1TmVBa0tINExTdmhaelJoOHJLUW9JN0pJcmlNVUVRUDhZNUNKQ0h2QUV0cEJLZWNVUm9hd0tZTjYxQlhCa1NqS01LS2ItN292Y3otX2xqWGV3M3ktVQ?oc=5", "", "Mining.com", 3],
 ];

@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 SOY.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 SOY.newsAuto = [
@@ -167,4 +167,6 @@ SOY.newsAuto = [
   ["2026-12-15", "宏观", "Dairy, poultry excluded from India-US trade deal: 17% tariff on Indian goods; US liquor & soybean oil may get cheaper", "", "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMVlUN2plaVpOUGJIcUJaeUl6eTBmMWdUaVFuMFJuUm9aM0ZGX2dzTHVsbGZ4bGZBai05dGM1T29tTzVfUkFrb2VONkJjQUp0eldyc3FaVHhtQjgtU1g1X1VxNXNVQWh0TEdFaTJhNHBsYlZhRlE5ejAwTjJ2aGNnekw3OUNZdWVoRGpGR2NIanFGY09qQ2RsUWgtNWpQbVBSU2lmbnBZYjYwZjZqc28yUTZ0dWpHUnlMWVhFYm5mQk9VU21UeFN6RFNic18?oc=5", "USP", "Bhaskar English", 5],
   ["2026-12-22", "供应", "厄尔尼诺峰值致巴西天气“南涝北旱”，马托皮巴大豆产区面临缺水威胁", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeGNkUmZSel9JbTBiLW1MNnNhNlNUT2JzYVg3Zy1UVGxlV0ZnSlQzaC1Ea2ZkZ2VYaUtrQl9Sa1FSZVRHRUR2eTI2T1RlRjZIM3lSS3J6RFowRmpFYThiVXBDM1gtRHJRMDFtZzlxVi1TMjNob0ZWX29fOEprNUw4N3pQd3dzcnVqVHJHanpLZGlhRDlCMV9LNlY4WFpIZTUxMDBRd0ZneFZ0ekxBeFVSTQ?oc=5", "BRP", "新浪财经_金融信息服务商", 3],
   ["2026-12-22", "政策", "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变", "", "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9paU9uYV8zZkxfdTEtTEZHeXlrS0ttS29RM0c3dk5fbWx2REZ3R014dktqU1Ewb0x6R09iYzFrU1UwdDhIZ2hoRzItZF83WENpRG1Ic3g4N3FRNkE?oc=5", "BIO,BRP,FEED", "汇通财经", 3],
+  ["2026-12-28", "供应", "El Niño and Brazil's soybean crop: Six weeks that could reshape global grain markets", "", "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMjlVU0IwTkdvekF3WEo4NmNEMWt5YnpoMldEUlFrUHM3QVExY2ZKd1QxcnZLYU9EYTNuR211N0RnemI1MjROZDBaZGF1WmhBWGpxNk00NWUzRlJNdUhQTlVFLVZZNEppdXMzTkRVaTVZWWY4bXhnU2Z6ZXZKU1FfWE8wYi1zMVdqNnVyWjZRTGRHNjExWW13ZWhuRFdEOUJKWXV1cF9hRzF6cGxZcDcyNy1BOVrSAbMBQVVfeXFMTjBWam56dTlXSDBuRk1GV1huTVZVd0dZTnpYOF90ZUItLTFTSkdXUjB1Nk5Uc0hfdXE5ckVaTDNiWkUzdUNvSHB5dFdEQURabXVNYmh3WXBucmpIRWFmUGwwbjdYY2x0WXg2OEVsTmtEOEhzYW9uZ2dQVU9YN05ydy1oVEE1b3Q3dHQwTmdGd05lcjFqR3ZnM0JFeFpTdTNXUFBnQkYtYk01bEV6NHM5LWJOTnM?oc=5", "BRP", "AgroLatam", 5],
+  ["2026-12-28", "宏观", "巴西大豆蛋白反倾销：明明是大豆做的，为何还要征税？|Abiove|ADM|大豆蛋白|反倾销税|关税", "", "https://news.google.com/rss/articles/CBMiY0FVX3lxTE53MGt0bm9RUGMzUWM4eDBQTlR6RXJ6Q00xbFl3Unk1RmZISFUtaDBpQ0FOMDVwV1BFVk9qblRXbkg0TnM5LW1TbXFYb252aGMxWUViTlRIMXB1N0dkb2w0cnNQSQ?oc=5", "BRP", "新浪网", 3],
 ];

@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 CKC.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 CKC.newsAuto = [
@@ -16,4 +16,5 @@ CKC.newsAuto = [
   ["2026-12-08", "政策", "CCI进口炼焦煤日度价格指数（2026.12.08）", "", "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBHLTU4MTR6cGRLakZwYW9hYWJjUDNLREFNSlJFeEtscEU2SWhuVE93NXVzRWMtdWY3MzQ2MUNJY0MwQldCRkNtaXluRlkyeHhRWHlwMzktc1lVUGNFNjFRLU14eEg?oc=5", "", "中国煤炭资源网", 3],
   ["2026-12-17", "需求", "焦煤主力合约换月，05 合约上涨后面临需求压力，短期看震荡|混石研究|国泰君安|华泰期货|招商期货|焦煤|焦炭|JM2701|05 合约", "", "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBqZVlyMkl5emVSOVdWT0FsbVdPd3ZIUTF1U3NpMzA0cWdWbWdpdTdUZlpsbGlFRkxGTFIyNHgzd045XzBkdUVlLUZPdzlUNmZKTkE5X3NVM3BBcEFsRllGenNORQ?oc=5", "", "手机新浪网", 3],
   ["2026-12-22", "供应", "Australia forecasts lower coking coal prices in 2027 as supply constraints ease", "", "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWEV0NjcyMzRTVllILXNIeDAyWkdYVGtSZnF1em84M0h6ZkI3bWhCNDIyVmlZRkpDTEhHQlFtdWt4bXNqNFdGVVhWMG0yT0RIajZtNExYTVM0NnlFbzlmY2wwdlZURVAtQnZheW4zTXdTSGJPZUVjUFJXUkhvLVg0SllGR1ZaaWJKdU1mNDgycThRQnk4c18yNXBVLW1KaTZDTGxmVlpyOVQydmpQWXNqb3lJSHBha1pvaHAyRmNrdi1sb3RXZ3pfQWhqdlE1ZGpsT1dlNm1SZnE?oc=5", "AUP", "SteelOrbis", 3],
+  ["2026-12-29", "政策", "Mysteel早读：2027年关税调整方案公布，山西炼焦煤矿山停产64座", "", "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wb2Juc016TlZ6eTVIM0FJLTNyV3U2TEtoZUxzak5XRXMyb1lRWHRwaUVUU0gxUTVsNHlsWWl4LUVYbU1oa01IYXd3SnRfZW54dm92X2l1SDZuaU5JQWdxUmNSeXp5OXRh?oc=5", "CNP", "钢铁网", 3],
 ];

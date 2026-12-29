@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 COAL.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 COAL.newsAuto = [
@@ -111,4 +111,6 @@ COAL.newsAuto = [
   ["2026-12-14", "需求", "EIA sees US coal output falling in 2026 and 2027 on weaker power demand", "", "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeV9iU0Rua1JPQUNaaVlURktnbFZKWjk3QnBZZGFYWFRtbmpyb0lWQzhwOWVxQVd5dGJzVGJDbU9XQ01HRG9wWERNUmg3QzBWTzZaNGxYU2VHenJJbW9yU1RJUjkwV2s2c1BqVEVvNmxMazBXU3lubWJTVmFzU3c3V3l4R0ctT05qSUNyU1hmc2pBUTNIdW1OR2dOVV9fdHc?oc=5", "US", "The Coal Trader", 4],
   ["2026-12-21", "市场", "IEA：全球煤炭需求2026年创新高，2031年前温和回落", "", "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nN3hkMDJPUlpkMGRNdFlqMmhJclRvR3RhWmRSdHppb2QzRkJxWEVkWFlQbkpuZlg4M19mMkRhR0x6Y2VHWWRNSTB6UnFOaFl5SHU2QmNTekRMTWRw?oc=5", "", "中国能源网", 4],
   ["2026-12-22", "需求", "中电联：寒潮持续需求主导 煤价偏强运行", "", "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1DaUVGRnZYX1k5a0k0VDJlUEZMUy04a0p6aW8zZ3lvcm5Sc2ZicUxwMUhxaXpnbEYwc3lYY0pJdF9sUkhkMVVyZVN2aWN2eHgwN1c2V1diVDRvZUpDVjhUc1BTblA?oc=5", "", "中国煤炭资源网", 4],
+  ["2026-12-28", "需求", "港股异动丨煤炭股逆势上涨，兖矿能源领涨，寒潮推升日耗至历史高位_公司报道_港股_证券之星", "", "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpN0cwZkpDVEQ0UGQzejdsZXRCZWJKM0JYQzlHRW1MWnk3djh5MFEwTFhBS3dCZ0YxbDR2THhFM205Q0lRa180VDBZbllMdEZOdjFRVzdrMDJFeFZRM3c?oc=5", "", "证券之星", 3],
+  ["2026-12-29", "需求", "Mysteel：北港动力煤价格创阶段新高，年末供给收缩与寒潮共振", "", "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5ZZjlJbldqTUMzQ2JLV3FodFR2UElSMV9MY1lEQWFER2dZbXdvRXlzWGpDalA1WDBJOThSZlhnOE00X1J3WnBLTWxXblhlalRCRXNJNA?oc=5", "", "七禾网", 3],
 ];

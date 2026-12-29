@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-28。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 LI.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 LI.newsAuto = [
@@ -164,4 +164,6 @@ LI.newsAuto = [
   ["2026-12-15", "需求", "EU grants Strategic Project status to Andrada’s Uis lithium project Business Reporter NAMIBIA’S role in Europe’s critical raw materials (CRM) supply chains has received a boost following the European Union’s designation of Andrada Mining’s Uis Lithium Exp", "", "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53b284U3Jaek11bU5MeEk1M2o0eHdCaVg1SkFLRVQ1aWZPVVQxMWI3ZXZuYnEyUS1tcENWZGNwWTVMdlJHQ3ZubEtTNEFuUXVqbXc?oc=5", "AFP,EU,US", "Instagram", 3],
   ["2026-12-21", "政策", "Zimbabwe to assess lithium mines’ processing plant progress ahead of concentrate export ban", "", "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOczN4a2w5Yngxcjd2U2VxMXFPZEtuZmpzN2VrbE84QmtyUXdTbDJPRmRZeHdyS3NJaEVBa2xMNFhKQjRQLWJ4Z3hZdWpaRFpHcXdBN2xEaVFhRnU0cklSREJscHFTTVVESHVXLUJwT19lS0tCMjZ0aUY0MnAtdElwOENudGlxTXktUjhLNWxxNURITzVWdENEX1BEbE9HbjhLM1Q5c1Q4VExiSjVWZzFQVm42dFk2aXBPNGVuX28tWlpIdVZ3YTU5ZjYwZTdNTF9W?oc=5", "ZWP", "Benchmark Source", 4],
   ["2026-12-21", "供应", "SMM Analysis | WA Lithium Financial Support Shifts to Operating Hydroxide Refineries in 2027, Kemerton Will Not Restart", "", "https://news.google.com/rss/articles/CBMimwJBVV95cUxNMXZVT2hMNEhadE1GZV9LcXcySWc3cTFSWWlZWVpxaU14N0lxVndic3BUWHh2UzZUVXZlbnhVZFJ3ajlXa0RqQkl4bkFGeV9XSHMxM3N4YWx6WkFrRDMtelJNQ1IwejhiQUlxR2lOcHlVdkVYZFNZNzNzaXlnVDRyMl9hVGk4MWpKMWlfMDlnazRLNXkyWWFjQ2pjdHFvLVd3TExDVEx1bWFrZWZOZExwcFpMN2hIRE9oYkhyZjA2dHNwLVNKWHh1czNjM2QtMVc5dTV1cEFEYzJxWUpYNWxSbnFzNWw5VVBMVjFid3lDQXdEU0J3NWZEeTgweExYZ3BueVB6MngwLUUyM3dLUlVwQjQ3T3otaEFzOXZz?oc=5", "CN", "Shanghai Metals Market", 3],
+  ["2026-12-28", "政策", "Citi: Uncertainty Remains Over Zimbabwe's Lithium Concentrate Export Ban; Supply Disruption Impact Expected to Be Short-lived", "", "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbHcyaWVmQ25XOWtMNU1uM2MwdEx3T01MUURxbHM4a0Vyc3dMbFlNV2hDSDhoaXQtcVFJeDlxSE93REV6RFF1NDF0cy1QcTZZclhvV3I2aTlnUm5JUUxLRUdSZkZtb3B2eEppblBaTWR0VXRxM3BfRjVjQ3NrRnF1WjRnRGZQT3M?oc=5", "ZWP", "AASTOCKS.com", 4],
+  ["2026-12-28", "供应", "China's MIIT Sets 2027 Capacity Controls; Sinolink Says Solar Focus Is on Legacy Capacity Exit, Lithium Batteries on Slower Expansion", "", "https://news.google.com/rss/articles/CBMidkFVX3lxTE9FRXNKYzJPUjI4UXEwZWNMcllGcFU3N3AtTEF3UXBzb0Q0SnBYbWRwaDNfSHJqZGx6bS1yd212OEFhbmQ5bnRPVm81cS1qdzd2eDJobU1ycFF2dVRVdDAxamJ0b2VpcWJydVNjeTNmQU42U0E4RVE?oc=5", "CN,US", "BigGo Finance", 3],
 ];
