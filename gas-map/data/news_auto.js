@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-30。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 GAS.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 GAS.newsAuto = [
@@ -199,4 +199,5 @@ GAS.newsAuto = [
   ["2026-12-21", "需求", "European Warmth, Asian Cold Reshape LNG Demand Outlook", "", "https://news.google.com/rss/articles/CBMikAFBVV95cUxNa0VuU0Y2TUVBZ2pXb1BLODdILXhnNndDUUpxVnA2dlRLbHc4VjQ4MDNUM3NieW9VTzJKbG94d3hSUTZGWlpsRV9OdjlwekRLLUoyakR0em5QelB5Smduc1RPU2x4T3F4LXR6ZTZtdXdoaVptN0NMc2szd19zbExfZEZfcW1QSGFYNWplZmxEOU4?oc=5", "EU", "Natural Gas Intelligence", 5],
   ["2026-12-21", "供应", "Warm spell knocks Dutch gas benchmark lower despite Qatar disruption", "", "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSzRZcWVEOUJlZHR4OVluUlFXTFh6TVF0bGMwdzNIc0FnVmtTUGp1WlF4SFZQaWtaOHlRUXhXbXM0SENIOF9DeFc3RmhyUWQ3S3oxaXliRmtkUVhqQ3BBUGthX21CX0IwcnRjNFFjUWlvRVFfVVpkaEFrbjUtQ1pmQlphaXEzQ0szNzFPYXFfMmRqVVFiOTJvbXFaUXVzN3NjRlV6MzRsY1FweEhuamRMSUhWbw?oc=5", "QAP", "TipRanks", 4],
   ["2026-12-28", "需求", "European Gas Prices Are Rising Again on Forecasts of Colder Weather", "", "https://news.google.com/rss/articles/CBMiggFBVV95cUxQczBwWXZGaF9XcjlXV3ZaT29Pb3UyNnNDME1tYVRBb1dWdzdsUjBCNmdEWHd0ajB3NDJzcGxmbjJVNmpsaW1KUE1TNC1DREpfNmZkS1FMN3A2a3FSb0NWYXR2LU5ja0pwMWt3TWMwdjFUYS13N1NWNjB4TDdyOUozSzV3?oc=5", "EU", "SFG Media", 3],
+  ["2026-12-28", "供应", "Damaged Qatari LNG Tanker Awaits Salvage After Strike as Hormuz Risks Escalate", "", "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ3NvSDZxd0xkb2w2ZDFUNjlLaU9lR3BtWENNeGItOXZ1dGljOU00bGtDLWt2alZDVUR6TzFtR3ZmN05udTZDMndnQ2NPaW9uM2dQYnVZc1JoRlo5ZzV5RV9kREtOaWVfakpBRExhc0hQYVJIMUc4Z0YzVXpfU1BRTS0ycnJqUDFqb3BQTGQ0UmxHdnpwYjh3TUVYVFNKbUpOcDlvM2Z4b3BoU1lzMmc?oc=5", "QAP", "EnergyNow.com", 4],
 ];

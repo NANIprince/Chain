@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-29。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-30。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 RUBBER.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 RUBBER.newsAuto = [
@@ -62,4 +62,5 @@ RUBBER.newsAuto = [
   ["2026-12-23", "政策", "商务部：对美韩欧橡胶反倾销措施延长5年", "", "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBIV0ZGLVFBQ2RiWEVENC1YcExmeDdkNHJoVmpON2Z2b1RkMFFIUGtGVzhuQU9xUERPZ3hiN2c3VUNwMjZxT2MyUW4xb2tlQQ?oc=5", "", "中国轮胎商务网", 3],
   ["2026-12-24", "政策", "电商晚报：eBay欧盟路向调整EUDR数据提交12月24日起生效- 栏目", "", "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hTlFpM09hcWNMU0puZVJnM1RqNnpkdW9BZ2JlZWlld3RidVRkeDk3YXZqZ05VTFpzcXlhNFljazFtQklvZml3bzFEWEpfQXhsU2ZIVnR3?oc=5", "EU", "亿邦动力网", 4],
   ["2026-12-28", "政策", "Customs and police stop eight trucks of raw rubber over export ban, processors say", "", "https://news.google.com/rss/articles/CBMihgFBVV95cUxPYkxQNjVlQXkwWmJXSnF1UUJrc2EwWktWVFUxVlNMVk9VMmJ6RjNqaXZya1FBS2VWTlJjM0x2Y285SHJ4WF9IRElNTWpscjNUejFOM2VjN1pfUDUyckhnN0ZYU0JKNFhzNlZ0ZE1BSURSbE4yQlQwcjBXTWd6eWRfYjVqc2xIUQ?oc=5", "", "3News", 6],
+  ["2026-12-29", "政策", "泰国农业部长：泰国橡胶产业已做好应对欧盟零毁林法规准备", "", "https://news.google.com/rss/articles/CBMiS0FVX3lxTE10ZnlnbFZ1N3RWODl5R2NmTEhhS3B6RVd5bnRyT3ltMzJXV2xFdXNNNkhLLVh5cE90V05aNVJsSkNkVDdCYUtzZWdvaw?oc=5", "EU,TH", "东盟头条", 3],
 ];
