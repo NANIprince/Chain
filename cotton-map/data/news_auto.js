@@ -1,5 +1,5 @@
 // 自动汇总的新闻：由 scripts/update_news.py 生成（Google 新闻 / 必应新闻 RSS 关键词搜索），请勿手改。
-// 生成日期：2026-12-30。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
+// 生成日期：2026-12-31。只保存标题、来源、一句话摘要和原文链接，正文请点链接阅读。
 // 想删掉某条：把它的标题加到 data/news.js 末尾的 COTTON.newsHide 里；想补充或改写：在 data/news.js 里人工添加（人工条目优先显示）。
 // 每行：日期, 类别, 标题, 摘要, 原文链接, 关联节点, 来源, 重要性分数
 COTTON.newsAuto = [
@@ -130,4 +130,5 @@ COTTON.newsAuto = [
   ["2026-12-21", "政策", "Giriraj Singh reaffirms push to transform India’s cotton sector at CCI’s 56th Foundation Day", "", "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMmE2UkVoa19zWHJXZjFORXZNTnAwWkdIeW93SnpTdERlWVZSOFQ5V3hCbV8yY2YzcXFfY2w5M0xjWjJPaU1fZG16Sk5UUlFVdnlLbmhxc2FvSHYybWNId29Ga2tuZEx5UjJ6cVduUGhxUXhXUGJDYXhDd0NkYWY1ank1S0doeW1zSzJHZlFaY2U5dkI0ZHNneHRVcUNKdTVGOHBJbzJfalhNUmtxTzNvcGxud2ViYmc?oc=5", "INP", "DD News", 3],
   ["2026-12-22", "需求", "Cotton Slips Below 90 Cents as US Export Sales and Crop Forecasts Shift", "", "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTDR2aXJFbGtWbEwyX1RZUmx4b3hPNDktYVNJSktyc3pPN2JuT3lrWWd5RUthU21PRTdtTWN6M25KT19Sa2JxS3Q1MW0wQmtGSWJYalgwZkNUdW8zRE5LYTAyX0ZEZDViTVh2Rk9GdHJ0TElRSEcxaml2NDdleTE5YVo3MEt3Rjd5UDVWZUdSS0pCRU5YbnpwbWlVTkNSaFZOa1NrUC1sQnBxZXB3TF8tXw?oc=5", "USP", "Kalkine", 3],
   ["2026-12-28", "供应", "Cotton hits daily loss limit as corn, soybeans and wheat slide on trade fears", "", "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KX3N2ZW5GMDFYZUVOUWR4N3lSZUd2a3VVeU5vOE9DTElabjk4eVlHMl9XdEp1S3hUbG1MRXZQTEk2Y2pGVENBS21wcVZJUy1TTEROVldYbV9KQWZuTVM2eGdSN0o2cHZLSmI3OVZHQW5RRktlOVdWUG9lcGp5YXc?oc=5", "", "AgroLatam", 4],
+  ["2026-12-30", "需求", "Cotton Market Looks to Textile Demand, Crop Conditions and Export Competitiveness", "", "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLXVfWVY0Q28tbG5XbjF5Z0lSQUJmTTVwRXlsYkxaeHg3MmluU2VDQ2E2dDRaLWE5b2UweFFYYlNIbGVIQkJWbFdZTlJJSERDcDJaSE90WnlzNUJmczhYSEk2SDBqNmtnb21VWFBHSDVHdGZ5YmFaVTV3Ti1CeXBReUVzWXBOanZ5bmFXTUw1dGhQNUJfREVGVTNXOEZudkJGVV9vMHVxak5LQUhtOTlQaFhZeHg4QjZH?oc=5", "", "kalkine.ca", 3],
 ];
